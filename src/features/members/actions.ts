@@ -53,7 +53,7 @@ export async function revokeInvite(input: unknown): Promise<ActionResult<null>> 
       revalidateGym();
       return null;
     },
-    "Invite revoked.",
+    "Invitación revocada.",
   );
 }
 
@@ -76,7 +76,7 @@ export async function updateMembership(input: unknown): Promise<ActionResult<nul
       revalidateGym();
       return null;
     },
-    "Membership updated.",
+    "Membresía actualizada.",
   );
 }
 
@@ -91,7 +91,7 @@ export async function assignTrainer(input: unknown): Promise<ActionResult<null>>
       revalidateGym();
       return null;
     },
-    "Trainer assigned.",
+    "Entrenador asignado.",
   );
 }
 
@@ -106,7 +106,7 @@ export async function unassignTrainer(input: unknown): Promise<ActionResult<null
       revalidateGym();
       return null;
     },
-    "Trainer removed.",
+    "Entrenador quitado.",
   );
 }
 
@@ -121,7 +121,7 @@ export async function adjustPoints(input: unknown): Promise<ActionResult<null>> 
       revalidateGym();
       return null;
     },
-    "Points adjusted.",
+    "Puntos ajustados.",
   );
 }
 
@@ -135,12 +135,12 @@ export async function recordManualCheckIn(input: unknown): Promise<ActionResult<
       const { error } = await supabase
         .from("attendance_records")
         .insert({ gym_id: gymId, member_id: memberId, method: "manual", recorded_by: user.id });
-      if (error?.code === "23505") throw { code: "P0001", message: "This member has already checked in today." };
+      if (error?.code === "23505") throw { code: "P0001", message: "Este socio ya registró su ingreso hoy." };
       if (error) throw error;
       revalidateGym();
       return null;
     },
-    "Check-in recorded.",
+    "Ingreso registrado.",
   );
 }
 
@@ -156,6 +156,6 @@ export async function removeCheckIn(input: unknown): Promise<ActionResult<null>>
       revalidateGym();
       return null;
     },
-    "Check-in removed and points reversed.",
+    "Ingreso eliminado y puntos revertidos.",
   );
 }

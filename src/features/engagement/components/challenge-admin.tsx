@@ -83,14 +83,14 @@ function ChallengeForm({
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormError message={error} />
-      <Field id="ch-title" label="Title" error={errors.title?.message}>
-        <Input id="ch-title" placeholder="12 visits in 30 days" {...form.register("title")} />
+      <Field id="ch-title" label="Título" error={errors.title?.message}>
+        <Input id="ch-title" placeholder="12 visitas en 30 días" {...form.register("title")} />
       </Field>
-      <Field id="ch-description" label="Description" hint="Optional. Explain the rules or the prize.">
+      <Field id="ch-description" label="Descripción" hint="Opcional. Explicá las reglas o el premio.">
         <Textarea id="ch-description" rows={2} {...form.register("description")} />
       </Field>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field id="ch-metric" label="What counts" hint={lockGoal ? "Locked: members have already joined." : METRIC_OPTIONS[metric].hint}>
+        <Field id="ch-metric" label="Qué cuenta" hint={lockGoal ? "Bloqueado: ya se sumaron socios." : METRIC_OPTIONS[metric].hint}>
           {lockGoal ? (
             <div id="ch-metric" className={LOCKED_CLASS}>{METRIC_OPTIONS[metric].label}</div>
           ) : (
@@ -105,39 +105,39 @@ function ChallengeForm({
         </Field>
         <Field
           id="ch-scope"
-          label="Goal"
-          hint={scope === "group" ? "Participants add up their progress toward one shared target." : "Each participant must reach the target."}
+          label="Meta"
+          hint={scope === "group" ? "Los participantes suman su progreso para llegar a una meta compartida." : "Cada participante tiene que llegar a la meta."}
         >
           {lockGoal ? (
-            <div id="ch-scope" className={LOCKED_CLASS}>{scope === "group" ? "Group (shared total)" : "Individual"}</div>
+            <div id="ch-scope" className={LOCKED_CLASS}>{scope === "group" ? "Grupal (total compartido)" : "Individual"}</div>
           ) : (
             <select id="ch-scope" className={SELECT_CLASS} {...form.register("scope")}>
               <option value="individual">Individual</option>
-              <option value="group">Group (shared total)</option>
+              <option value="group">Grupal (total compartido)</option>
             </select>
           )}
         </Field>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field id="ch-target" label={`Target (${METRIC_OPTIONS[metric].unit})`} error={errors.target_value?.message}>
+        <Field id="ch-target" label={`Meta (${METRIC_OPTIONS[metric].unit})`} error={errors.target_value?.message}>
           <Input id="ch-target" type="number" inputMode="numeric" min={1} {...form.register("target_value")} />
         </Field>
-        <Field id="ch-points" label="Points for completing" error={errors.points_reward?.message} hint="0 for no points.">
+        <Field id="ch-points" label="Puntos por completarlo" error={errors.points_reward?.message} hint="0 para no dar puntos.">
           <Input id="ch-points" type="number" inputMode="numeric" min={0} {...form.register("points_reward")} />
         </Field>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field id="ch-start" label="Starts" error={errors.starts_on?.message}>
+        <Field id="ch-start" label="Empieza" error={errors.starts_on?.message}>
           <Input id="ch-start" type="date" {...form.register("starts_on")} />
         </Field>
-        <Field id="ch-end" label="Ends" error={errors.ends_on?.message}>
+        <Field id="ch-end" label="Termina" error={errors.ends_on?.message}>
           <Input id="ch-end" type="date" {...form.register("ends_on")} />
         </Field>
       </div>
       <label htmlFor="ch-published" className="flex items-center justify-between gap-4 rounded-lg border bg-white/[0.02] px-3 py-2.5">
         <span>
-          <span className="block text-sm font-medium">Published</span>
-          <span className="block text-xs text-muted-foreground">Drafts are only visible to staff.</span>
+          <span className="block text-sm font-medium">Publicado</span>
+          <span className="block text-xs text-muted-foreground">Los borradores solo los ve el staff.</span>
         </span>
         <Switch
           id="ch-published"
@@ -146,7 +146,7 @@ function ChallengeForm({
         />
       </label>
       <Button type="submit" className="w-full" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} {challenge ? "Save changes" : "Create challenge"}
+        {pending && <Loader2 className="animate-spin" />} {challenge ? "Guardar cambios" : "Crear desafío"}
       </Button>
     </form>
   );
@@ -171,14 +171,14 @@ export function ChallengeDialog({
       <DialogTrigger asChild>
         {trigger ?? (
           <Button>
-            <Plus /> New challenge
+            <Plus /> Nuevo desafío
           </Button>
         )}
       </DialogTrigger>
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{challenge ? "Edit challenge" : "New challenge"}</DialogTitle>
-          <DialogDescription>Progress for visits and workouts is tracked from real activity. Points are awarded once per member.</DialogDescription>
+          <DialogTitle>{challenge ? "Editar desafío" : "Nuevo desafío"}</DialogTitle>
+          <DialogDescription>El progreso de visitas y entrenamientos se calcula con la actividad real. Los puntos se otorgan una sola vez por socio.</DialogDescription>
         </DialogHeader>
         {open && <ChallengeForm gymId={gymId} today={today} challenge={challenge} lockGoal={lockGoal} onDone={() => setOpen(false)} />}
       </DialogContent>
@@ -216,9 +216,9 @@ export function ProgressEditor({ gymId, participantId, progress, label }: { gymI
         value={value}
         onChange={(e) => setValue(e.target.value)}
         className="tabular h-8 w-20"
-        aria-label={`Progress for ${label}`}
+        aria-label={`Progreso de ${label}`}
       />
-      <Button type="submit" size="icon-sm" variant="outline" disabled={!dirty || pending} aria-label={`Save progress for ${label}`}>
+      <Button type="submit" size="icon-sm" variant="outline" disabled={!dirty || pending} aria-label={`Guardar progreso de ${label}`}>
         {pending ? <Loader2 className="animate-spin" /> : <Check />}
       </Button>
     </form>

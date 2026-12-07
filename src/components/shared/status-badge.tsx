@@ -25,23 +25,23 @@ export function StatusBadge({ tone, children, className, icon }: { tone: Tone; c
 }
 
 export const ACTIVITY_META = {
-  active: { tone: "success", label: "Active" },
-  new: { tone: "brand", label: "New" },
-  at_risk: { tone: "warning", label: "At risk" },
-  follow_up: { tone: "danger", label: "Follow up" },
-  inactive_membership: { tone: "neutral", label: "Inactive" },
+  active: { tone: "success", label: "Activo" },
+  new: { tone: "brand", label: "Nuevo" },
+  at_risk: { tone: "warning", label: "En riesgo" },
+  follow_up: { tone: "danger", label: "Hacer seguimiento" },
+  inactive_membership: { tone: "neutral", label: "Inactivo" },
 } as const satisfies Record<string, { tone: Tone; label: string }>;
 
 export const MEMBERSHIP_STATUS_META = {
-  active: { tone: "success", label: "Active" },
-  pending: { tone: "brand", label: "Pending" },
-  inactive: { tone: "neutral", label: "Inactive" },
-  suspended: { tone: "danger", label: "Suspended" },
+  active: { tone: "success", label: "Activa" },
+  pending: { tone: "brand", label: "Pendiente" },
+  inactive: { tone: "neutral", label: "Inactiva" },
+  suspended: { tone: "danger", label: "Suspendida" },
 } as const satisfies Record<string, { tone: Tone; label: string }>;
 
 export const GYM_STATUS_META = {
-  trial: { tone: "brand", label: "Trial" },
-  active: { tone: "success", label: "Active" },
-  suspended: { tone: "danger", label: "Suspended" },
-  archived: { tone: "neutral", label: "Archived" },
+  trial: { tone: "brand", label: "Prueba" },
+  active: { tone: "success", label: "Activo" },
+  suspended: { tone: "danger", label: "Suspendido" },
+  archived: { tone: "neutral", label: "Archivado" },
 } as const satisfies Record<string, { tone: Tone; label: string }>;

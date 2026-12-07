@@ -11,7 +11,7 @@
   `$env:Path += ";$env:LOCALAPPDATA\Programs\nodejs"` (PowerShell) or
   `PATH="$PATH:/c/Users/brons/AppData/Local/Programs/nodejs"` (bash).
 - No Docker → no local Supabase. DB logic is tested with PGlite running the real migrations
-  (`tests/db/harness.ts`). `npx vitest run` → **52 tests passing** (as of 2026-12-06, session 3).
+  (`tests/db/harness.ts`). `npx vitest run` → **54 tests passing** (as of 2026-12-07, session 4).
 - **Supabase project exists** (`https://bjbfqdctxiwnqlqoztes.supabase.co`); `.env.local` has URL + publishable key
   (gitignored). The user pasted the *secret* key in chat on 2026-12-06: it was NOT stored; they were told to rotate
   it. Never ask for it; the app doesn't need it.
@@ -22,6 +22,14 @@
   (user says done); then `npm run dev`, user signs up, make them platform admin via SQL Editor:
   `insert into platform_admins (user_id) select id from auth.users where email = '<their email>';`.
   Then smoke-test admin + `/platform` pages in the browser (none verified live yet).
+- **Git + GitHub** (session 4, 2026-12-07): private repo `https://github.com/Bronskins/gymos` (branch `main`),
+  `core.autocrlf=false`, global `credential.helper manager`. Deploy target: **Vercel Hobby** imported from GitHub
+  (auto-deploys on push to main). Env vars on Vercel: the two `NEXT_PUBLIC_SUPABASE_*` + `NEXT_PUBLIC_SITE_URL`
+  = the vercel.app URL (inlined at build → redeploy after changing). Supabase Auth URL config must list that domain.
+  The user shares the URL with their brother to follow progress; push = publish, so confirm before pushing.
+  ✅ Live at **https://gymos-h8b9.vercel.app** (gymos.vercel.app belongs to someone else). Verified 2026-12-07:
+  setup notice gone, `/join/<bad code>` shows "invite isn't valid" (DB reachable). Supabase Auth Site URL + redirect
+  set to the vercel domain (user says done; localhost redirect kept).
 - App shows `SetupNotice` when env vars are missing.
   Env vars used: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`.
   No service-role key needed (privileged ops are SECURITY DEFINER SQL functions).
@@ -57,6 +65,8 @@ TS, Tailwind v4, shadcn/ui, Lucide, `@supabase/ssr` 0.12 (`auth.getClaims()`), Z
   (gym tz), 12-week series, points earned/spent/adjusted, redemptions by status, challenge joins/completions, top visitors.
 - `..0012_platform_console` `platform_issue_owner_invite(p_gym)` (revokes earlier owner links; refused once the gym has
   an owner; owner invite codes are otherwise unreadable, even to platform admins). `platform_gyms()` now returns `owner_id`.
+- `..0013_spanish` Spanish notifications trigger, exercise library + plan descriptions in Spanish. **Must be pasted
+  into the Supabase SQL Editor** (applied? verify: `rpc`-free check is to log in and open Ejercicios).
 
 ### App (`src/`)
 - lib: env, supabase clients/proxy, hand-written `database.types.ts`, auth/permissions, auth/session
@@ -80,7 +90,14 @@ TS, Tailwind v4, shadcn/ui, Lucide, `@supabase/ssr` 0.12 (`auth.getClaims()`), Z
   (CRUD + retire). Code: `features/platform/{schemas,actions,labels}.ts`, `components/{gym-provisioning,gym-controls,plan-dialog}.tsx`.
 
 ## Current state
-`npx tsc --noEmit`, `npx eslint .`, `npx vitest run` (52) and **`next build`** all pass (2026-12-06, session 3).
+`npx tsc --noEmit`, `npx eslint .`, `npx vitest run` (54) and **`next build`** all pass (2026-12-07, session 4).
+- **UI is Spanish (Rioplatense voseo: "Ingresá", "Registrate")** since session 4. No i18n library: strings are written in
+  Spanish directly. Keep new UI text in Spanish. Pieces: `lib/zod.ts` (import `z` from here: sets `z.locales.es()`),
+  `lib/db-messages.ts` (SQL `raise exception` messages stay English in the DB and are translated in `toUserMessage`;
+  `tests/db-messages.test.ts` fails if a new raise message has no translation), `features/workouts/labels.ts`
+  (category/level labels), dates/numbers via `es-AR` in `lib/format.ts`, `app/not-found.tsx` + `app/error.tsx`.
+  Migration `0013_spanish` translates DB-generated notifications (BEFORE trigger on `notifications`), the global
+  exercise library and plan descriptions. Audit-log action codes (`membership.joined`) are still shown raw.
 - `experimental.instantInsights.validationLevel: "manual-warning"` (session 4): the default dev validation flagged every
   page (`searchParams` outside Suspense, `Date.now()` from the Supabase session check) as overlay errors. Pages
   worked; this only silences the implicit check. Revisit if we want true instant navigations.

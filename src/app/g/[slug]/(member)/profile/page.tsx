@@ -9,9 +9,9 @@ import { getCurrentProfile, requireGym } from "@/lib/auth/session";
 import { formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Profile" };
+export const metadata: Metadata = { title: "Perfil" };
 
-const ROLE_LABEL = { owner: "Owner", admin: "Admin", trainer: "Trainer", member: "Member" } as const;
+const ROLE_LABEL = { owner: "Dueño", admin: "Admin", trainer: "Entrenador", member: "Socio" } as const;
 
 export default async function ProfilePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -26,10 +26,10 @@ export default async function ProfilePage({ params }: { params: Promise<{ slug: 
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Profile" description="Your personal details and preferences." />
+      <PageHeader title="Perfil" description="Tus datos personales y preferencias." />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-        <Section title="Personal details">
+        <Section title="Datos personales">
           <ProfileForm
             initial={{
               userId: ctx.user.id,
@@ -46,43 +46,43 @@ export default async function ProfilePage({ params }: { params: Promise<{ slug: 
         </Section>
 
         <div className="space-y-6">
-          <Section title="Membership">
+          <Section title="Membresía">
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between gap-4">
-                <dt className="text-muted-foreground">Gym</dt>
+                <dt className="text-muted-foreground">Gimnasio</dt>
                 <dd className="truncate font-medium">{ctx.gym.name}</dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-muted-foreground">Role</dt>
+                <dt className="text-muted-foreground">Rol</dt>
                 <dd>{ROLE_LABEL[ctx.membership.role]}</dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-muted-foreground">Member since</dt>
+                <dt className="text-muted-foreground">Socio desde</dt>
                 <dd>{formatDate(ctx.membership.joined_at)}</dd>
               </div>
               {ctx.membership.expires_at && (
                 <div className="flex justify-between gap-4">
-                  <dt className="text-muted-foreground">Expires</dt>
+                  <dt className="text-muted-foreground">Vence</dt>
                   <dd>{formatDate(ctx.membership.expires_at)}</dd>
                 </div>
               )}
             </dl>
           </Section>
 
-          <Section title="Notifications">
+          <Section title="Notificaciones">
             <NotificationPrefsForm initial={{ announcements: pref("announcements"), challenges: pref("challenges"), workouts: pref("workouts") }} />
           </Section>
 
-          <Section title="Account">
+          <Section title="Cuenta">
             <div className="flex flex-col gap-2">
               <Button asChild variant="outline" className="justify-start">
                 <Link href={`/account/password?next=${encodeURIComponent(`/g/${slug}/profile`)}`}>
-                  <KeyRound /> Change password
+                  <KeyRound /> Cambiar contraseña
                 </Link>
               </Button>
               <Button asChild variant="outline" className="justify-start">
                 <Link href="/gyms">
-                  <ArrowLeftRight /> Switch gym
+                  <ArrowLeftRight /> Cambiar de gimnasio
                 </Link>
               </Button>
               <SignOutButton />

@@ -7,12 +7,12 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { isSupabaseConfigured } from "@/lib/env";
 
 const FEATURES = [
-  { icon: Users, title: "Member management", text: "Profiles, memberships, trainers and follow-ups in one place." },
-  { icon: Dumbbell, title: "Training programs", text: "Build workouts from a rich exercise library and assign them in seconds." },
-  { icon: QrCode, title: "QR attendance", text: "Signed, rotating check-in codes. No hardware required." },
-  { icon: Trophy, title: "Gamification", text: "Points, challenges, leaderboards and rewards backed by an auditable ledger." },
-  { icon: BarChart3, title: "Retention analytics", text: "Transparent inactivity rules flag members before they churn." },
-  { icon: ShieldCheck, title: "Secure multi-tenancy", text: "Every gym is isolated at the database level with row-level security." },
+  { icon: Users, title: "Gestión de socios", text: "Perfiles, membresías, entrenadores y seguimientos en un solo lugar." },
+  { icon: Dumbbell, title: "Programas de entrenamiento", text: "Armá rutinas con una biblioteca completa de ejercicios y asignalas en segundos." },
+  { icon: QrCode, title: "Asistencia con QR", text: "Códigos de ingreso firmados y rotativos. Sin hardware extra." },
+  { icon: Trophy, title: "Gamificación", text: "Puntos, desafíos, rankings y premios respaldados por un registro auditable." },
+  { icon: BarChart3, title: "Estadísticas de retención", text: "Reglas de inactividad transparentes que marcan a los socios antes de que abandonen." },
+  { icon: ShieldCheck, title: "Datos aislados y seguros", text: "Cada gimnasio está aislado en la base de datos con seguridad a nivel de fila." },
 ];
 
 export default async function HomePage() {
@@ -25,16 +25,16 @@ export default async function HomePage() {
           {user ? (
             <Button asChild>
               <Link href="/gyms">
-                Open GymOS <ArrowRight />
+                Abrir GymOS <ArrowRight />
               </Link>
             </Button>
           ) : (
             <>
               <Button asChild variant="ghost">
-                <Link href="/login">Sign in</Link>
+                <Link href="/login">Iniciar sesión</Link>
               </Button>
               <Button asChild>
-                <Link href="/signup">Start free trial</Link>
+                <Link href="/signup">Probar gratis</Link>
               </Button>
             </>
           )}
@@ -50,25 +50,25 @@ export default async function HomePage() {
 
         <section className="mx-auto max-w-3xl py-20 text-center sm:py-28">
           <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-300">
-            <Sparkles className="size-3.5 text-brand-highlight" /> The operating system for modern gyms
+            <Sparkles className="size-3.5 text-brand-highlight" /> El sistema operativo de los gimnasios modernos
           </div>
           <h1 className="text-gradient text-4xl leading-[1.08] font-semibold tracking-tight sm:text-6xl">
-            Your gym. Your members. One premium platform.
+            Tu gimnasio. Tus socios. Una sola plataforma.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base text-muted-foreground sm:text-lg">
-            GymOS connects gyms with their members — training plans, check-ins, challenges and the business insight to keep people coming back.
+            GymOS conecta a los gimnasios con sus socios: planes de entrenamiento, ingresos, desafíos y la información del negocio para que la gente siga volviendo.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button asChild size="lg">
               <Link href="/signup?next=/onboarding">
-                Launch your gym <ArrowRight />
+                Creá tu gimnasio <ArrowRight />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href={`/signup?next=${encodeURIComponent("/onboarding?mode=join")}`}>I have an invite code</Link>
+              <Link href={`/signup?next=${encodeURIComponent("/onboarding?mode=join")}`}>Tengo un código de invitación</Link>
             </Button>
           </div>
-          <p className="mt-4 text-xs text-muted-foreground">14-day free trial · No credit card required</p>
+          <p className="mt-4 text-xs text-muted-foreground">14 días de prueba gratis · Sin tarjeta de crédito</p>
         </section>
 
         <section className="grid gap-4 pb-24 sm:grid-cols-2 lg:grid-cols-3">
@@ -85,18 +85,18 @@ export default async function HomePage() {
 
         <section className="gymos-hero mb-24 flex flex-col items-start justify-between gap-6 rounded-3xl border p-8 sm:flex-row sm:items-center sm:p-12">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight">Ready when your members are.</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Set up your gym in under five minutes and invite your first members today.</p>
+            <h2 className="text-2xl font-semibold tracking-tight">Listo para cuando lleguen tus socios.</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Configurá tu gimnasio en menos de cinco minutos e invitá a tus primeros socios hoy.</p>
           </div>
           <Button asChild size="lg">
             <Link href="/signup?next=/onboarding">
-              <CalendarCheck /> Start free trial
+              <CalendarCheck /> Probar gratis
             </Link>
           </Button>
         </section>
       </main>
 
-      <footer className="border-t py-8 text-center text-xs text-muted-foreground">© GymOS. All rights reserved.</footer>
+      <footer className="border-t py-8 text-center text-xs text-muted-foreground">© GymOS. Todos los derechos reservados.</footer>
     </div>
   );
 }

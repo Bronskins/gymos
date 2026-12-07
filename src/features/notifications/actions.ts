@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { check, runAction, type ActionResult } from "@/lib/actions";
 import { requireUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
@@ -36,7 +36,7 @@ export async function markAllNotificationsRead(input: unknown): Promise<ActionRe
       revalidateGym();
       return null;
     },
-    "All caught up.",
+    "Estás al día.",
   );
 }
 

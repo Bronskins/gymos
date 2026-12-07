@@ -12,7 +12,7 @@ import { UserAvatar } from "@/components/shared/user-avatar";
 import { cn } from "@/lib/utils";
 import { assignWorkout } from "../actions";
 
-const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const DAYS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 const today = () => new Date().toISOString().slice(0, 10);
 
 type Option = { id: string; name: string; avatarUrl?: string | null; subtitle?: string };
@@ -69,7 +69,7 @@ export function AssignDialog({
         const first = result.fieldErrors ? Object.values(result.fieldErrors)[0]?.[0] : null;
         return setError(first ?? result.error);
       }
-      toast.success(`Workout assigned to ${result.data.count} member${result.data.count === 1 ? "" : "s"}`);
+      toast.success(`Rutina asignada a ${result.data.count} ${result.data.count === 1 ? "socio" : "socios"}`);
       setOpen(false);
       if (!fixedMemberId) setSelected([]);
       router.refresh();
@@ -80,19 +80,19 @@ export function AssignDialog({
       <DialogTrigger asChild>
         {trigger ?? (
           <Button>
-            <CalendarPlus /> Assign
+            <CalendarPlus /> Asignar
           </Button>
         )}
       </DialogTrigger>
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Assign workout</DialogTitle>
-          <DialogDescription>Members see assigned workouts in their app and can start them with one tap.</DialogDescription>
+          <DialogTitle>Asignar rutina</DialogTitle>
+          <DialogDescription>Los socios ven las rutinas asignadas en su app y pueden empezarlas con un toque.</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <FormError message={error} />
           {!fixedTemplateId && (
-            <Field id="assign-template" label="Workout">
+            <Field id="assign-template" label="Rutina">
               <select
                 id="assign-template"
                 value={templateId}
@@ -110,20 +110,20 @@ export function AssignDialog({
           {!fixedMemberId && (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[0.8rem] font-medium text-zinc-300">Members ({selected.length} selected)</span>
+                <span className="text-[0.8rem] font-medium text-zinc-300">Socios ({selected.length} elegidos)</span>
                 {visibleMembers.length > 0 && (
                   <button
                     type="button"
                     className="text-xs text-brand-highlight hover:underline"
                     onClick={() => setSelected(selected.length === visibleMembers.length ? [] : visibleMembers.map((m) => m.id))}
                   >
-                    {selected.length === visibleMembers.length ? "Clear" : "Select all"}
+                    {selected.length === visibleMembers.length ? "Quitar todos" : "Elegir todos"}
                   </button>
                 )}
               </div>
               <div className="relative">
                 <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search members" className="pl-9" />
+                <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar socios" className="pl-9" />
               </div>
               <ul className="max-h-56 divide-y overflow-y-auto rounded-lg border">
                 {visibleMembers.map((m) => {
@@ -143,20 +143,20 @@ export function AssignDialog({
                     </li>
                   );
                 })}
-                {visibleMembers.length === 0 && <li className="p-4 text-center text-sm text-muted-foreground">No members available.</li>}
+                {visibleMembers.length === 0 && <li className="p-4 text-center text-sm text-muted-foreground">No hay socios disponibles.</li>}
               </ul>
             </div>
           )}
           <div className="grid grid-cols-2 gap-3">
-            <Field id="assign-start" label="Starts">
+            <Field id="assign-start" label="Empieza">
               <Input id="assign-start" type="date" value={startsOn} onChange={(e) => setStartsOn(e.target.value)} />
             </Field>
-            <Field id="assign-end" label="Ends (optional)">
+            <Field id="assign-end" label="Termina (opcional)">
               <Input id="assign-end" type="date" value={endsOn} min={startsOn} onChange={(e) => setEndsOn(e.target.value)} />
             </Field>
           </div>
           <fieldset className="space-y-2">
-            <legend className="text-[0.8rem] font-medium text-zinc-300">Training days (optional)</legend>
+            <legend className="text-[0.8rem] font-medium text-zinc-300">Días de entrenamiento (opcional)</legend>
             <div className="flex flex-wrap gap-1.5">
               {DAYS.map((d, i) => (
                 <button
@@ -174,11 +174,11 @@ export function AssignDialog({
               ))}
             </div>
           </fieldset>
-          <Field id="assign-notes" label="Note for the member (optional)">
-            <Input id="assign-notes" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} placeholder="Focus on form this week" />
+          <Field id="assign-notes" label="Nota para el socio (opcional)">
+            <Input id="assign-notes" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} placeholder="Esta semana enfocate en la técnica" />
           </Field>
           <Button className="w-full" onClick={submit} disabled={pending || !templateId}>
-            {pending && <Loader2 className="animate-spin" />} Assign workout
+            {pending && <Loader2 className="animate-spin" />} Asignar rutina
           </Button>
         </div>
       </DialogContent>

@@ -62,7 +62,7 @@ function CreateGymForm() {
         applyServerErrors(form, result.fieldErrors);
         return setError(result.error);
       }
-      toast.success("Your gym is ready. Welcome to GymOS!");
+      toast.success("Tu gimnasio está listo. ¡Bienvenido a GymOS!");
       router.replace(`/g/${result.data.slug}/admin?welcome=1`);
       router.refresh();
     });
@@ -71,10 +71,10 @@ function CreateGymForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormError message={error} />
-      <Field id="name" label="Gym name" error={errors.name?.message}>
+      <Field id="name" label="Nombre del gimnasio" error={errors.name?.message}>
         <Input id="name" placeholder="Iron Temple Fitness" aria-invalid={!!errors.name} {...form.register("name")} />
       </Field>
-      <Field id="slug" label="Gym URL" error={errors.slug?.message} hint="Members will see this in their app links.">
+      <Field id="slug" label="URL del gimnasio" error={errors.slug?.message} hint="Los socios lo van a ver en los enlaces de la app.">
         <div className="flex items-center rounded-lg border border-input bg-input/30 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
           <span className="pl-3 text-sm text-muted-foreground">gymos.app/g/</span>
           <input
@@ -85,13 +85,13 @@ function CreateGymForm() {
           />
         </div>
       </Field>
-      <Field id="timezone" label="Timezone" error={errors.timezone?.message} hint="Used for daily check-ins, streaks and reports.">
+      <Field id="timezone" label="Zona horaria" error={errors.timezone?.message} hint="Se usa para los ingresos diarios, las rachas y los reportes.">
         <TimezoneSelect id="timezone" value={form.watch("timezone")} onChange={(tz) => form.setValue("timezone", tz)} />
       </Field>
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} Create gym &amp; start trial
+        {pending && <Loader2 className="animate-spin" />} Crear gimnasio y empezar la prueba
       </Button>
-      <p className="text-center text-xs text-muted-foreground">14-day free trial on the Starter plan. You can change plans later.</p>
+      <p className="text-center text-xs text-muted-foreground">14 días de prueba gratis con el plan Starter. Después podés cambiar de plan.</p>
     </form>
   );
 }
@@ -108,7 +108,7 @@ export function JoinGymForm({ defaultCode = "" }: { defaultCode?: string }) {
     startTransition(async () => {
       const result = await joinGym(values);
       if (!result.ok) return setError(result.error);
-      toast.success("You're in! Welcome to your gym.");
+      toast.success("¡Listo! Ya sos parte de tu gimnasio.");
       router.replace(`/g/${result.data.slug}`);
       router.refresh();
     });
@@ -117,11 +117,11 @@ export function JoinGymForm({ defaultCode = "" }: { defaultCode?: string }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormError message={error} />
-      <Field id="code" label="Invite code" error={errors.code?.message} hint="Ask your gym for a code or use the invite link they shared.">
+      <Field id="code" label="Código de invitación" error={errors.code?.message} hint="Pedile un código a tu gimnasio o usá el enlace de invitación que te compartieron.">
         <Input id="code" placeholder="A1B2C3D4E5F6" className="font-mono tracking-widest uppercase" autoComplete="off" {...form.register("code")} />
       </Field>
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} Join gym
+        {pending && <Loader2 className="animate-spin" />} Unirme al gimnasio
       </Button>
     </form>
   );
@@ -132,10 +132,10 @@ export function OnboardingTabs({ initialMode }: { initialMode: "create" | "join"
     <Tabs defaultValue={initialMode} className="w-full">
       <TabsList className="grid w-full grid-cols-2">
         <TabsTrigger value="create">
-          <Building2 /> I run a gym
+          <Building2 /> Tengo un gimnasio
         </TabsTrigger>
         <TabsTrigger value="join">
-          <KeyRound /> I&apos;m joining a gym
+          <KeyRound /> Me uno a un gimnasio
         </TabsTrigger>
       </TabsList>
       <TabsContent value="create" className="pt-5">

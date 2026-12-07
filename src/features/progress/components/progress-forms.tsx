@@ -56,17 +56,17 @@ export function BodyMetricDialog({ gymId, today }: { gymId: string; today: strin
   return (
     <>
       <Button size="sm" onClick={() => setOpen(true)}>
-        <Plus /> Log measurements
+        <Plus /> Registrar medidas
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Log measurements</DialogTitle>
-            <DialogDescription>Fill in only what you measured. Only you and your trainers can see this.</DialogDescription>
+            <DialogTitle>Registrar medidas</DialogTitle>
+            <DialogDescription>Completá solo lo que mediste. Solo lo ven vos y tus entrenadores.</DialogDescription>
           </DialogHeader>
           <form onSubmit={onSubmit} className="space-y-4" noValidate>
             <FormError message={error} />
-            <Field id="bm-date" label="Date" error={errors.recorded_on?.message}>
+            <Field id="bm-date" label="Fecha" error={errors.recorded_on?.message}>
               <Input id="bm-date" type="date" max={today} {...form.register("recorded_on")} />
             </Field>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -76,11 +76,11 @@ export function BodyMetricDialog({ gymId, today }: { gymId: string; today: strin
                 </Field>
               ))}
             </div>
-            <Field id="bm-notes" label="Notes">
+            <Field id="bm-notes" label="Notas">
               <Textarea id="bm-notes" rows={2} maxLength={500} {...form.register("notes")} />
             </Field>
             <Button type="submit" className="w-full" disabled={pending}>
-              {pending && <Loader2 className="animate-spin" />} Save
+              {pending && <Loader2 className="animate-spin" />} Guardar
             </Button>
           </form>
         </DialogContent>
@@ -128,22 +128,22 @@ function GoalForm({ gymId, goal, onDone }: { gymId: string; goal?: GoalItem; onD
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormError message={error} />
-      <Field id="goal-title" label="Goal" error={errors.title?.message}>
-        <Input id="goal-title" placeholder="Squat 100 kg" maxLength={120} {...form.register("title")} />
+      <Field id="goal-title" label="Objetivo" error={errors.title?.message}>
+        <Input id="goal-title" placeholder="Sentadilla con 100 kg" maxLength={120} {...form.register("title")} />
       </Field>
       <div className="grid grid-cols-2 gap-3">
-        <Field id="goal-target" label="Target (optional)" error={errors.target_value?.message}>
+        <Field id="goal-target" label="Meta (opcional)" error={errors.target_value?.message}>
           <Input id="goal-target" type="number" inputMode="decimal" step="any" {...form.register("target_value")} />
         </Field>
-        <Field id="goal-unit" label="Unit" error={errors.unit?.message}>
-          <Input id="goal-unit" placeholder="kg, km, visits…" maxLength={20} {...form.register("unit")} />
+        <Field id="goal-unit" label="Unidad" error={errors.unit?.message}>
+          <Input id="goal-unit" placeholder="kg, km, visitas…" maxLength={20} {...form.register("unit")} />
         </Field>
       </div>
-      <Field id="goal-due" label="Target date (optional)" error={errors.due_on?.message}>
+      <Field id="goal-due" label="Fecha objetivo (opcional)" error={errors.due_on?.message}>
         <Input id="goal-due" type="date" {...form.register("due_on")} />
       </Field>
       <Button type="submit" className="w-full" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} Save goal
+        {pending && <Loader2 className="animate-spin" />} Guardar objetivo
       </Button>
     </form>
   );
@@ -154,12 +154,12 @@ export function NewGoalDialog({ gymId }: { gymId: string }) {
   return (
     <>
       <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
-        <Plus /> New goal
+        <Plus /> Nuevo objetivo
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>New goal</DialogTitle>
+            <DialogTitle>Nuevo objetivo</DialogTitle>
           </DialogHeader>
           {open && <GoalForm gymId={gymId} onDone={() => setOpen(false)} />}
         </DialogContent>
@@ -169,9 +169,9 @@ export function NewGoalDialog({ gymId }: { gymId: string }) {
 }
 
 const GOAL_META = {
-  active: { tone: "brand", label: "Active" },
-  achieved: { tone: "success", label: "Achieved" },
-  abandoned: { tone: "neutral", label: "Dropped" },
+  active: { tone: "brand", label: "Activo" },
+  achieved: { tone: "success", label: "Cumplido" },
+  abandoned: { tone: "neutral", label: "Abandonado" },
 } as const;
 
 export function GoalList({ gymId, goals }: { gymId: string; goals: GoalItem[] }) {
@@ -198,40 +198,40 @@ export function GoalList({ gymId, goals }: { gymId: string; goals: GoalItem[] })
             <div className="min-w-0 flex-1">
               <div className={g.status === "abandoned" ? "text-sm text-muted-foreground line-through" : "text-sm font-medium"}>{g.title}</div>
               <div className="text-xs text-muted-foreground">
-                {[g.target_value !== null ? `Target ${formatNumber(g.target_value)}${g.unit ? ` ${g.unit}` : ""}` : null, g.due_on ? `by ${formatDate(g.due_on)}` : null]
+                {[g.target_value !== null ? `Meta: ${formatNumber(g.target_value)}${g.unit ? ` ${g.unit}` : ""}` : null, g.due_on ? `para el ${formatDate(g.due_on)}` : null]
                   .filter(Boolean)
-                  .join(" · ") || "No target set"}
+                  .join(" · ") || "Sin meta definida"}
               </div>
             </div>
             <StatusBadge tone={GOAL_META[g.status].tone}>{GOAL_META[g.status].label}</StatusBadge>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button size="icon-sm" variant="ghost" aria-label={`Actions for ${g.title}`} disabled={pending}>
+                <Button size="icon-sm" variant="ghost" aria-label={`Acciones para ${g.title}`} disabled={pending}>
                   <MoreHorizontal />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 {g.status !== "achieved" && (
                   <DropdownMenuItem onSelect={() => run(() => setGoalStatus({ gymId, id: g.id, status: "achieved" }))}>
-                    <CheckCircle2 /> Mark achieved
+                    <CheckCircle2 /> Marcar como cumplido
                   </DropdownMenuItem>
                 )}
                 {g.status !== "active" && (
                   <DropdownMenuItem onSelect={() => run(() => setGoalStatus({ gymId, id: g.id, status: "active" }))}>
-                    <RotateCcw /> Reactivate
+                    <RotateCcw /> Reactivar
                   </DropdownMenuItem>
                 )}
                 {g.status === "active" && (
                   <DropdownMenuItem onSelect={() => run(() => setGoalStatus({ gymId, id: g.id, status: "abandoned" }))}>
-                    <XCircle /> Drop goal
+                    <XCircle /> Abandonar objetivo
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem onSelect={() => setEditing(g)}>
-                  <Pencil /> Edit
+                  <Pencil /> Editar
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive" onSelect={() => run(() => deleteGoal({ gymId, id: g.id }))}>
-                  <Trash2 /> Delete
+                  <Trash2 /> Eliminar
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -241,7 +241,7 @@ export function GoalList({ gymId, goals }: { gymId: string; goals: GoalItem[] })
       <Dialog open={editing !== null} onOpenChange={(o) => !o && setEditing(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Edit goal</DialogTitle>
+            <DialogTitle>Editar objetivo</DialogTitle>
           </DialogHeader>
           {editing && <GoalForm key={editing.id} gymId={gymId} goal={editing} onDone={() => setEditing(null)} />}
         </DialogContent>

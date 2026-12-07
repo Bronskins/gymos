@@ -22,9 +22,9 @@ export function PostComposer({ gymId, canCreateEvents }: { gymId: string; canCre
   const [pending, startTransition] = useTransition();
 
   const kinds: { value: Kind; label: string; icon: typeof MessageSquare }[] = [
-    { value: "post", label: "Post", icon: MessageSquare },
-    { value: "achievement", label: "Achievement", icon: Trophy },
-    ...(canCreateEvents ? [{ value: "event" as const, label: "Event", icon: CalendarDays }] : []),
+    { value: "post", label: "Publicación", icon: MessageSquare },
+    { value: "achievement", label: "Logro", icon: Trophy },
+    ...(canCreateEvents ? [{ value: "event" as const, label: "Evento", icon: CalendarDays }] : []),
   ];
 
   const submit = () =>
@@ -56,12 +56,12 @@ export function PostComposer({ gymId, canCreateEvents }: { gymId: string; canCre
         value={body}
         onChange={(e) => setBody(e.target.value)}
         maxLength={2000}
-        placeholder={kind === "achievement" ? "Share a win: a new PR, a streak, a milestone…" : kind === "event" ? "Describe the event" : "Say something to your gym"}
-        aria-label="Post text"
+        placeholder={kind === "achievement" ? "Compartí un logro: un nuevo récord, una racha, un hito…" : kind === "event" ? "Describí el evento" : "Contale algo a tu gimnasio"}
+        aria-label="Texto de la publicación"
       />
-      {kind === "event" && <Input type="datetime-local" value={eventAt} onChange={(e) => setEventAt(e.target.value)} aria-label="Event date and time" className="w-auto" />}
+      {kind === "event" && <Input type="datetime-local" value={eventAt} onChange={(e) => setEventAt(e.target.value)} aria-label="Fecha y hora del evento" className="w-auto" />}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex gap-1" role="radiogroup" aria-label="Post type">
+        <div className="flex gap-1" role="radiogroup" aria-label="Tipo de publicación">
           {kinds.map((k) => (
             <button
               key={k.value}
@@ -79,7 +79,7 @@ export function PostComposer({ gymId, canCreateEvents }: { gymId: string; canCre
           ))}
         </div>
         <Button size="sm" onClick={submit} disabled={pending || !body.trim()}>
-          {pending ? <Loader2 className="animate-spin" /> : <Send />} Post
+          {pending ? <Loader2 className="animate-spin" /> : <Send />} Publicar
         </Button>
       </div>
     </div>

@@ -8,15 +8,15 @@ import { revokeInvite } from "../actions";
 import { CopyButton } from "./invite-dialog";
 
 export function inviteState(i: GymInviteRow) {
-  if (i.revoked_at) return { tone: "neutral" as const, label: "Revoked" };
-  if (i.expires_at && new Date(i.expires_at) < new Date()) return { tone: "neutral" as const, label: "Expired" };
-  if (i.max_uses !== null && i.use_count >= i.max_uses) return { tone: "neutral" as const, label: "Used up" };
-  return { tone: "success" as const, label: "Active" };
+  if (i.revoked_at) return { tone: "neutral" as const, label: "Revocada" };
+  if (i.expires_at && new Date(i.expires_at) < new Date()) return { tone: "neutral" as const, label: "Vencida" };
+  if (i.max_uses !== null && i.use_count >= i.max_uses) return { tone: "neutral" as const, label: "Agotada" };
+  return { tone: "success" as const, label: "Activa" };
 }
 
 export function InvitesList({ invites, gymId, siteUrl }: { invites: GymInviteRow[]; gymId: string; siteUrl: string }) {
   if (!invites.length) {
-    return <p className="text-sm text-muted-foreground">No invites yet. Create one to start onboarding people.</p>;
+    return <p className="text-sm text-muted-foreground">Todavía no hay invitaciones. Creá una para empezar a sumar gente.</p>;
   }
   return (
     <ul className="divide-y">
@@ -36,15 +36,15 @@ export function InvitesList({ invites, gymId, siteUrl }: { invites: GymInviteRow
                 <div className="text-xs text-muted-foreground">
                   {ROLE_LABELS[i.role]} · {i.label ? `${i.label} · ` : ""}
                   {i.use_count}
-                  {i.max_uses ? ` / ${i.max_uses}` : ""} used · {i.expires_at ? `expires ${formatDate(i.expires_at)}` : "no expiry"}
+                  {i.max_uses ? ` / ${i.max_uses}` : ""} usos · {i.expires_at ? `vence el ${formatDate(i.expires_at)}` : "sin vencimiento"}
                 </div>
               </div>
             </div>
-            {state.label === "Active" && (
+            {state.label === "Activa" && (
               <div className="flex gap-2">
-                <CopyButton value={`${siteUrl}/join/${i.code}`} label="Copy link" />
-                <ActionButton action={revokeInvite} payload={{ gymId, inviteId: i.id }} variant="ghost" confirm={{ title: "Revoke this invite?", description: "The code will stop working immediately. People who already joined are not affected.", destructive: true }} confirmLabel="Revoke">
-                  Revoke
+                <CopyButton value={`${siteUrl}/join/${i.code}`} label="Copiar enlace" />
+                <ActionButton action={revokeInvite} payload={{ gymId, inviteId: i.id }} variant="ghost" confirm={{ title: "¿Revocar esta invitación?", description: "El código va a dejar de funcionar de inmediato. Quienes ya se unieron no se ven afectados.", destructive: true }} confirmLabel="Revocar">
+                  Revocar
                 </ActionButton>
               </div>
             )}

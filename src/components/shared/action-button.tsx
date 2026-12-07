@@ -24,7 +24,7 @@ export function ActionButton<P>({
   payload,
   children,
   confirm,
-  confirmLabel = "Confirm",
+  confirmLabel = "Confirmar",
   variant = "outline",
   size = "sm",
   className,
@@ -75,7 +75,7 @@ export function ActionButton<P>({
             {confirm.description && <AlertDialogDescription>{confirm.description}</AlertDialogDescription>}
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={pending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               onClick={(e) => {
                 e.preventDefault();

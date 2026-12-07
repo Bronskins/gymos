@@ -58,13 +58,13 @@ export function Kiosk({ gymId, slug, gymName }: { gymId: string; slug: string; g
     <div className="gymos-hero flex min-h-dvh flex-col items-center justify-center gap-8 px-6 py-10 text-center">
       <div className="space-y-2">
         <p className="text-sm tracking-[0.2em] text-brand-highlight uppercase">{gymName}</p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">Scan to check in</h1>
-        <p className="text-muted-foreground">Open your phone camera and point it at the code.</p>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">Escaneá para ingresar</h1>
+        <p className="text-muted-foreground">Abrí la cámara del celular y apuntá al código.</p>
       </div>
 
       <div className="relative rounded-[2rem] bg-white p-5 shadow-[0_30px_80px_-20px_var(--primary)]">
         {svg ? (
-          <div className="size-[min(70vw,420px)] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: svg }} aria-label="Check-in QR code" role="img" />
+          <div className="size-[min(70vw,420px)] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: svg }} aria-label="Código QR de ingreso" role="img" />
         ) : (
           <div className="grid size-[min(70vw,420px)] place-items-center text-zinc-500">
             <RefreshCw className="size-8 animate-spin" />
@@ -76,17 +76,17 @@ export function Kiosk({ gymId, slug, gymName }: { gymId: string; slug: string; g
         <div className="h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden>
           <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${pct}%` }} />
         </div>
-        <p className="text-xs text-muted-foreground">{error ? <span className="text-destructive">{error}</span> : `Code refreshes automatically · ${remaining}s`}</p>
+        <p className="text-xs text-muted-foreground">{error ? <span className="text-destructive">{error}</span> : `El código se renueva solo · ${remaining} s`}</p>
       </div>
 
       <div className="flex items-center gap-6">
         <div className="flex items-center gap-2 text-lg">
           <Users className="size-5 text-brand-highlight" />
           <span className="tabular font-semibold">{token?.checkinsToday ?? "—"}</span>
-          <span className="text-muted-foreground">check-ins today</span>
+          <span className="text-muted-foreground">ingresos hoy</span>
         </div>
         <Button variant="outline" size="sm" onClick={() => void document.documentElement.requestFullscreen?.()}>
-          <Maximize2 /> Full screen
+          <Maximize2 /> Pantalla completa
         </Button>
       </div>
     </div>

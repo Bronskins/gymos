@@ -33,14 +33,14 @@ export function MembershipEditor({
 
   return (
     <div className="space-y-4">
-      <Field id="m-status" label="Membership status" hint="Inactive or suspended members lose access to the gym's app.">
+      <Field id="m-status" label="Estado de la membresía" hint="Los socios inactivos o suspendidos pierden el acceso a la app del gimnasio.">
         <select id="m-status" value={value} onChange={(e) => setValue(e.target.value as MembershipStatus)} className={SELECT}>
-          <option value="active">Active</option>
-          <option value="inactive">Inactive</option>
-          <option value="suspended">Suspended</option>
+          <option value="active">Activa</option>
+          <option value="inactive">Inactiva</option>
+          <option value="suspended">Suspendida</option>
         </select>
       </Field>
-      <Field id="m-notes" label="Staff notes" hint="Only visible to staff.">
+      <Field id="m-notes" label="Notas del staff" hint="Solo las ve el staff.">
         <Textarea id="m-notes" rows={3} value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} />
       </Field>
       <Button
@@ -54,7 +54,7 @@ export function MembershipEditor({
           })
         }
       >
-        {pending && <Loader2 className="animate-spin" />} Save
+        {pending && <Loader2 className="animate-spin" />} Guardar
       </Button>
     </div>
   );
@@ -64,10 +64,10 @@ export function TrainerPicker({ gymId, memberId, trainers }: { gymId: string; me
   const router = useRouter();
   const [trainerId, setTrainerId] = useState(trainers[0]?.id ?? "");
   const [pending, startTransition] = useTransition();
-  if (!trainers.length) return <p className="text-xs text-muted-foreground">No more trainers available to assign.</p>;
+  if (!trainers.length) return <p className="text-xs text-muted-foreground">No hay más entrenadores disponibles para asignar.</p>;
   return (
     <div className="flex gap-2">
-      <select value={trainerId} onChange={(e) => setTrainerId(e.target.value)} className={SELECT} aria-label="Trainer">
+      <select value={trainerId} onChange={(e) => setTrainerId(e.target.value)} className={SELECT} aria-label="Entrenador">
         {trainers.map((t) => (
           <option key={t.id} value={t.id}>
             {t.name}
@@ -85,7 +85,7 @@ export function TrainerPicker({ gymId, memberId, trainers }: { gymId: string; me
           })
         }
       >
-        {pending && <Loader2 className="animate-spin" />} Assign
+        {pending && <Loader2 className="animate-spin" />} Asignar
       </Button>
     </div>
   );
@@ -102,23 +102,23 @@ export function AdjustPointsDialog({ gymId, memberId, memberName }: { gymId: str
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
-          <Coins /> Adjust points
+          <Coins /> Ajustar puntos
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Adjust points</DialogTitle>
+          <DialogTitle>Ajustar puntos</DialogTitle>
           <DialogDescription>
-            Adds an auditable entry to {memberName}&apos;s ledger. Use a negative number to deduct.
+            Agrega un movimiento auditable al historial de puntos de {memberName}. Usá un número negativo para descontar.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <FormError message={error} />
-          <Field id="pts-amount" label="Amount">
+          <Field id="pts-amount" label="Cantidad">
             <Input id="pts-amount" type="number" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="50" />
           </Field>
-          <Field id="pts-note" label="Reason">
-            <Input id="pts-note" value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="Bonus for referring a friend" />
+          <Field id="pts-note" label="Motivo">
+            <Input id="pts-note" value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="Bonificación por traer a un amigo" />
           </Field>
           <Button
             className="w-full"
@@ -136,7 +136,7 @@ export function AdjustPointsDialog({ gymId, memberId, memberName }: { gymId: str
               })
             }
           >
-            {pending && <Loader2 className="animate-spin" />} Save adjustment
+            {pending && <Loader2 className="animate-spin" />} Guardar ajuste
           </Button>
         </div>
       </DialogContent>

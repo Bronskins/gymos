@@ -9,7 +9,7 @@ import { ROLE_LABELS } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Join a gym" };
+export const metadata: Metadata = { title: "Unirte a un gimnasio" };
 
 export default async function JoinPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
@@ -26,16 +26,16 @@ export default async function JoinPage({ params }: { params: Promise<{ code: str
         {!invite || !invite.is_valid ? (
           <div className="space-y-3">
             <CircleX className="mx-auto size-10 text-destructive" />
-            <h1 className="text-xl font-semibold">This invite isn&apos;t valid</h1>
-            <p className="text-sm text-muted-foreground">It may have expired or reached its limit. Ask your gym for a new link.</p>
+            <h1 className="text-xl font-semibold">Esta invitación no es válida</h1>
+            <p className="text-sm text-muted-foreground">Puede que haya vencido o alcanzado su límite. Pedile un enlace nuevo a tu gimnasio.</p>
           </div>
         ) : (
           <div className="space-y-6">
             <GymMark name={invite.gym_name} logoUrl={invite.logo_url} className="mx-auto size-16 rounded-2xl text-lg" />
             <div className="space-y-1.5">
-              <h1 className="text-xl font-semibold">Join {invite.gym_name}</h1>
+              <h1 className="text-xl font-semibold">Unite a {invite.gym_name}</h1>
               <p className="text-sm text-muted-foreground">
-                You&apos;ve been invited as a <span className="text-foreground">{ROLE_LABELS[invite.role].toLowerCase()}</span>.
+                Te invitaron como <span className="text-foreground">{ROLE_LABELS[invite.role].toLowerCase()}</span>.
               </p>
             </div>
             {user ? (
@@ -45,10 +45,10 @@ export default async function JoinPage({ params }: { params: Promise<{ code: str
             ) : (
               <div className="flex flex-col gap-2">
                 <Button asChild size="lg">
-                  <Link href={`/signup?next=${encodeURIComponent(next)}`}>Create account to join</Link>
+                  <Link href={`/signup?next=${encodeURIComponent(next)}`}>Crear cuenta para unirme</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <Link href={`/login?next=${encodeURIComponent(next)}`}>I already have an account</Link>
+                  <Link href={`/login?next=${encodeURIComponent(next)}`}>Ya tengo cuenta</Link>
                 </Button>
               </div>
             )}

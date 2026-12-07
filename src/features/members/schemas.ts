@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 
 export const createInviteSchema = z.object({
@@ -26,8 +26,8 @@ export const trainerAssignmentSchema = z.object({ gymId: z.uuid(), trainerId: z.
 export const adjustPointsSchema = z.object({
   gymId: z.uuid(),
   memberId: z.uuid(),
-  amount: z.coerce.number().int().refine((n) => n !== 0, "Amount can't be zero").refine((n) => Math.abs(n) <= 100000, "Too large"),
-  note: z.string().trim().min(3, "Explain the reason").max(300),
+  amount: z.coerce.number().int().refine((n) => n !== 0, "La cantidad no puede ser cero").refine((n) => Math.abs(n) <= 100000, "Es demasiado grande"),
+  note: z.string().trim().min(3, "Explicá el motivo").max(300),
 });
 
 export const manualCheckInSchema = z.object({ gymId: z.uuid(), memberId: z.uuid() });

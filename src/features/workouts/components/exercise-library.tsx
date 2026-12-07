@@ -18,6 +18,7 @@ import type { ExerciseRow } from "@/lib/supabase/database.types";
 import { cn } from "@/lib/utils";
 import { archiveExercise, saveExercise } from "../actions";
 import { CATEGORIES, exerciseSchema } from "../schemas";
+import { categoryLabel } from "../labels";
 
 export type ExerciseItem = Pick<
   ExerciseRow,
@@ -61,42 +62,42 @@ function ExerciseForm({ gymId, exercise, onDone }: { gymId: string; exercise?: E
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormError message={error} />
-      <Field id="ex-name" label="Name" error={errors.name?.message}>
+      <Field id="ex-name" label="Nombre" error={errors.name?.message}>
         <Input id="ex-name" {...form.register("name")} />
       </Field>
       <div className="grid gap-3 sm:grid-cols-3">
-        <Field id="ex-category" label="Category">
+        <Field id="ex-category" label="Categoría">
           <select id="ex-category" className={SELECT_CLASS} {...form.register("category")}>
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
-                {c}
+                {categoryLabel(c)}
               </option>
             ))}
           </select>
         </Field>
-        <Field id="ex-muscle" label="Muscle group">
-          <Input id="ex-muscle" placeholder="Legs" {...form.register("muscle_group")} />
+        <Field id="ex-muscle" label="Grupo muscular">
+          <Input id="ex-muscle" placeholder="Piernas" {...form.register("muscle_group")} />
         </Field>
-        <Field id="ex-equipment" label="Equipment">
-          <Input id="ex-equipment" placeholder="Barbell" {...form.register("equipment")} />
+        <Field id="ex-equipment" label="Equipamiento">
+          <Input id="ex-equipment" placeholder="Barra" {...form.register("equipment")} />
         </Field>
       </div>
-      <Field id="ex-description" label="Short description">
+      <Field id="ex-description" label="Descripción corta">
         <Textarea id="ex-description" rows={2} {...form.register("description")} />
       </Field>
-      <Field id="ex-instructions" label="How to perform it">
+      <Field id="ex-instructions" label="Cómo se hace">
         <Textarea id="ex-instructions" rows={4} {...form.register("instructions")} />
       </Field>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field id="ex-image" label="Image URL" error={errors.image_url?.message}>
+        <Field id="ex-image" label="URL de la imagen" error={errors.image_url?.message}>
           <Input id="ex-image" placeholder="https://…" {...form.register("image_url")} />
         </Field>
-        <Field id="ex-video" label="Video URL" error={errors.video_url?.message} hint="YouTube, Vimeo or any https link">
+        <Field id="ex-video" label="URL del video" error={errors.video_url?.message} hint="YouTube, Vimeo o cualquier enlace https">
           <Input id="ex-video" placeholder="https://…" {...form.register("video_url")} />
         </Field>
       </div>
       <Button type="submit" className="w-full" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} Save exercise
+        {pending && <Loader2 className="animate-spin" />} Guardar ejercicio
       </Button>
     </form>
   );
@@ -131,25 +132,25 @@ export function ExerciseLibrary({ exercises, gymId, canEdit }: { exercises: Exer
                 category === c ? "border-primary/50 bg-brand-soft text-foreground" : "text-muted-foreground hover:text-foreground",
               )}
             >
-              {c}
+              {categoryLabel(c)}
             </button>
           ))}
         </div>
         <div className="flex gap-2">
           <div className="relative w-full lg:w-64">
             <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search exercises" className="pl-9" aria-label="Search exercises" />
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar ejercicios" className="pl-9" aria-label="Buscar ejercicios" />
           </div>
           {canEdit && (
             <Button onClick={() => setEditing("new")}>
-              <Plus /> New
+              <Plus /> Nuevo
             </Button>
           )}
         </div>
       </div>
 
       {filtered.length === 0 ? (
-        <EmptyState icon={Dumbbell} title="No exercises found" description="Try another search or category." />
+        <EmptyState icon={Dumbbell} title="No se encontraron ejercicios" description="Probá con otra búsqueda o categoría." />
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((e) => (
@@ -169,13 +170,13 @@ export function ExerciseLibrary({ exercises, gymId, canEdit }: { exercises: Exer
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium">{e.name}</span>
                 <span className="block truncate text-xs text-muted-foreground">
-                  {[e.muscle_group, e.equipment].filter(Boolean).join(" · ") || e.category}
+                  {[e.muscle_group, e.equipment].filter(Boolean).join(" · ") || categoryLabel(e.category)}
                 </span>
               </span>
               {e.gym_id === null ? (
-                <Badge variant="outline" className="text-[0.65rem] text-muted-foreground">Library</Badge>
+                <Badge variant="outline" className="text-[0.65rem] text-muted-foreground">Biblioteca</Badge>
               ) : (
-                <Badge variant="outline" className="border-primary/30 text-[0.65rem] text-brand-highlight">Custom</Badge>
+                <Badge variant="outline" className="border-primary/30 text-[0.65rem] text-brand-highlight">Propio</Badge>
               )}
             </button>
           ))}
@@ -188,8 +189,8 @@ export function ExerciseLibrary({ exercises, gymId, canEdit }: { exercises: Exer
             <>
               <SheetHeader>
                 <SheetTitle>{viewing.name}</SheetTitle>
-                <SheetDescription className="capitalize">
-                  {[viewing.category, viewing.muscle_group, viewing.equipment].filter(Boolean).join(" · ")}
+                <SheetDescription>
+                  {[categoryLabel(viewing.category), viewing.muscle_group, viewing.equipment].filter(Boolean).join(" · ")}
                 </SheetDescription>
               </SheetHeader>
               <div className="space-y-5 px-4 pb-6">
@@ -200,14 +201,14 @@ export function ExerciseLibrary({ exercises, gymId, canEdit }: { exercises: Exer
                 {viewing.description && <p className="text-sm text-zinc-300">{viewing.description}</p>}
                 {viewing.instructions && (
                   <div>
-                    <h3 className="mb-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">How to</h3>
+                    <h3 className="mb-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">Cómo se hace</h3>
                     <p className="text-sm leading-relaxed whitespace-pre-line text-zinc-300">{viewing.instructions}</p>
                   </div>
                 )}
                 {viewing.video_url && (
                   <Button asChild variant="outline" className="w-full">
                     <a href={viewing.video_url} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink /> Watch video
+                      <ExternalLink /> Ver video
                     </a>
                   </Button>
                 )}
@@ -221,18 +222,18 @@ export function ExerciseLibrary({ exercises, gymId, canEdit }: { exercises: Exer
                         setViewing(null);
                       }}
                     >
-                      <Pencil /> Edit
+                      <Pencil /> Editar
                     </Button>
                     <ActionButton
                       action={archiveExercise}
                       payload={{ gymId, id: viewing.id }}
                       variant="ghost"
                       size="default"
-                      confirm={{ title: "Archive this exercise?", description: "It disappears from the library. Existing workouts and history keep it." }}
-                      confirmLabel="Archive"
+                      confirm={{ title: "¿Archivar este ejercicio?", description: "Desaparece de la biblioteca. Las rutinas y el historial existentes lo conservan." }}
+                      confirmLabel="Archivar"
                       onDone={() => setViewing(null)}
                     >
-                      Archive
+                      Archivar
                     </ActionButton>
                   </div>
                 )}
@@ -245,8 +246,8 @@ export function ExerciseLibrary({ exercises, gymId, canEdit }: { exercises: Exer
       <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
         <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>{editing === "new" ? "New exercise" : "Edit exercise"}</DialogTitle>
-            <DialogDescription>Custom exercises are only visible to your gym.</DialogDescription>
+            <DialogTitle>{editing === "new" ? "Nuevo ejercicio" : "Editar ejercicio"}</DialogTitle>
+            <DialogDescription>Los ejercicios propios solo los ve tu gimnasio.</DialogDescription>
           </DialogHeader>
           {editing && <ExerciseForm gymId={gymId} exercise={editing === "new" ? undefined : editing} onDone={() => setEditing(null)} />}
         </DialogContent>

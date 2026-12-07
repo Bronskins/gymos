@@ -8,7 +8,7 @@ import { requireGym } from "@/lib/auth/session";
 import { env } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Members" };
+export const metadata: Metadata = { title: "Socios" };
 
 export default async function MembersPage({
   params,
@@ -48,13 +48,13 @@ export default async function MembersPage({
   return (
     <div className="space-y-8">
       <PageHeader
-        title={canManage ? "Members" : "My members"}
-        description={canManage ? `${rows.length} people train at ${ctx.gym.name}.` : "Members assigned to you."}
+        title={canManage ? "Socios" : "Mis socios"}
+        description={canManage ? `${rows.length} personas entrenan en ${ctx.gym.name}.` : "Socios asignados a vos."}
         actions={canManage && <InviteDialog gymId={ctx.gym.id} allowedRoles={["member"]} defaultOpen={invite === "1"} />}
       />
       <MembersTable rows={rows} basePath={`/g/${slug}/admin/members`} initialFilter={activity} />
       {canManage && (
-        <Section title="Member invites" description="Share a link or code. Each person creates their own account and joins instantly.">
+        <Section title="Invitaciones para socios" description="Compartí un enlace o código. Cada persona crea su propia cuenta y se une al instante.">
           <InvitesList invites={invites ?? []} gymId={ctx.gym.id} siteUrl={env.siteUrl} />
         </Section>
       )}

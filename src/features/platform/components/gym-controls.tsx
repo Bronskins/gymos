@@ -27,10 +27,10 @@ const SELECT_CLASS =
   "h-10 w-full rounded-lg border border-input bg-input/30 px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
 const STATUS_COPY: Record<GymStatus, { label: string; effect: string }> = {
-  trial: { label: "Trial", effect: "The gym works normally and is shown as on trial." },
-  active: { label: "Active", effect: "The gym works normally." },
-  suspended: { label: "Suspended", effect: "Everyone in the gym loses access to it until it is reactivated. No data is deleted." },
-  archived: { label: "Archived", effect: "The gym is closed: nobody can use it or join it. No data is deleted." },
+  trial: { label: "Prueba", effect: "El gimnasio funciona normalmente y figura como en período de prueba." },
+  active: { label: "Activo", effect: "El gimnasio funciona normalmente." },
+  suspended: { label: "Suspendido", effect: "Todos los miembros del gimnasio pierden el acceso hasta que se reactive. No se borra ningún dato." },
+  archived: { label: "Archivado", effect: "El gimnasio está cerrado: nadie puede usarlo ni unirse. No se borra ningún dato." },
 };
 
 export function GymStatusControl({ gymId, gymName, status }: { gymId: string; gymName: string; status: GymStatus }) {
@@ -50,7 +50,7 @@ export function GymStatusControl({ gymId, gymName, status }: { gymId: string; gy
 
   return (
     <div className="space-y-2">
-      <Field id="gym-status" label="Gym status" hint={STATUS_COPY[status].effect}>
+      <Field id="gym-status" label="Estado del gimnasio" hint={STATUS_COPY[status].effect}>
         <select id="gym-status" className={SELECT_CLASS} value={status} disabled={pending} onChange={(e) => setNext(e.target.value as GymStatus)}>
           {(Object.keys(STATUS_COPY) as GymStatus[]).map((s) => (
             <option key={s} value={s}>
@@ -63,12 +63,12 @@ export function GymStatusControl({ gymId, gymName, status }: { gymId: string; gy
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Change {gymName} to {next ? STATUS_COPY[next].label.toLowerCase() : ""}?
+              ¿Cambiar {gymName} a {next ? STATUS_COPY[next].label.toLowerCase() : ""}?
             </AlertDialogTitle>
-            <AlertDialogDescription>{next ? STATUS_COPY[next].effect : ""} The change is recorded in the gym&apos;s audit log.</AlertDialogDescription>
+            <AlertDialogDescription>{next ? STATUS_COPY[next].effect : ""} El cambio queda registrado en la auditoría del gimnasio.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={pending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               onClick={(e) => {
                 e.preventDefault();
@@ -77,7 +77,7 @@ export function GymStatusControl({ gymId, gymName, status }: { gymId: string; gy
               disabled={pending}
               className={next === "suspended" || next === "archived" ? "bg-destructive text-white hover:bg-destructive/90" : undefined}
             >
-              {pending && <Loader2 className="animate-spin" />} Change status
+              {pending && <Loader2 className="animate-spin" />} Cambiar estado
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -137,7 +137,7 @@ export function SubscriptionForm({
               ))}
           </select>
         </Field>
-        <Field id="sub-status" label="Subscription status">
+        <Field id="sub-status" label="Estado de la suscripción">
           <select id="sub-status" className={SELECT_CLASS} {...form.register("status")}>
             {(Object.keys(SUBSCRIPTION_LABELS) as SubscriptionStatus[]).map((s) => (
               <option key={s} value={s}>
@@ -146,18 +146,18 @@ export function SubscriptionForm({
             ))}
           </select>
         </Field>
-        <Field id="sub-trial" label="Trial ends" error={errors.trial_ends_at?.message}>
+        <Field id="sub-trial" label="Fin de la prueba" error={errors.trial_ends_at?.message}>
           <Input id="sub-trial" type="date" {...form.register("trial_ends_at")} />
         </Field>
-        <Field id="sub-period" label="Current period ends" error={errors.current_period_end?.message}>
+        <Field id="sub-period" label="Fin del período actual" error={errors.current_period_end?.message}>
           <Input id="sub-period" type="date" {...form.register("current_period_end")} />
         </Field>
       </div>
       <p className="text-xs text-muted-foreground">
-        Billing isn&apos;t connected to a payment provider yet, so these fields are kept by hand. Changing them doesn&apos;t charge anyone.
+        El cobro todavía no está conectado a un proveedor de pagos, así que estos campos se cargan a mano. Cambiarlos no le cobra a nadie.
       </p>
       <Button type="submit" disabled={pending || !isDirty}>
-        {pending && <Loader2 className="animate-spin" />} Save subscription
+        {pending && <Loader2 className="animate-spin" />} Guardar suscripción
       </Button>
     </form>
   );

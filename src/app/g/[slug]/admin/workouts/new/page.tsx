@@ -7,7 +7,7 @@ import { listExercises } from "@/features/workouts/queries";
 import { requireGym } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "New workout" };
+export const metadata: Metadata = { title: "Nueva rutina" };
 
 export default async function NewWorkoutPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -16,9 +16,9 @@ export default async function NewWorkoutPage({ params }: { params: Promise<{ slu
   return (
     <div className="space-y-8">
       <Link href={`/g/${slug}/admin/workouts`} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ChevronLeft className="size-4" /> Workouts
+        <ChevronLeft className="size-4" /> Rutinas
       </Link>
-      <PageHeader title="New workout" description="Build a routine your members can follow and log." />
+      <PageHeader title="Nueva rutina" description="Armá una rutina que tus socios puedan seguir y registrar." />
       <TemplateBuilder gymId={ctx.gym.id} slug={slug} exercises={exercises} />
     </div>
   );

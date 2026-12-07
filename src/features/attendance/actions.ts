@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { createClient } from "@/lib/supabase/server";
 import { check, runAction, type ActionResult } from "@/lib/actions";
 import { requireUser } from "@/lib/auth/session";

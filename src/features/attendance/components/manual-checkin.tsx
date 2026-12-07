@@ -32,7 +32,7 @@ export function ManualCheckIn({
     <div className="space-y-3">
       <div className="relative">
         <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Type a member's name" className="pl-9" aria-label="Find member to check in" />
+        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Escribí el nombre del socio" className="pl-9" aria-label="Buscar socio para registrar su ingreso" />
       </div>
       {results.length > 0 && (
         <ul className="divide-y rounded-lg border">
@@ -43,7 +43,7 @@ export function ManualCheckIn({
                 <PersonCell name={m.name} src={m.avatarUrl} />
                 {done ? (
                   <span className="inline-flex items-center gap-1 text-xs text-success">
-                    <Check className="size-3.5" /> Checked in
+                    <Check className="size-3.5" /> Ya ingresó
                   </span>
                 ) : (
                   <Button
@@ -55,13 +55,13 @@ export function ManualCheckIn({
                         const result = await recordManualCheckIn({ gymId, memberId: m.id });
                         setBusy(null);
                         if (!result.ok) return void toast.error(result.error);
-                        toast.success(`${m.name} checked in`);
+                        toast.success(`Ingreso de ${m.name} registrado`);
                         setQuery("");
                         router.refresh();
                       });
                     }}
                   >
-                    {busy === m.id && <Loader2 className="animate-spin" />} Check in
+                    {busy === m.id && <Loader2 className="animate-spin" />} Registrar ingreso
                   </Button>
                 )}
               </li>

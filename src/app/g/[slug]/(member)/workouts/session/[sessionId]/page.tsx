@@ -10,9 +10,9 @@ import { getOwnSession, getPreviousSets, listExercises } from "@/features/workou
 import { requireGym } from "@/lib/auth/session";
 import { formatDateTime, formatDuration, formatNumber } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
-export const metadata: Metadata = { title: "Workout" };
+export const metadata: Metadata = { title: "Entrenamiento" };
 
 export default async function SessionPage({ params }: { params: Promise<{ slug: string; sessionId: string }> }) {
   const { slug, sessionId } = await params;
@@ -74,38 +74,38 @@ export default async function SessionPage({ params }: { params: Promise<{ slug: 
     <div className="space-y-6">
       <Button asChild variant="ghost" size="sm" className="-ml-2">
         <Link href={base}>
-          <ArrowLeft /> Workouts
+          <ArrowLeft /> Rutinas
         </Link>
       </Button>
-      <PageHeader eyebrow={session.status === "completed" ? "Completed" : "Abandoned"} title={session.title} description={formatDateTime(session.completed_at ?? session.started_at)} />
+      <PageHeader eyebrow={session.status === "completed" ? "Terminado" : "Abandonado"} title={session.title} description={formatDateTime(session.completed_at ?? session.started_at)} />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Duration" value={durationSecs ? formatDuration(durationSecs) : "—"} icon={Clock} />
-        <StatCard label="Sets" value={formatNumber(sets.length)} icon={Layers} tone="brand" />
-        <StatCard label="Volume" value={volume ? `${formatNumber(Math.round(volume))} kg` : "—"} hint="Reps × weight" icon={Weight} />
-        <StatCard label="Effort" value={session.perceived_effort ? `${session.perceived_effort}/10` : "—"} icon={Gauge} />
+        <StatCard label="Duración" value={durationSecs ? formatDuration(durationSecs) : "—"} icon={Clock} />
+        <StatCard label="Series" value={formatNumber(sets.length)} icon={Layers} tone="brand" />
+        <StatCard label="Volumen" value={volume ? `${formatNumber(Math.round(volume))} kg` : "—"} hint="Reps × peso" icon={Weight} />
+        <StatCard label="Esfuerzo" value={session.perceived_effort ? `${session.perceived_effort}/10` : "—"} icon={Gauge} />
       </div>
 
       {session.notes && (
-        <Section title="Notes">
+        <Section title="Notas">
           <p className="text-sm whitespace-pre-line text-zinc-300">{session.notes}</p>
         </Section>
       )}
 
-      <Section title="Exercises">
+      <Section title="Ejercicios">
         {groups.size === 0 ? (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <CalendarDays className="size-4" /> No sets were logged.
+            <CalendarDays className="size-4" /> No se registraron series.
           </p>
         ) : (
           <ol className="space-y-5">
             {[...groups.entries()].map(([exerciseId, list]) => (
               <li key={exerciseId}>
-                <h3 className="mb-2 font-medium">{names.get(exerciseId) ?? "Exercise"}</h3>
+                <h3 className="mb-2 font-medium">{names.get(exerciseId) ?? "Ejercicio"}</h3>
                 <ol className="space-y-1">
                   {list.map((s) => (
                     <li key={s.id} className="tabular flex gap-4 rounded-lg bg-white/[0.03] px-3 py-1.5 text-sm">
-                      <span className="w-12 text-xs text-muted-foreground">Set {s.set_number}</span>
+                      <span className="w-12 text-xs text-muted-foreground">Serie {s.set_number}</span>
                       <span>
                         {[s.reps !== null ? `${s.reps} reps` : null, s.weight_kg !== null ? `${s.weight_kg} kg` : null, s.duration_seconds !== null ? formatDuration(s.duration_seconds) : null]
                           .filter(Boolean)

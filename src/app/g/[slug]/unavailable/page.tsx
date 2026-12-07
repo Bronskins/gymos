@@ -17,16 +17,16 @@ export default async function UnavailablePage({ params }: { params: Promise<{ sl
       <div className="gymos-card w-full max-w-md space-y-5 p-8 text-center">
         <GymMark name={ctx.gym.name} logoUrl={ctx.gym.logo_url} className="mx-auto size-14" />
         <PauseCircle className="mx-auto size-8 text-warning" />
-        <h1 className="text-xl font-semibold">{gymDown ? `${ctx.gym.name} is temporarily unavailable` : "Your membership is not active"}</h1>
+        <h1 className="text-xl font-semibold">{gymDown ? `${ctx.gym.name} no está disponible por el momento` : "Tu membresía no está activa"}</h1>
         <p className="text-sm text-muted-foreground">
           {gymDown
             ? ctx.membership.role === "owner"
-              ? "This gym account has been suspended. Please contact GymOS support to restore access."
-              : "Your gym's GymOS account is paused. Please contact the gym for details."
-            : "Please contact the front desk to reactivate your membership."}
+              ? "La cuenta de este gimnasio fue suspendida. Comunicate con el soporte de GymOS para recuperar el acceso."
+              : "La cuenta de GymOS de tu gimnasio está pausada. Consultá con el gimnasio."
+            : "Acercate a recepción para reactivar tu membresía."}
         </p>
         <Button asChild variant="outline">
-          <Link href="/gyms?stay=1">Back to my gyms</Link>
+          <Link href="/gyms?stay=1">Volver a mis gimnasios</Link>
         </Button>
       </div>
     </div>

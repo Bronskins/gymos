@@ -4,7 +4,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "GymOS",
     short_name: "GymOS",
-    description: "Your gym, in your pocket.",
+    description: "Tu gimnasio, en tu bolsillo.",
+    lang: "es",
     start_url: "/gyms",
     display: "standalone",
     background_color: "#09090D",

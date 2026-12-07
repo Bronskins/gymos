@@ -18,14 +18,14 @@ export async function updateProfile(input: unknown): Promise<ActionResult<null>>
       const current = await getCurrentProfile();
       const ownFolder = `${env.supabaseUrl}/storage/v1/object/public/avatars/${user.id}/`;
       if (avatar_url && avatar_url !== current?.avatar_url && !avatar_url.startsWith(ownFolder)) {
-        throw { code: "P0001", message: "Upload your photo with the uploader." };
+        throw { code: "P0001", message: "Subí tu foto con el botón de carga." };
       }
       check(await supabase.from("profiles").update({ full_name, avatar_url }).eq("id", user.id));
       check(await supabase.from("profile_details").update({ ...details, birth_date: details.birth_date ?? null, gender: details.gender ?? null }).eq("user_id", user.id));
       revalidatePath("/", "layout");
       return null;
     },
-    "Profile saved.",
+    "Perfil guardado.",
   );
 }
 
@@ -39,6 +39,6 @@ export async function updateNotificationPrefs(input: unknown): Promise<ActionRes
       check(await supabase.from("profile_details").update({ notification_prefs: prefs }).eq("user_id", user.id));
       return null;
     },
-    "Preferences saved.",
+    "Preferencias guardadas.",
   );
 }

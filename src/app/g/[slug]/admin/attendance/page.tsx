@@ -15,7 +15,7 @@ import { requireGym } from "@/lib/auth/session";
 import { formatDate, formatTime, localDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Attendance" };
+export const metadata: Metadata = { title: "Asistencia" };
 
 export default async function AttendancePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -49,35 +49,35 @@ export default async function AttendancePage({ params }: { params: Promise<{ slu
   return (
     <div className="space-y-8">
       <PageHeader
-        title="Attendance"
-        description="Check-ins are recorded once per member per day in your gym's timezone."
+        title="Asistencia"
+        description="Se registra un ingreso por socio por día, según la zona horaria del gimnasio."
         actions={
           <Button asChild>
             <Link href={`/g/${slug}/kiosk`}>
-              <QrCode /> Open kiosk
+              <QrCode /> Abrir kiosco
             </Link>
           </Button>
         }
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Today" value={todays.length} icon={CalendarCheck} tone="brand" />
-        <StatCard label="Last 30 days" value={all.length} />
-        <StatCard label="Unique members (30d)" value={uniqueMembers} />
-        <StatCard label="Busiest day" value={busiest && busiest[1] > 0 ? busiest[1] : "—"} hint={busiest && busiest[1] > 0 ? formatDate(busiest[0], { weekday: "short", month: "short", day: "numeric" }) : undefined} />
+        <StatCard label="Hoy" value={todays.length} icon={CalendarCheck} tone="brand" />
+        <StatCard label="Últimos 30 días" value={all.length} />
+        <StatCard label="Socios distintos (30 d)" value={uniqueMembers} />
+        <StatCard label="Día con más ingresos" value={busiest && busiest[1] > 0 ? busiest[1] : "—"} hint={busiest && busiest[1] > 0 ? formatDate(busiest[0], { weekday: "short", month: "short", day: "numeric" }) : undefined} />
       </div>
 
-      <Section title="Daily check-ins" description="Last 30 days">
+      <Section title="Ingresos diarios" description="Últimos 30 días">
         <BarTrend
-          ariaLabel="Daily check-ins over the last 30 days"
-          unit="check-ins"
+          ariaLabel="Ingresos diarios de los últimos 30 días"
+          unit="ingresos"
           data={[...perDay.entries()].map(([d, v]) => ({ label: formatDate(d, { month: "short", day: "numeric" }), tooltipLabel: formatDate(d, { weekday: "long", month: "long", day: "numeric" }), value: v }))}
         />
       </Section>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_1.3fr]">
         {canManage && (
-          <Section title="Manual check-in" description="For members who can't scan the QR code.">
+          <Section title="Ingreso manual" description="Para socios que no pueden escanear el código QR.">
             <ManualCheckIn
               gymId={gymId}
               members={(members ?? []).filter((m) => m.status === "active").map((m) => ({ id: m.user_id, name: m.full_name, avatarUrl: m.avatar_url }))}
@@ -85,22 +85,22 @@ export default async function AttendancePage({ params }: { params: Promise<{ slu
             />
           </Section>
         )}
-        <Section title="Today's check-ins" description={formatDate(today, { weekday: "long", month: "long", day: "numeric" })}>
+        <Section title="Ingresos de hoy" description={formatDate(today, { weekday: "long", month: "long", day: "numeric" })}>
           {todays.length === 0 ? (
-            <EmptyState icon={QrCode} title="No check-ins yet today" description="Open the kiosk on a tablet or screen at reception." className="py-8" />
+            <EmptyState icon={QrCode} title="Todavía no hay ingresos hoy" description="Abrí el kiosco en una tablet o pantalla en recepción." className="py-8" />
           ) : (
             <ul className="divide-y">
               {todays.map((r) => (
                 <li key={r.id} className="flex items-center justify-between gap-3 py-2.5">
-                  <PersonCell name={names.get(r.member_id)?.full_name ?? "Member"} src={names.get(r.member_id)?.avatar_url} subtitle={`${formatTime(r.checked_in_at)} · ${r.method === "qr" ? "QR" : "Staff"}`} />
+                  <PersonCell name={names.get(r.member_id)?.full_name ?? "Socio"} src={names.get(r.member_id)?.avatar_url} subtitle={`${formatTime(r.checked_in_at)} · ${r.method === "qr" ? "QR" : "Staff"}`} />
                   {canManage && (
                     <ActionButton
                       action={removeCheckIn}
                       payload={{ gymId, attendanceId: r.id }}
                       variant="ghost"
                       size="icon-sm"
-                      confirm={{ title: "Remove this check-in?", description: "The attendance points are reversed in the member's ledger.", destructive: true }}
-                      confirmLabel="Remove"
+                      confirm={{ title: "¿Eliminar este ingreso?", description: "Los puntos de asistencia se descuentan del historial del socio.", destructive: true }}
+                      confirmLabel="Eliminar"
                     >
                       <Trash2 />
                     </ActionButton>

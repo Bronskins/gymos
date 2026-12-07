@@ -4,7 +4,7 @@ import { NewPasswordForm } from "@/features/auth/components/auth-forms";
 import { requireUser } from "@/lib/auth/session";
 import { safeNext } from "@/lib/safe-redirect";
 
-export const metadata: Metadata = { title: "Choose a new password" };
+export const metadata: Metadata = { title: "Elegí una contraseña nueva" };
 
 export default async function AccountPasswordPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams;
@@ -13,13 +13,13 @@ export default async function AccountPasswordPage({ searchParams }: { searchPara
   return (
     <>
       <div className="space-y-1.5">
-        <h1 className="text-2xl font-semibold tracking-tight">Choose a new password</h1>
-        <p className="text-sm text-muted-foreground">You&apos;ll stay signed in on this device.</p>
+        <h1 className="text-2xl font-semibold tracking-tight">Elegí una contraseña nueva</h1>
+        <p className="text-sm text-muted-foreground">Vas a seguir con la sesión iniciada en este dispositivo.</p>
       </div>
       <NewPasswordForm redirectTo={destination} />
       <p className="text-center text-sm text-muted-foreground">
         <Link href={destination} className="font-medium text-brand-highlight hover:underline">
-          Cancel
+          Cancelar
         </Link>
       </p>
     </>

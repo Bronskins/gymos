@@ -9,14 +9,14 @@ export function challengePhase(c: { is_published: boolean; starts_on: string; en
 }
 
 export const PHASE_META = {
-  running: { heading: "Running now", label: "Running", tone: "success" },
-  upcoming: { heading: "Upcoming", label: "Upcoming", tone: "brand" },
-  draft: { heading: "Drafts", label: "Draft", tone: "neutral" },
-  ended: { heading: "Ended", label: "Ended", tone: "neutral" },
+  running: { heading: "En curso", label: "En curso", tone: "success" },
+  upcoming: { heading: "Próximos", label: "Próximo", tone: "brand" },
+  draft: { heading: "Borradores", label: "Borrador", tone: "neutral" },
+  ended: { heading: "Terminados", label: "Terminado", tone: "neutral" },
 } as const;
 
 export const METRIC_OPTIONS = {
-  attendance: { label: "Gym visits", unit: "visits", hint: "Counted automatically from check-ins between the start and end dates." },
-  workouts: { label: "Completed workouts", unit: "workouts", hint: "Counted automatically: one per day with a completed workout." },
-  manual: { label: "Tracked by staff", unit: "points", hint: "You update each participant's progress by hand." },
+  attendance: { label: "Visitas al gimnasio", unit: "visitas", hint: "Se cuentan automáticamente los ingresos entre la fecha de inicio y la de fin." },
+  workouts: { label: "Entrenamientos terminados", unit: "entrenamientos", hint: "Se cuentan automáticamente: uno por cada día con un entrenamiento terminado." },
+  manual: { label: "Registrado por el staff", unit: "puntos", hint: "Actualizás a mano el progreso de cada participante." },
 } as const;

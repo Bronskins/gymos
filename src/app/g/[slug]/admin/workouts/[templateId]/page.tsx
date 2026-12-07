@@ -15,7 +15,7 @@ import { requireGym } from "@/lib/auth/session";
 import { formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Edit workout" };
+export const metadata: Metadata = { title: "Editar rutina" };
 
 export default async function WorkoutDetailPage({ params }: { params: Promise<{ slug: string; templateId: string }> }) {
   const { slug, templateId } = await params;
@@ -38,11 +38,11 @@ export default async function WorkoutDetailPage({ params }: { params: Promise<{ 
   return (
     <div className="space-y-8">
       <Link href={`/g/${slug}/admin/workouts`} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ChevronLeft className="size-4" /> Workouts
+        <ChevronLeft className="size-4" /> Rutinas
       </Link>
       <PageHeader
         title={template.name}
-        description={canEdit ? "Edit the routine and manage who it's assigned to." : "Created by another trainer. You can assign it to your members."}
+        description={canEdit ? "Editá la rutina y gestioná a quién está asignada." : "La creó otro entrenador. Podés asignarla a tus socios."}
         actions={
           <>
             <AssignDialog gymId={ctx.gym.id} fixedTemplateId={template.id} members={memberOptions} />
@@ -52,30 +52,30 @@ export default async function WorkoutDetailPage({ params }: { params: Promise<{ 
                 payload={{ gymId: ctx.gym.id, id: template.id }}
                 size="default"
                 variant="ghost"
-                confirm={{ title: "Archive this workout?", description: "Active assignments end. Members keep their workout history." }}
-                confirmLabel="Archive"
+                confirm={{ title: "¿Archivar esta rutina?", description: "Las asignaciones activas terminan. Los socios conservan su historial." }}
+                confirmLabel="Archivar"
               >
-                <Archive /> Archive
+                <Archive /> Archivar
               </ActionButton>
             )}
           </>
         }
       />
 
-      <Section title="Assigned members" description={`${assignments?.length ?? 0} active assignments`}>
+      <Section title="Socios asignados" description={`${assignments?.length ?? 0} asignaciones activas`}>
         {(assignments ?? []).length === 0 ? (
-          <EmptyState icon={Users} title="Not assigned yet" description="Assign this workout so it appears in members' apps." className="py-8" />
+          <EmptyState icon={Users} title="Todavía no está asignada" description="Asigná esta rutina para que les aparezca a los socios en la app." className="py-8" />
         ) : (
           <ul className="grid gap-x-8 sm:grid-cols-2">
             {assignments!.map((a) => (
               <li key={a.id} className="flex items-center justify-between gap-3 border-b py-2.5">
                 <PersonCell
-                  name={names.get(a.member_id)?.full_name ?? "Member"}
+                  name={names.get(a.member_id)?.full_name ?? "Socio"}
                   src={names.get(a.member_id)?.avatar_url}
-                  subtitle={`From ${formatDate(a.starts_on)}${a.ends_on ? ` to ${formatDate(a.ends_on)}` : ""}`}
+                  subtitle={`Desde el ${formatDate(a.starts_on)}${a.ends_on ? ` hasta el ${formatDate(a.ends_on)}` : ""}`}
                 />
                 <ActionButton action={unassignWorkout} payload={{ gymId: ctx.gym.id, id: a.id }} variant="ghost">
-                  Remove
+                  Quitar
                 </ActionButton>
               </li>
             ))}

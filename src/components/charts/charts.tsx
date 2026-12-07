@@ -18,7 +18,7 @@ function ChartTooltip({ active, payload, unit }: { active?: boolean; payload?: {
     <div className="rounded-lg border border-white/10 bg-popover/95 px-3 py-2 text-xs shadow-xl backdrop-blur">
       <div className="text-muted-foreground">{p.payload.tooltipLabel ?? p.payload.label}</div>
       <div className="tabular mt-0.5 text-sm font-semibold text-foreground">
-        {p.value?.toLocaleString("en")} <span className="font-normal text-muted-foreground">{unit}</span>
+        {p.value?.toLocaleString("es-AR")} <span className="font-normal text-muted-foreground">{unit}</span>
       </div>
     </div>
   );

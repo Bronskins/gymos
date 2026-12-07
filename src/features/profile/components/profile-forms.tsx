@@ -15,10 +15,10 @@ import { updateNotificationPrefs, updateProfile } from "../actions";
 import { GENDERS, profileSchema } from "../schemas";
 
 const GENDER_LABELS: Record<(typeof GENDERS)[number], string> = {
-  female: "Female",
-  male: "Male",
-  non_binary: "Non-binary",
-  prefer_not_to_say: "Prefer not to say",
+  female: "Femenino",
+  male: "Masculino",
+  non_binary: "No binario",
+  prefer_not_to_say: "Prefiero no decirlo",
 };
 
 const SELECT_CLASS =
@@ -73,25 +73,25 @@ export function ProfileForm({ initial }: { initial: ProfileInitial }) {
         folder={initial.userId}
         value={avatar || null}
         onChange={(url) => form.setValue("avatar_url", url ?? "", { shouldDirty: true })}
-        label="Profile photo"
+        label="Foto de perfil"
         rounded="rounded-full"
       />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="pf-name" label="Full name" error={errors.full_name?.message}>
+        <Field id="pf-name" label="Nombre completo" error={errors.full_name?.message}>
           <Input id="pf-name" autoComplete="name" {...form.register("full_name")} />
         </Field>
-        <Field id="pf-email" label="Email" hint="Used to sign in. Contact support to change it.">
+        <Field id="pf-email" label="Email" hint="Se usa para iniciar sesión. Para cambiarlo, comunicate con soporte.">
           <Input id="pf-email" value={initial.email ?? ""} disabled readOnly />
         </Field>
-        <Field id="pf-phone" label="Phone" error={errors.phone?.message}>
+        <Field id="pf-phone" label="Teléfono" error={errors.phone?.message}>
           <Input id="pf-phone" type="tel" autoComplete="tel" {...form.register("phone")} />
         </Field>
-        <Field id="pf-birth" label="Date of birth" error={errors.birth_date?.message}>
+        <Field id="pf-birth" label="Fecha de nacimiento" error={errors.birth_date?.message}>
           <Input id="pf-birth" type="date" {...form.register("birth_date")} />
         </Field>
-        <Field id="pf-gender" label="Gender">
+        <Field id="pf-gender" label="Género">
           <select id="pf-gender" className={SELECT_CLASS} {...form.register("gender")}>
-            <option value="">Not specified</option>
+            <option value="">Sin especificar</option>
             {GENDERS.map((g) => (
               <option key={g} value={g}>
                 {GENDER_LABELS[g]}
@@ -99,15 +99,15 @@ export function ProfileForm({ initial }: { initial: ProfileInitial }) {
             ))}
           </select>
         </Field>
-        <Field id="pf-height" label="Height (cm)" error={errors.height_cm?.message}>
+        <Field id="pf-height" label="Altura (cm)" error={errors.height_cm?.message}>
           <Input id="pf-height" type="number" inputMode="decimal" step="0.5" {...form.register("height_cm")} />
         </Field>
       </div>
-      <Field id="pf-goals" label="Fitness goals" hint="Visible to your gym's trainers so they can plan your training.">
+      <Field id="pf-goals" label="Objetivos de entrenamiento" hint="Los ven los entrenadores de tu gimnasio para planificar tu entrenamiento.">
         <Textarea id="pf-goals" rows={3} maxLength={1000} {...form.register("fitness_goals")} />
       </Field>
       <Button type="submit" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} Save profile
+        {pending && <Loader2 className="animate-spin" />} Guardar perfil
       </Button>
     </form>
   );
@@ -116,8 +116,8 @@ export function ProfileForm({ initial }: { initial: ProfileInitial }) {
 type Prefs = { announcements: boolean; challenges: boolean; workouts: boolean };
 
 const PREF_ROWS: { key: keyof Prefs; label: string; description: string }[] = [
-  { key: "announcements", label: "Announcements", description: "News and updates from your gym" },
-  { key: "workouts", label: "Workouts", description: "When your trainer assigns you a new workout" },
+  { key: "announcements", label: "Anuncios", description: "Novedades de tu gimnasio" },
+  { key: "workouts", label: "Rutinas", description: "Cuando tu entrenador te asigna una rutina nueva" },
 ];
 
 export function NotificationPrefsForm({ initial }: { initial: Prefs }) {

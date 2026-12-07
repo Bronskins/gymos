@@ -29,39 +29,39 @@ export type MemberRow = {
 const helper = columnHelperFor<MemberRow>();
 const columns = helper.columns([
   helper.accessor("full_name", {
-    header: "Member",
+    header: "Socio",
     cell: (info) => <PersonCell name={info.getValue()} src={info.row.original.avatar_url} subtitle={info.row.original.email} />,
   }),
   helper.accessor("activity", {
-    header: "Activity",
+    header: "Actividad",
     cell: (info) => {
       const meta = ACTIVITY_META[info.getValue()];
       return <StatusBadge tone={meta.tone}>{meta.label}</StatusBadge>;
     },
   }),
   helper.accessor("last_visit", {
-    header: "Last visit",
+    header: "Última visita",
     sortUndefined: "last",
-    cell: (info) => <span className="text-muted-foreground">{info.getValue() ? formatDate(info.getValue()) : "Never"}</span>,
+    cell: (info) => <span className="text-muted-foreground">{info.getValue() ? formatDate(info.getValue()) : "Nunca"}</span>,
   }),
-  helper.accessor("visits_30d", { header: "Visits (30d)", cell: (info) => <span className="tabular">{info.getValue()}</span> }),
-  helper.accessor("trainer_names", { header: "Trainer", cell: (info) => <span className="text-muted-foreground">{info.getValue() || "—"}</span> }),
+  helper.accessor("visits_30d", { header: "Visitas (30 d)", cell: (info) => <span className="tabular">{info.getValue()}</span> }),
+  helper.accessor("trainer_names", { header: "Entrenador", cell: (info) => <span className="text-muted-foreground">{info.getValue() || "—"}</span> }),
   helper.accessor("status", {
-    header: "Membership",
+    header: "Membresía",
     cell: (info) => {
       const meta = MEMBERSHIP_STATUS_META[info.getValue()];
       return <StatusBadge tone={meta.tone}>{meta.label}</StatusBadge>;
     },
   }),
-  helper.accessor("joined_at", { header: "Joined", cell: (info) => <span className="text-muted-foreground">{formatDate(info.getValue())}</span> }),
+  helper.accessor("joined_at", { header: "Alta", cell: (info) => <span className="text-muted-foreground">{formatDate(info.getValue())}</span> }),
 ]);
 
 const FILTERS = [
-  { id: "all", label: "All" },
-  { id: "attention", label: "Needs attention" },
-  { id: "active", label: "Active" },
-  { id: "new", label: "New" },
-  { id: "inactive_membership", label: "Inactive" },
+  { id: "all", label: "Todos" },
+  { id: "attention", label: "Requieren atención" },
+  { id: "active", label: "Activos" },
+  { id: "new", label: "Nuevos" },
+  { id: "inactive_membership", label: "Inactivos" },
 ] as const;
 
 export function MembersTable({ rows, basePath, initialFilter }: { rows: MemberRow[]; basePath: string; initialFilter?: string }) {
@@ -92,7 +92,7 @@ export function MembersTable({ rows, basePath, initialFilter }: { rows: MemberRo
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter members">
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filtrar socios">
           {FILTERS.map((f) => (
             <button
               key={f.id}
@@ -110,7 +110,7 @@ export function MembersTable({ rows, basePath, initialFilter }: { rows: MemberRo
         </div>
         <div className="relative w-full lg:w-72">
           <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search name or email" className="pl-9" aria-label="Search members" />
+          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por nombre o email" className="pl-9" aria-label="Buscar socios" />
         </div>
       </div>
       <DataTable
@@ -120,8 +120,8 @@ export function MembersTable({ rows, basePath, initialFilter }: { rows: MemberRo
         empty={
           <EmptyState
             icon={Users}
-            title={rows.length ? "No members match" : "No members yet"}
-            description={rows.length ? "Try a different search or filter." : "Invite your first members with a link or code."}
+            title={rows.length ? "Ningún socio coincide" : "Todavía no hay socios"}
+            description={rows.length ? "Probá con otra búsqueda o filtro." : "Invitá a tus primeros socios con un enlace o un código."}
             className="border-0"
           />
         }

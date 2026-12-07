@@ -20,7 +20,7 @@ export async function joinChallenge(input: unknown): Promise<ActionResult<null>>
       revalidateGym();
       return null;
     },
-    "You joined the challenge. Your progress is tracked automatically.",
+    "Te sumaste al desafío. Tu progreso se registra automáticamente.",
   );
 }
 
@@ -40,11 +40,11 @@ export async function leaveChallenge(input: unknown): Promise<ActionResult<null>
           .eq("member_id", user.id)
           .select("id"),
       );
-      if (!rows.length) throw { code: "P0001", message: "Completed challenges can't be left." };
+      if (!rows.length) throw { code: "P0001", message: "No podés dejar un desafío que ya completaste." };
       revalidateGym();
       return null;
     },
-    "You left the challenge.",
+    "Dejaste el desafío.",
   );
 }
 
@@ -59,6 +59,6 @@ export async function redeemReward(input: unknown): Promise<ActionResult<{ id: s
       revalidateGym();
       return { id };
     },
-    "Reward requested! Staff will confirm it at reception.",
+    "¡Premio solicitado! El staff lo va a confirmar en recepción.",
   );
 }

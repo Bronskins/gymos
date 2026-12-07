@@ -32,7 +32,7 @@ export function MemberShell({ gym, user, nav, unread, isStaff, children }: Props
             <GymMark name={gym.name} logoUrl={gym.logoUrl} className="size-8" />
             <span className="truncate text-sm font-semibold">{gym.name}</span>
           </Link>
-          <nav aria-label="Main" className="ml-6 hidden flex-1 items-center gap-1 md:flex">
+          <nav aria-label="Principal" className="ml-6 hidden flex-1 items-center gap-1 md:flex">
             {nav.map((item) => (
               <Link
                 key={item.href}
@@ -53,11 +53,11 @@ export function MemberShell({ gym, user, nav, unread, isStaff, children }: Props
                 <LayoutDashboard className="size-4" /> Admin
               </Link>
             )}
-            <Link href={`${base}/notifications`} className="relative rounded-lg p-2 text-muted-foreground hover:bg-white/5 hover:text-foreground" aria-label={`Notifications${unread ? ` (${unread} unread)` : ""}`}>
+            <Link href={`${base}/notifications`} className="relative rounded-lg p-2 text-muted-foreground hover:bg-white/5 hover:text-foreground" aria-label={`Notificaciones${unread ? ` (${unread} sin leer)` : ""}`}>
               <Bell className="size-5" />
               {unread > 0 && <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-primary ring-2 ring-background" aria-hidden />}
             </Link>
-            <Link href={`${base}/profile`} aria-label="Profile" className="ml-1 rounded-full focus-visible:ring-2 focus-visible:ring-ring">
+            <Link href={`${base}/profile`} aria-label="Perfil" className="ml-1 rounded-full focus-visible:ring-2 focus-visible:ring-ring">
               <UserAvatar name={user.name} src={user.avatarUrl} className="size-8" />
             </Link>
           </div>
@@ -68,7 +68,7 @@ export function MemberShell({ gym, user, nav, unread, isStaff, children }: Props
         <div className="mx-auto max-w-5xl px-4 py-6 sm:py-8">{children}</div>
       </main>
 
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t bg-[#0d0d13]/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
+      <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-30 border-t bg-[#0d0d13]/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
         <ul className="mx-auto grid max-w-md grid-cols-5">
           {nav.slice(0, 5).map((item) => {
             const Icon = NAV_ICONS[item.icon];

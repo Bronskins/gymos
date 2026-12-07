@@ -19,22 +19,22 @@ export const PERMISSIONS = [
 export type Permission = (typeof PERMISSIONS)[number];
 
 export const PERMISSION_LABELS: Record<Permission, { label: string; description: string }> = {
-  "members.manage": { label: "Members", description: "View and manage members, invites and memberships" },
-  "trainers.manage": { label: "Trainers", description: "Invite trainers and assign them to members" },
-  "workouts.manage": { label: "Workouts", description: "Manage the exercise library and all workout plans" },
-  "attendance.manage": { label: "Attendance", description: "Run the check-in kiosk and edit attendance" },
-  "challenges.manage": { label: "Challenges", description: "Create and run challenges" },
-  "rewards.manage": { label: "Rewards & points", description: "Manage rewards, redemptions and point rules" },
-  "community.manage": { label: "Community", description: "Publish announcements and moderate posts" },
-  "analytics.view": { label: "Analytics", description: "View business analytics and retention indicators" },
-  "settings.manage": { label: "Settings", description: "Edit gym profile, branding and configuration" },
+  "members.manage": { label: "Socios", description: "Ver y administrar socios, invitaciones y membresías" },
+  "trainers.manage": { label: "Entrenadores", description: "Invitar entrenadores y asignarles socios" },
+  "workouts.manage": { label: "Rutinas", description: "Administrar la biblioteca de ejercicios y todas las rutinas" },
+  "attendance.manage": { label: "Asistencia", description: "Usar el kiosco de ingreso y editar la asistencia" },
+  "challenges.manage": { label: "Desafíos", description: "Crear y gestionar desafíos" },
+  "rewards.manage": { label: "Premios y puntos", description: "Administrar premios, canjes y reglas de puntos" },
+  "community.manage": { label: "Comunidad", description: "Publicar anuncios y moderar publicaciones" },
+  "analytics.view": { label: "Estadísticas", description: "Ver estadísticas del negocio e indicadores de retención" },
+  "settings.manage": { label: "Configuración", description: "Editar el perfil, la marca y la configuración del gimnasio" },
 };
 
 export const ROLE_LABELS: Record<GymRole, string> = {
-  owner: "Owner",
+  owner: "Dueño",
   admin: "Admin",
-  trainer: "Trainer",
-  member: "Member",
+  trainer: "Entrenador",
+  member: "Socio",
 };
 
 export type MembershipLike = { role: GymRole; permissions: readonly string[] };

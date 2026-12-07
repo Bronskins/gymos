@@ -7,8 +7,30 @@ import { runAction, type ActionResult } from "@/lib/actions";
 import { safeNext } from "@/lib/safe-redirect";
 import { newPasswordSchema, resetRequestSchema, signInSchema, signUpSchema } from "./schemas";
 
+/** Spanish text for Supabase Auth errors; falls back to a generic message instead of English. */
+function authMessage(error: { code?: string; message: string }): string {
+  switch (error.code) {
+    case "user_already_exists":
+    case "email_exists":
+      return "Ya existe una cuenta con ese email.";
+    case "weak_password":
+      return "La contraseña es muy débil. Usá al menos 8 caracteres, con letras y números.";
+    case "same_password":
+      return "La contraseña nueva tiene que ser distinta de la actual.";
+    case "over_email_send_rate_limit":
+    case "over_request_rate_limit":
+      return "Demasiados intentos. Esperá unos minutos y probá de nuevo.";
+    case "email_address_invalid":
+      return "Ese email no es válido.";
+    case "signup_disabled":
+      return "Los registros están deshabilitados por el momento.";
+    default:
+      return "No se pudo completar la acción. Probá de nuevo.";
+  }
+}
+
 function notConfigured(): ActionResult<never> {
-  return { ok: false, error: "GymOS is not connected to Supabase yet. See the setup instructions on the home page." };
+  return { ok: false, error: "GymOS todavía no está conectado a Supabase. Mirá las instrucciones de configuración en la página de inicio." };
 }
 
 export async function signIn(input: unknown): Promise<ActionResult<{ redirectTo: string }>> {
@@ -17,7 +39,7 @@ export async function signIn(input: unknown): Promise<ActionResult<{ redirectTo:
     const supabase = await createClient();
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
-      throw { code: "P0001", message: error.code === "email_not_confirmed" ? "Please confirm your email first." : "Invalid email or password." };
+      throw { code: "P0001", message: error.code === "email_not_confirmed" ? "Primero confirmá tu email." : "Email o contraseña incorrectos." };
     }
     return { redirectTo: safeNext(next) };
   });
@@ -37,7 +59,7 @@ export async function signUp(input: unknown): Promise<ActionResult<{ redirectTo:
       },
     });
     if (error) {
-      throw { code: "P0001", message: error.code === "user_already_exists" ? "An account with this email already exists." : error.message };
+      throw { code: "P0001", message: authMessage(error) };
     }
     // If email confirmation is disabled Supabase returns a session immediately.
     return { redirectTo: data.session ? destination : null };
@@ -55,7 +77,7 @@ export async function requestPasswordReset(input: unknown): Promise<ActionResult
       await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${env.siteUrl}/auth/callback?next=/account/password` });
       return null;
     },
-    "If an account exists for that email, a reset link is on its way.",
+    "Si existe una cuenta con ese email, te enviamos un enlace para restablecer la contraseña.",
   );
 }
 
@@ -66,10 +88,10 @@ export async function updatePassword(input: unknown): Promise<ActionResult<null>
     async ({ password }) => {
       const supabase = await createClient();
       const { error } = await supabase.auth.updateUser({ password });
-      if (error) throw { code: "P0001", message: error.message };
+      if (error) throw { code: "P0001", message: authMessage(error) };
       return null;
     },
-    "Password updated.",
+    "Contraseña actualizada.",
   );
 }
 

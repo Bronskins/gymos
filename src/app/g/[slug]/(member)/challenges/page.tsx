@@ -14,14 +14,14 @@ import { formatDate, formatNumber, formatRelative, localDate } from "@/lib/forma
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Challenges & rewards" };
+export const metadata: Metadata = { title: "Desafíos y premios" };
 
-const METRIC_LABEL = { attendance: "visits", workouts: "workouts", manual: "points" } as const;
+const METRIC_LABEL = { attendance: "visitas", workouts: "entrenamientos", manual: "puntos" } as const;
 const REDEMPTION_META = {
-  pending: { tone: "brand", label: "Pending", icon: "clock" },
-  approved: { tone: "success", label: "Approved", icon: undefined },
-  fulfilled: { tone: "success", label: "Collected", icon: undefined },
-  rejected: { tone: "danger", label: "Rejected · refunded", icon: undefined },
+  pending: { tone: "brand", label: "Pendiente", icon: "clock" },
+  approved: { tone: "success", label: "Aprobado", icon: undefined },
+  fulfilled: { tone: "success", label: "Retirado", icon: undefined },
+  rejected: { tone: "danger", label: "Rechazado · puntos devueltos", icon: undefined },
 } as const;
 
 export default async function ChallengesPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -81,28 +81,28 @@ export default async function ChallengesPage({ params }: { params: Promise<{ slu
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Challenges & rewards"
-        description="Join challenges, climb the leaderboard and spend your points."
+        title="Desafíos y premios"
+        description="Sumate a desafíos, subí en el ranking y canjeá tus puntos."
         actions={
           <div className="flex items-center gap-2 rounded-xl border bg-white/[0.03] px-3 py-2">
             <Coins className="size-4 text-success" />
             <span className="tabular text-sm font-semibold">{formatNumber(balance)}</span>
-            <span className="text-xs text-muted-foreground">points</span>
+            <span className="text-xs text-muted-foreground">puntos</span>
           </div>
         }
       />
 
       <Tabs defaultValue="challenges">
         <TabsList>
-          <TabsTrigger value="challenges">Challenges</TabsTrigger>
-          <TabsTrigger value="leaderboard">Leaderboard</TabsTrigger>
-          <TabsTrigger value="rewards">Rewards</TabsTrigger>
-          <TabsTrigger value="points">Points</TabsTrigger>
+          <TabsTrigger value="challenges">Desafíos</TabsTrigger>
+          <TabsTrigger value="leaderboard">Ranking</TabsTrigger>
+          <TabsTrigger value="rewards">Premios</TabsTrigger>
+          <TabsTrigger value="points">Puntos</TabsTrigger>
         </TabsList>
 
         <TabsContent value="challenges" className="mt-4">
           {(challenges ?? []).length === 0 ? (
-            <EmptyState icon={Trophy} title="No active challenges" description="Your gym hasn't published any challenges right now. Check back soon." />
+            <EmptyState icon={Trophy} title="No hay desafíos activos" description="Tu gimnasio no publicó desafíos por ahora. Volvé a fijarte pronto." />
           ) : (
             <ul className="grid gap-4 md:grid-cols-2">
               {challenges!.map((c) => {
@@ -118,8 +118,8 @@ export default async function ChallengesPage({ params }: { params: Promise<{ slu
                       <div className="min-w-0 space-y-1">
                         <h3 className="font-semibold">{c.title}</h3>
                         <p className="text-xs text-muted-foreground">
-                          {c.scope === "group" ? "Group goal" : "Individual"} · {formatNumber(c.target_value)} {METRIC_LABEL[c.metric]} ·{" "}
-                          {started ? `ends ${formatDate(c.ends_on)}` : `starts ${formatDate(c.starts_on)}`}
+                          {c.scope === "group" ? "Meta grupal" : "Individual"} · {formatNumber(c.target_value)} {METRIC_LABEL[c.metric]} ·{" "}
+                          {started ? `termina el ${formatDate(c.ends_on)}` : `empieza el ${formatDate(c.starts_on)}`}
                         </p>
                       </div>
                       {c.points_reward > 0 && (
@@ -130,33 +130,33 @@ export default async function ChallengesPage({ params }: { params: Promise<{ slu
                     {(me || c.scope === "group") && (
                       <div>
                         <div className="mb-1.5 flex justify-between text-xs text-muted-foreground">
-                          <span>{c.scope === "group" ? "Team progress" : "Your progress"}</span>
+                          <span>{c.scope === "group" ? "Progreso del equipo" : "Tu progreso"}</span>
                           <span className="tabular">
                             {formatNumber(progress)}/{formatNumber(c.target_value)}
                           </span>
                         </div>
-                        <Progress value={pct} aria-label={`${c.title} progress`} />
+                        <Progress value={pct} aria-label={`Progreso en ${c.title}`} />
                       </div>
                     )}
                     <div className="mt-auto flex items-center justify-between gap-3">
                       <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <Users className="size-3.5" /> {formatNumber(stats.n)} {stats.n === 1 ? "participant" : "participants"}
+                        <Users className="size-3.5" /> {formatNumber(stats.n)} {stats.n === 1 ? "participante" : "participantes"}
                       </span>
                       {done ? (
-                        <StatusBadge tone="success">Completed</StatusBadge>
+                        <StatusBadge tone="success">Completado</StatusBadge>
                       ) : me ? (
                         <ActionButton
                           action={leaveChallenge}
                           payload={{ gymId, challengeId: c.id }}
                           variant="ghost"
-                          confirm={{ title: `Leave “${c.title}”?`, description: "Your progress in this challenge will be lost." }}
-                          confirmLabel="Leave"
+                          confirm={{ title: `¿Dejar “${c.title}”?`, description: "Vas a perder tu progreso en este desafío." }}
+                          confirmLabel="Dejar"
                         >
-                          Leave
+                          Dejar
                         </ActionButton>
                       ) : (
                         <ActionButton action={joinChallenge} payload={{ gymId, challengeId: c.id }} variant="default">
-                          Join
+                          Sumarme
                         </ActionButton>
                       )}
                     </div>
@@ -168,9 +168,9 @@ export default async function ChallengesPage({ params }: { params: Promise<{ slu
         </TabsContent>
 
         <TabsContent value="leaderboard" className="mt-4">
-          <Section title="Top members" description="Points earned in the last 30 days" actions={myRank ? <span className="text-xs text-muted-foreground">You&apos;re #{myRank.rank}</span> : undefined}>
+          <Section title="Mejores socios" description="Puntos ganados en los últimos 30 días" actions={myRank ? <span className="text-xs text-muted-foreground">Estás en el puesto #{myRank.rank}</span> : undefined}>
             {(leaderboard ?? []).length === 0 ? (
-              <EmptyState icon={Crown} title="No points earned yet" description="Check in and complete workouts to appear here." className="py-8" />
+              <EmptyState icon={Crown} title="Todavía nadie sumó puntos" description="Registrá tus ingresos y terminá entrenamientos para aparecer acá." className="py-8" />
             ) : (
               <ol className="divide-y">
                 {leaderboard!.slice(0, 20).map((r) => (
@@ -179,7 +179,7 @@ export default async function ChallengesPage({ params }: { params: Promise<{ slu
                     <UserAvatar name={r.full_name} src={r.avatar_url} className="size-8" />
                     <span className="min-w-0 flex-1 truncate text-sm">
                       {r.full_name}
-                      {r.member_id === ctx.user.id && <span className="text-muted-foreground"> (you)</span>}
+                      {r.member_id === ctx.user.id && <span className="text-muted-foreground"> (vos)</span>}
                     </span>
                     <span className="tabular text-sm font-medium">{formatNumber(r.points)}</span>
                   </li>
@@ -191,7 +191,7 @@ export default async function ChallengesPage({ params }: { params: Promise<{ slu
 
         <TabsContent value="rewards" className="mt-4 space-y-6">
           {(rewards ?? []).length === 0 ? (
-            <EmptyState icon={Gift} title="No rewards yet" description="Your gym hasn't added rewards to the catalog yet." />
+            <EmptyState icon={Gift} title="Todavía no hay premios" description="Tu gimnasio todavía no agregó premios al catálogo." />
           ) : (
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {rewards!.map((r) => {
@@ -213,22 +213,22 @@ export default async function ChallengesPage({ params }: { params: Promise<{ slu
                       <div className="mt-auto flex items-center justify-between gap-2 pt-2">
                         <span className="tabular text-sm font-semibold">{formatNumber(r.points_cost)} pts</span>
                         {out ? (
-                          <StatusBadge tone="neutral">Out of stock</StatusBadge>
+                          <StatusBadge tone="neutral">Sin stock</StatusBadge>
                         ) : short ? (
-                          <span className="text-xs text-muted-foreground">{formatNumber(r.points_cost - balance)} more pts</span>
+                          <span className="text-xs text-muted-foreground">faltan {formatNumber(r.points_cost - balance)} pts</span>
                         ) : (
                           <ActionButton
                             action={redeemReward}
                             payload={{ rewardId: r.id }}
                             variant="default"
-                            confirm={{ title: `Redeem “${r.name}”?`, description: `${formatNumber(r.points_cost)} points will be deducted. If staff reject the request, they're refunded.` }}
-                            confirmLabel="Redeem"
+                            confirm={{ title: `¿Canjear “${r.name}”?`, description: `Se van a descontar ${formatNumber(r.points_cost)} puntos. Si el staff rechaza el pedido, te los devolvemos.` }}
+                            confirmLabel="Canjear"
                           >
-                            Redeem
+                            Canjear
                           </ActionButton>
                         )}
                       </div>
-                      {r.stock !== null && r.stock > 0 && <span className="text-xs text-muted-foreground">{formatNumber(r.stock)} left</span>}
+                      {r.stock !== null && r.stock > 0 && <span className="text-xs text-muted-foreground">quedan {formatNumber(r.stock)}</span>}
                     </div>
                   </li>
                 );
@@ -237,14 +237,14 @@ export default async function ChallengesPage({ params }: { params: Promise<{ slu
           )}
 
           {(redemptions ?? []).length > 0 && (
-            <Section title="Your requests">
+            <Section title="Tus pedidos">
               <ul className="divide-y">
                 {redemptions!.map((r) => {
                   const meta = REDEMPTION_META[r.status];
                   return (
                     <li key={r.id} className="flex items-center gap-3 py-2.5 text-sm">
                       <div className="min-w-0 flex-1">
-                        <div className="truncate">{rewardNames.get(r.reward_id) ?? "Reward"}</div>
+                        <div className="truncate">{rewardNames.get(r.reward_id) ?? "Premio"}</div>
                         <div className="text-xs text-muted-foreground">
                           {formatRelative(r.created_at)} · {formatNumber(r.points_cost)} pts{r.notes ? ` · ${r.notes}` : ""}
                         </div>
@@ -261,9 +261,9 @@ export default async function ChallengesPage({ params }: { params: Promise<{ slu
         </TabsContent>
 
         <TabsContent value="points" className="mt-4">
-          <Section title="Points history">
+          <Section title="Historial de puntos">
             {(ledger ?? []).length === 0 ? (
-              <EmptyState icon={History} title="No points yet" description="Points appear here as you earn and spend them." className="py-8" />
+              <EmptyState icon={History} title="Todavía no tenés puntos" description="Los puntos aparecen acá a medida que los ganás y los canjeás." className="py-8" />
             ) : (
               <ul className="divide-y">
                 {ledger!.map((t) => (

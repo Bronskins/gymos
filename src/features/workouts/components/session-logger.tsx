@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Dumbbell, Flag, History, Loader2, Play, Plus, Search, Timer, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
+import { categoryLabel } from "../labels";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
@@ -30,7 +31,7 @@ export function StartWorkoutButton({
   gymId,
   slug,
   assignedWorkoutId,
-  label = "Start",
+  label = "Empezar",
   variant = "default",
   size = "default",
   className,
@@ -138,7 +139,7 @@ function RestTimer({ seconds, onClose }: { seconds: number; onClose: () => void 
     >
       <Timer className={cn("size-5 shrink-0", done ? "text-success" : "text-brand-highlight")} />
       <div className="flex-1 text-sm">
-        {done ? "Rest over. Next set!" : "Rest"}
+        {done ? "¡Terminó el descanso! A la próxima serie" : "Descanso"}
         {!done && <span className="tabular ml-2 text-lg font-semibold">{formatDuration(left)}</span>}
       </div>
       {!done && (
@@ -146,7 +147,7 @@ function RestTimer({ seconds, onClose }: { seconds: number; onClose: () => void 
           +15s
         </Button>
       )}
-      <Button size="icon-sm" variant="ghost" onClick={onClose} aria-label="Close rest timer">
+      <Button size="icon-sm" variant="ghost" onClick={onClose} aria-label="Cerrar temporizador de descanso">
         <X />
       </Button>
     </div>
@@ -184,7 +185,7 @@ function ExerciseCard({
   const [pending, startTransition] = useTransition();
   const [deleting, setDeleting] = useState<string | null>(null);
 
-  const name = exercise?.name ?? "Archived exercise";
+  const name = exercise?.name ?? "Ejercicio archivado";
   const targetSets = plan?.sets ?? 0;
   const complete = targetSets > 0 && sets.length >= targetSets;
 
@@ -222,11 +223,11 @@ function ExerciseCard({
     ? [
         `${plan.sets} × ${plan.duration_seconds && !plan.reps_min && !plan.reps_max ? formatDuration(plan.duration_seconds) : `${formatReps(plan.reps_min, plan.reps_max)} reps`}`,
         plan.target_weight_kg ? `${plan.target_weight_kg} kg` : null,
-        plan.rest_seconds ? `rest ${formatDuration(plan.rest_seconds)}` : null,
+        plan.rest_seconds ? `descanso ${formatDuration(plan.rest_seconds)}` : null,
       ]
         .filter(Boolean)
         .join(" · ")
-    : "Extra exercise";
+    : "Ejercicio extra";
 
   return (
     <li className={cn("gymos-card p-4 sm:p-5", complete && "border-success/30")}>
@@ -245,7 +246,7 @@ function ExerciseCard({
           {plan?.notes && <p className="mt-1 text-xs text-zinc-300">“{plan.notes}”</p>}
           {previous && previous.length > 0 && (
             <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-              <History className="size-3" /> Last time: {previous.map(formatSet).join(", ")}
+              <History className="size-3" /> La última vez: {previous.map(formatSet).join(", ")}
             </p>
           )}
         </div>
@@ -260,9 +261,9 @@ function ExerciseCard({
         <ol className="mt-4 space-y-1.5 sm:pl-11">
           {sets.map((s) => (
             <li key={s.id} className="flex items-center gap-3 rounded-lg bg-white/[0.03] px-3 py-1.5 text-sm">
-              <span className="tabular w-10 text-xs text-muted-foreground">Set {s.set_number}</span>
+              <span className="tabular w-10 text-xs text-muted-foreground">Serie {s.set_number}</span>
               <span className="tabular flex-1">{formatSet(s)}</span>
-              <Button size="icon-xs" variant="ghost" onClick={() => remove(s.id)} disabled={pending} aria-label={`Delete set ${s.set_number} of ${name}`}>
+              <Button size="icon-xs" variant="ghost" onClick={() => remove(s.id)} disabled={pending} aria-label={`Borrar la serie ${s.set_number} de ${name}`}>
                 {deleting === s.id ? <Loader2 className="animate-spin" /> : <Trash2 />}
               </Button>
             </li>
@@ -279,24 +280,24 @@ function ExerciseCard({
       >
         {timed ? (
           <label className="flex flex-col gap-1">
-            <span className="text-[0.65rem] tracking-wide text-muted-foreground uppercase">Seconds</span>
-            <Input type="number" inputMode="numeric" min={0} value={duration} onChange={(e) => setDuration(e.target.value)} className="h-10 w-24 text-center" aria-label={`Duration in seconds for ${name}`} />
+            <span className="text-[0.65rem] tracking-wide text-muted-foreground uppercase">Segundos</span>
+            <Input type="number" inputMode="numeric" min={0} value={duration} onChange={(e) => setDuration(e.target.value)} className="h-10 w-24 text-center" aria-label={`Duración en segundos de ${name}`} />
           </label>
         ) : (
           <>
             <label className="flex flex-col gap-1">
               <span className="text-[0.65rem] tracking-wide text-muted-foreground uppercase">Reps</span>
-              <Input type="number" inputMode="numeric" min={0} value={reps} onChange={(e) => setReps(e.target.value)} className="h-10 w-20 text-center" aria-label={`Reps for ${name}`} />
+              <Input type="number" inputMode="numeric" min={0} value={reps} onChange={(e) => setReps(e.target.value)} className="h-10 w-20 text-center" aria-label={`Repeticiones de ${name}`} />
             </label>
             <label className="flex flex-col gap-1">
               <span className="text-[0.65rem] tracking-wide text-muted-foreground uppercase">Kg</span>
-              <Input type="number" inputMode="decimal" min={0} step="0.5" value={weight} onChange={(e) => setWeight(e.target.value)} className="h-10 w-20 text-center" aria-label={`Weight in kg for ${name}`} />
+              <Input type="number" inputMode="decimal" min={0} step="0.5" value={weight} onChange={(e) => setWeight(e.target.value)} className="h-10 w-20 text-center" aria-label={`Peso en kg de ${name}`} />
             </label>
           </>
         )}
         <Button type="submit" className="h-10" disabled={pending}>
           {pending && !deleting ? <Loader2 className="animate-spin" /> : <Plus />}
-          Log set
+          Registrar serie
         </Button>
         {error && (
           <p role="alert" className="w-full text-xs text-destructive">
@@ -362,7 +363,7 @@ export function SessionLogger({
       setError(null);
       const result = await completeSession({ gymId, sessionId: session.id, perceived_effort: effort, notes });
       if (!result.ok) return setError(result.error);
-      toast.success(result.data.points > 0 ? `Workout complete! +${result.data.points} points` : "Workout complete!");
+      toast.success(result.data.points > 0 ? `¡Entrenamiento terminado! +${result.data.points} puntos` : "¡Entrenamiento terminado!");
       router.push(`/g/${slug}/workouts`);
       router.refresh();
     });
@@ -383,16 +384,16 @@ export function SessionLogger({
     <div className="space-y-5 pb-24">
       <div className="gymos-card sticky top-16 z-20 flex flex-wrap items-center gap-x-6 gap-y-2 p-4 backdrop-blur-md">
         <div className="min-w-0 flex-1">
-          <div className="text-xs text-muted-foreground">In progress</div>
+          <div className="text-xs text-muted-foreground">En curso</div>
           <h1 className="truncate text-lg font-semibold">{session.title}</h1>
         </div>
         <dl className="flex gap-5 text-sm">
           <div>
-            <dt className="text-xs text-muted-foreground">Time</dt>
+            <dt className="text-xs text-muted-foreground">Tiempo</dt>
             <dd className="tabular font-medium">{elapsed ?? "—"}</dd>
           </div>
           <div>
-            <dt className="text-xs text-muted-foreground">Sets</dt>
+            <dt className="text-xs text-muted-foreground">Series</dt>
             <dd className="tabular font-medium">
               {totalSets}
               {plannedSets ? `/${plannedSets}` : ""}
@@ -400,17 +401,17 @@ export function SessionLogger({
           </div>
           {volume > 0 && (
             <div>
-              <dt className="text-xs text-muted-foreground">Volume</dt>
-              <dd className="tabular font-medium">{Math.round(volume).toLocaleString("en")} kg</dd>
+              <dt className="text-xs text-muted-foreground">Volumen</dt>
+              <dd className="tabular font-medium">{Math.round(volume).toLocaleString("es-AR")} kg</dd>
             </div>
           )}
         </dl>
         <div className="flex gap-2">
           <Button variant="ghost" size="sm" onClick={() => setDiscardOpen(true)} disabled={pending}>
-            Discard
+            Descartar
           </Button>
           <Button size="sm" onClick={() => setFinishOpen(true)} disabled={pending || totalSets === 0}>
-            <Flag /> Finish
+            <Flag /> Terminar
           </Button>
         </div>
       </div>
@@ -418,11 +419,11 @@ export function SessionLogger({
       {order.length === 0 ? (
         <EmptyState
           icon={Dumbbell}
-          title="Free workout"
-          description="Add the exercises you're doing and log each set as you go."
+          title="Entrenamiento libre"
+          description="Agregá los ejercicios que estás haciendo y registrá cada serie sobre la marcha."
           action={
             <Button onClick={() => setPicker(true)}>
-              <Plus /> Add exercise
+              <Plus /> Agregar ejercicio
             </Button>
           }
         />
@@ -447,7 +448,7 @@ export function SessionLogger({
 
       {order.length > 0 && (
         <Button variant="outline" className="w-full" onClick={() => setPicker(true)}>
-          <Plus /> Add exercise
+          <Plus /> Agregar ejercicio
         </Button>
       )}
 
@@ -456,11 +457,11 @@ export function SessionLogger({
       <Dialog open={picker} onOpenChange={setPicker}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Add exercise</DialogTitle>
+            <DialogTitle>Agregar ejercicio</DialogTitle>
           </DialogHeader>
           <div className="relative">
             <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or muscle" className="pl-9" />
+            <Input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por nombre o músculo" className="pl-9" />
           </div>
           <ul className="max-h-[50dvh] divide-y overflow-y-auto">
             {pickerResults.map((e) => (
@@ -475,13 +476,13 @@ export function SessionLogger({
                 >
                   <span>
                     <span className="block text-sm font-medium">{e.name}</span>
-                    <span className="block text-xs text-muted-foreground capitalize">{[e.category, e.muscle_group, e.equipment].filter(Boolean).join(" · ")}</span>
+                    <span className="block text-xs text-muted-foreground">{[categoryLabel(e.category), e.muscle_group, e.equipment].filter(Boolean).join(" · ")}</span>
                   </span>
                   <Plus className="size-4 shrink-0" />
                 </button>
               </li>
             ))}
-            {pickerResults.length === 0 && <li className="py-6 text-center text-sm text-muted-foreground">No matches.</li>}
+            {pickerResults.length === 0 && <li className="py-6 text-center text-sm text-muted-foreground">Sin resultados.</li>}
           </ul>
         </DialogContent>
       </Dialog>
@@ -489,15 +490,15 @@ export function SessionLogger({
       <Dialog open={finishOpen} onOpenChange={(o) => !pending && setFinishOpen(o)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Finish workout</DialogTitle>
+            <DialogTitle>Terminar entrenamiento</DialogTitle>
             <DialogDescription>
-              {totalSets} {totalSets === 1 ? "set" : "sets"} logged{elapsed ? ` in ${elapsed}` : ""}.
-              {plannedSets > totalSets ? ` ${plannedSets - totalSets} planned sets were not logged.` : ""}
+              {totalSets} {totalSets === 1 ? "serie registrada" : "series registradas"}{elapsed ? ` en ${elapsed}` : ""}.
+              {plannedSets > totalSets ? ` Quedaron sin registrar ${plannedSets - totalSets} series planificadas.` : ""}
             </DialogDescription>
           </DialogHeader>
           <FormError message={error} />
           <fieldset className="space-y-2">
-            <legend className="text-[0.8rem] font-medium text-zinc-300">How hard was it? (optional)</legend>
+            <legend className="text-[0.8rem] font-medium text-zinc-300">¿Qué tan exigente fue? (opcional)</legend>
             <div className="grid grid-cols-10 gap-1">
               {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
                 <button
@@ -515,20 +516,20 @@ export function SessionLogger({
               ))}
             </div>
             <div className="flex justify-between text-[0.7rem] text-muted-foreground">
-              <span>Easy</span>
-              <span>Max effort</span>
+              <span>Fácil</span>
+              <span>Esfuerzo máximo</span>
             </div>
           </fieldset>
           <label className="space-y-1.5">
-            <span className="text-[0.8rem] font-medium text-zinc-300">Notes (optional)</span>
-            <Textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={2000} placeholder="How did it feel?" />
+            <span className="text-[0.8rem] font-medium text-zinc-300">Notas (opcional)</span>
+            <Textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={2000} placeholder="¿Cómo te sentiste?" />
           </label>
           <DialogFooter>
             <Button variant="ghost" onClick={() => setFinishOpen(false)} disabled={pending}>
-              Keep going
+              Seguir entrenando
             </Button>
             <Button onClick={finish} disabled={pending}>
-              {pending && <Loader2 className="animate-spin" />} Finish workout
+              {pending && <Loader2 className="animate-spin" />} Terminar entrenamiento
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -537,11 +538,11 @@ export function SessionLogger({
       <AlertDialog open={discardOpen} onOpenChange={setDiscardOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Discard this workout?</AlertDialogTitle>
-            <AlertDialogDescription>All {totalSets} logged sets will be deleted. This can&apos;t be undone.</AlertDialogDescription>
+            <AlertDialogTitle>¿Descartar este entrenamiento?</AlertDialogTitle>
+            <AlertDialogDescription>Se van a borrar las {totalSets} series registradas. No se puede deshacer.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={pending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               onClick={(e) => {
                 e.preventDefault();
@@ -550,7 +551,7 @@ export function SessionLogger({
               disabled={pending}
               className="bg-destructive text-white hover:bg-destructive/90"
             >
-              {pending && <Loader2 className="animate-spin" />} Discard
+              {pending && <Loader2 className="animate-spin" />} Descartar
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

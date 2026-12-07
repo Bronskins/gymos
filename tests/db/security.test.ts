@@ -251,7 +251,7 @@ describe("training", () => {
   let sessionId: string;
 
   it("trainers build templates and assign them only to their assigned members", async () => {
-    [{ id: exerciseId }] = await t.query<{ id: string }>(`select id from exercises where name = 'Barbell Back Squat'`);
+    [{ id: exerciseId }] = await t.query<{ id: string }>(`select id from exercises where name = 'Sentadilla trasera con barra'`);
     [{ id: templateId }] = await t.as(u.trainerA, (q) =>
       q<{ id: string }>(`insert into workout_templates (gym_id, name, created_by) values ($1, 'Leg Day', $2) returning id`, [gymA, u.trainerA]));
     await t.as(u.trainerA, (q) =>
@@ -266,7 +266,7 @@ describe("training", () => {
       q(`insert into assigned_workouts (gym_id, template_id, member_id, assigned_by) values ($1, $2, $3, $4) returning id`, [gymA, templateId, u.memberA, u.trainerA]));
     expect(rows).toHaveLength(1);
     const notes = await t.as(u.memberA, (q) => q<{ title: string; link: string }>(`select title, link from notifications where type = 'workout_assigned'`));
-    expect(notes).toEqual([{ title: "New workout: Leg Day", link: "/g/alpha/workouts" }]);
+    expect(notes).toEqual([{ title: "Nueva rutina: Leg Day", link: "/g/alpha/workouts" }]);
   });
 
   it("save_workout_template is atomic and respects RLS", async () => {
@@ -324,7 +324,7 @@ describe("training", () => {
     const mine = await rpc<Progress>(u.memberA, "my_progress", [gymA, 4]);
     expect(mine.weeks).toHaveLength(4);
     expect(mine.weeks.at(-1)!.workouts).toBe(2);
-    expect(mine.records).toEqual([expect.objectContaining({ exercise_name: "Barbell Back Squat", weight_kg: 100, reps: 8 })]);
+    expect(mine.records).toEqual([expect.objectContaining({ exercise_name: "Sentadilla trasera con barra", weight_kg: 100, reps: 8 })]);
     const other = await rpc<Progress>(u.memberA2, "my_progress", [gymA, 4]);
     expect(other.records).toEqual([]);
     await expect(rpc(u.memberB, "my_progress", [gymA, 4])).rejects.toThrow();

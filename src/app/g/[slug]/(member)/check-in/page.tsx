@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CheckInRunner } from "@/features/attendance/components/check-in-runner";
 import { requireGym } from "@/lib/auth/session";
 
-export const metadata: Metadata = { title: "Check in" };
+export const metadata: Metadata = { title: "Ingreso" };
 
 export default async function CheckInPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ t?: string | string[] }> }) {
   const [{ slug }, { t }] = await Promise.all([params, searchParams]);

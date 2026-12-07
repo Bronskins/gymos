@@ -13,7 +13,7 @@ import { requireGym } from "@/lib/auth/session";
 import { formatDate, formatDuration, formatNumber, localDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Progress" };
+export const metadata: Metadata = { title: "Progreso" };
 
 type MyProgress = {
   weeks: { week: string; visits: number; workouts: number }[];
@@ -51,12 +51,12 @@ export default async function ProgressPage({ params }: { params: Promise<{ slug:
   const weeks = progress?.weeks ?? [];
   const visitsSeries = weeks.map((w) => ({
     label: formatDate(w.week, { month: "short", day: "numeric" }),
-    tooltipLabel: `Week of ${formatDate(w.week)}`,
+    tooltipLabel: `Semana del ${formatDate(w.week)}`,
     value: w.visits,
   }));
   const workoutsSeries = weeks.map((w) => ({
     label: formatDate(w.week, { month: "short", day: "numeric" }),
-    tooltipLabel: `Week of ${formatDate(w.week)}`,
+    tooltipLabel: `Semana del ${formatDate(w.week)}`,
     value: w.workouts,
   }));
   const weights = (metrics ?? []).filter((m) => m.weight_kg !== null).reverse();
@@ -68,40 +68,40 @@ export default async function ProgressPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Progress" description="Your attendance, strength and body measurements over time." />
+      <PageHeader title="Progreso" description="Tu asistencia, tu fuerza y tus medidas corporales en el tiempo." />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Total visits" value={formatNumber(stats?.visits_total ?? 0)} icon={CalendarCheck} tone="brand" />
-        <StatCard label="Workouts completed" value={formatNumber(stats?.workouts_total ?? 0)} icon={Dumbbell} />
-        <StatCard label="Week streak" value={formatNumber(stats?.week_streak ?? 0)} icon={Flame} tone="warning" />
+        <StatCard label="Visitas en total" value={formatNumber(stats?.visits_total ?? 0)} icon={CalendarCheck} tone="brand" />
+        <StatCard label="Entrenamientos terminados" value={formatNumber(stats?.workouts_total ?? 0)} icon={Dumbbell} />
+        <StatCard label="Racha de semanas" value={formatNumber(stats?.week_streak ?? 0)} icon={Flame} tone="warning" />
         <StatCard
-          label="Weight"
+          label="Peso"
           value={latestWeight !== null ? `${formatNumber(latestWeight)} kg` : "—"}
-          hint={weightChange !== null ? `${weightChange > 0 ? "+" : ""}${formatNumber(weightChange, { maximumFractionDigits: 1 })} kg since ${formatDate(weights[0].recorded_on)}` : undefined}
+          hint={weightChange !== null ? `${weightChange > 0 ? "+" : ""}${formatNumber(weightChange, { maximumFractionDigits: 1 })} kg desde el ${formatDate(weights[0].recorded_on)}` : undefined}
           icon={Scale}
         />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section title="Gym visits" description="Check-ins per week, last 12 weeks">
+        <Section title="Visitas al gimnasio" description="Ingresos por semana, últimas 12 semanas">
           {weeks.some((w) => w.visits > 0) ? (
-            <BarTrend data={visitsSeries} unit="visits" ariaLabel="Gym visits per week over the last 12 weeks" />
+            <BarTrend data={visitsSeries} unit="visitas" ariaLabel="Visitas al gimnasio por semana en las últimas 12 semanas" />
           ) : (
-            <EmptyState icon={CalendarCheck} title="No visits yet" description="Check in at reception to start tracking." className="py-8" />
+            <EmptyState icon={CalendarCheck} title="Todavía no hay visitas" description="Registrá tu ingreso en recepción para empezar a ver tu progreso." className="py-8" />
           )}
         </Section>
-        <Section title="Workouts" description="Completed workouts per week, last 12 weeks">
+        <Section title="Entrenamientos" description="Entrenamientos terminados por semana, últimas 12 semanas">
           {weeks.some((w) => w.workouts > 0) ? (
-            <BarTrend data={workoutsSeries} unit="workouts" ariaLabel="Completed workouts per week over the last 12 weeks" />
+            <BarTrend data={workoutsSeries} unit="entrenamientos" ariaLabel="Entrenamientos terminados por semana en las últimas 12 semanas" />
           ) : (
-            <EmptyState icon={Dumbbell} title="No workouts yet" description="Finish a workout to see it here." className="py-8" />
+            <EmptyState icon={Dumbbell} title="Todavía no hay entrenamientos" description="Terminá un entrenamiento para verlo acá." className="py-8" />
           )}
         </Section>
       </div>
 
-      <Section title="Personal records" description="Your best logged set for each exercise">
+      <Section title="Récords personales" description="Tu mejor serie registrada en cada ejercicio">
         {(progress?.records ?? []).length === 0 ? (
-          <EmptyState icon={Medal} title="No records yet" description="Log sets in your workouts and your bests will show up here." className="py-8" />
+          <EmptyState icon={Medal} title="Todavía no hay récords" description="Registrá series en tus entrenamientos y tus mejores marcas van a aparecer acá." className="py-8" />
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {progress!.records.map((r) => (
@@ -122,12 +122,12 @@ export default async function ProgressPage({ params }: { params: Promise<{ slug:
       </Section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section title="Body measurements" actions={<BodyMetricDialog gymId={gymId} today={today} />}>
+        <Section title="Medidas corporales" actions={<BodyMetricDialog gymId={gymId} today={today} />}>
           {(metrics ?? []).length === 0 ? (
-            <EmptyState icon={Ruler} title="No measurements yet" description="Log your weight or measurements to track changes over time." className="py-8" />
+            <EmptyState icon={Ruler} title="Todavía no hay medidas" description="Registrá tu peso o tus medidas para seguir los cambios en el tiempo." className="py-8" />
           ) : (
             <div className="space-y-5">
-              {weightSeries.length > 1 && <LineTrend data={weightSeries} unit="kg" height={180} ariaLabel="Body weight over time" />}
+              {weightSeries.length > 1 && <LineTrend data={weightSeries} unit="kg" height={180} ariaLabel="Peso corporal en el tiempo" />}
               <ul className="divide-y">
                 {metrics!.slice(0, 8).map((m) => (
                   <li key={m.id} className="flex items-start gap-3 py-2.5">
@@ -141,11 +141,11 @@ export default async function ProgressPage({ params }: { params: Promise<{ slug:
                       payload={{ gymId, id: m.id }}
                       variant="ghost"
                       size="icon-sm"
-                      confirm={{ title: "Delete this entry?", description: `Measurements from ${formatDate(m.recorded_on)} will be removed.`, destructive: true }}
-                      confirmLabel="Delete"
+                      confirm={{ title: "¿Eliminar este registro?", description: `Se van a borrar las medidas del ${formatDate(m.recorded_on)}.`, destructive: true }}
+                      confirmLabel="Eliminar"
                     >
                       <Trash2 />
-                      <span className="sr-only">Delete entry</span>
+                      <span className="sr-only">Eliminar registro</span>
                     </ActionButton>
                   </li>
                 ))}
@@ -154,9 +154,9 @@ export default async function ProgressPage({ params }: { params: Promise<{ slug:
           )}
         </Section>
 
-        <Section title="Goals" actions={<NewGoalDialog gymId={gymId} />}>
+        <Section title="Objetivos" actions={<NewGoalDialog gymId={gymId} />}>
           {sortedGoals.length === 0 ? (
-            <EmptyState icon={Target} title="No goals yet" description="Set a goal to stay focused, like “Squat 100 kg” or “Train 3× a week”." className="py-8" />
+            <EmptyState icon={Target} title="Todavía no hay objetivos" description="Definí un objetivo para mantener el foco, como “Sentadilla con 100 kg” o “Entrenar 3 veces por semana”." className="py-8" />
           ) : (
             <GoalList gymId={gymId} goals={sortedGoals} />
           )}

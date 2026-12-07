@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 const optionalText = (max: number) =>
   z.string().trim().max(max).optional().nullable().transform((v) => (v ? v : null));
@@ -16,17 +16,17 @@ export const challengeSchema = z
   .object({
     gymId: z.uuid(),
     challengeId: z.uuid().optional(),
-    title: z.string().trim().min(3, "At least 3 characters").max(100),
+    title: z.string().trim().min(3, "Al menos 3 caracteres").max(100),
     description: optionalText(2000),
     scope: z.enum(CHALLENGE_SCOPES),
     metric: z.enum(CHALLENGE_METRICS),
-    target_value: z.coerce.number().int("Whole numbers only").min(1, "At least 1").max(100000),
-    starts_on: z.iso.date("Pick a start date"),
-    ends_on: z.iso.date("Pick an end date"),
-    points_reward: z.coerce.number().int("Whole numbers only").min(0).max(100000),
+    target_value: z.coerce.number().int("Solo números enteros").min(1, "Al menos 1").max(100000),
+    starts_on: z.iso.date("Elegí una fecha de inicio"),
+    ends_on: z.iso.date("Elegí una fecha de fin"),
+    points_reward: z.coerce.number().int("Solo números enteros").min(0).max(100000),
     is_published: z.boolean(),
   })
-  .refine((v) => v.ends_on >= v.starts_on, { path: ["ends_on"], message: "The end date must be on or after the start date" });
+  .refine((v) => v.ends_on >= v.starts_on, { path: ["ends_on"], message: "La fecha de fin tiene que ser igual o posterior a la de inicio" });
 
 export const participantProgressSchema = z.object({
   gymId: z.uuid(),
@@ -37,7 +37,7 @@ export const participantProgressSchema = z.object({
 export const rewardSchema = z.object({
   gymId: z.uuid(),
   rewardId: z.uuid().optional(),
-  name: z.string().trim().min(2, "At least 2 characters").max(80),
+  name: z.string().trim().min(2, "Al menos 2 caracteres").max(80),
   description: optionalText(1000),
   image_url: z
     .string()
@@ -46,8 +46,8 @@ export const rewardSchema = z.object({
     .optional()
     .nullable()
     .transform((v) => (v ? v : null))
-    .refine((v) => v === null || /^https:\/\//.test(v), "Use an https:// link"),
-  points_cost: z.coerce.number().int("Whole numbers only").min(1, "At least 1 point").max(1000000),
+    .refine((v) => v === null || /^https:\/\//.test(v), "Usá un enlace https://"),
+  points_cost: z.coerce.number().int("Solo números enteros").min(1, "Al menos 1 punto").max(1000000),
   stock: z.preprocess((v) => (v === "" || v === null || v === undefined ? null : Number(v)), z.number().int().min(0).max(1000000).nullable()),
   is_active: z.boolean(),
 });

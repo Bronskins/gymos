@@ -5,8 +5,8 @@ import { signOut } from "../actions";
 export function SignOutButton({ compact = false }: { compact?: boolean }) {
   return (
     <form action={signOut}>
-      <Button type="submit" variant="ghost" size={compact ? "icon" : "default"} aria-label="Sign out">
-        <LogOut /> {!compact && "Sign out"}
+      <Button type="submit" variant="ghost" size={compact ? "icon" : "default"} aria-label="Cerrar sesión">
+        <LogOut /> {!compact && "Cerrar sesión"}
       </Button>
     </form>
   );

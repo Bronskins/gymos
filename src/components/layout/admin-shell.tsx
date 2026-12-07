@@ -100,12 +100,12 @@ export function ConsoleShell({ children, mobileTitle, ...props }: ConsoleShellPr
       <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur lg:hidden">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label="Open navigation">
+            <Button variant="ghost" size="icon" aria-label="Abrir menú">
               <Menu />
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="w-72 bg-sidebar p-0">
-            <SheetTitle className="sr-only">Navigation</SheetTitle>
+            <SheetTitle className="sr-only">Menú</SheetTitle>
             <SidebarContent {...props} onNavigate={() => setOpen(false)} />
           </SheetContent>
         </Sheet>
@@ -132,12 +132,12 @@ export function AdminShell({ gym, ...props }: AdminShellProps) {
   return (
     <ConsoleShell
       {...props}
-      brand={{ mark: <GymMark name={gym.name} logoUrl={gym.logoUrl} />, title: gym.name, subtitle: gym.status === "trial" ? "Trial · Admin" : "Admin" }}
+      brand={{ mark: <GymMark name={gym.name} logoUrl={gym.logoUrl} />, title: gym.name, subtitle: gym.status === "trial" ? "Prueba · Admin" : "Admin" }}
       mobileTitle={gym.name}
       navLabel="Admin"
       links={[
-        { href: `/g/${gym.slug}`, label: "Member app", icon: "member-app" },
-        { href: "/gyms?stay=1", label: "Switch gym", icon: "switch" },
+        { href: `/g/${gym.slug}`, label: "App de socios", icon: "member-app" },
+        { href: "/gyms?stay=1", label: "Cambiar de gimnasio", icon: "switch" },
       ]}
     />
   );

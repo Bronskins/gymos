@@ -13,11 +13,11 @@ export default async function MemberLayout({ children, params }: { children: Rea
   ]);
   const base = `/g/${slug}`;
   const nav: NavItem[] = [
-    { href: base, label: "Home", icon: "home", exact: true },
-    { href: `${base}/workouts`, label: "Workouts", icon: "workouts" },
-    { href: `${base}/progress`, label: "Progress", icon: "progress" },
-    { href: `${base}/challenges`, label: "Challenges", icon: "challenges" },
-    { href: `${base}/community`, label: "Community", icon: "community" },
+    { href: base, label: "Inicio", icon: "home", exact: true },
+    { href: `${base}/workouts`, label: "Rutinas", icon: "workouts" },
+    { href: `${base}/progress`, label: "Progreso", icon: "progress" },
+    { href: `${base}/challenges`, label: "Desafíos", icon: "challenges" },
+    { href: `${base}/community`, label: "Comunidad", icon: "community" },
   ];
   return (
     <MemberShell

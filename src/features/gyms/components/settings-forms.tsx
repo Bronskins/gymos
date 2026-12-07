@@ -28,7 +28,7 @@ function useSubmit() {
         onFieldErrors?.(result.fieldErrors);
         return setError(result.error ?? "Something went wrong.");
       }
-      toast.success(result.message ?? "Saved.");
+      toast.success(result.message ?? "Guardado.");
       router.refresh();
     });
   return { pending, error, run };
@@ -60,50 +60,50 @@ export function GymProfileForm({ gym }: { gym: GymRow }) {
       <FormError message={error} />
       <div className="grid gap-6 md:grid-cols-2">
         <ImageUpload bucket="gym-media" folder={gym.id} label="Logo" value={form.watch("logo_url") || null} onChange={(url) => form.setValue("logo_url", url ?? "", { shouldDirty: true })} />
-        <ImageUpload bucket="gym-media" folder={gym.id} label="Cover image" value={form.watch("cover_url") || null} onChange={(url) => form.setValue("cover_url", url ?? "", { shouldDirty: true })} />
+        <ImageUpload bucket="gym-media" folder={gym.id} label="Imagen de portada" value={form.watch("cover_url") || null} onChange={(url) => form.setValue("cover_url", url ?? "", { shouldDirty: true })} />
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <Field id="g-name" label="Gym name" error={errors.name?.message}>
+        <Field id="g-name" label="Nombre del gimnasio" error={errors.name?.message}>
           <Input id="g-name" {...form.register("name")} />
         </Field>
-        <Field id="g-tz" label="Timezone">
+        <Field id="g-tz" label="Zona horaria">
           <TimezoneSelect id="g-tz" value={form.watch("timezone")} onChange={(tz) => form.setValue("timezone", tz, { shouldDirty: true })} />
         </Field>
-        <Field id="g-desc" label="Description" className="md:col-span-2">
+        <Field id="g-desc" label="Descripción" className="md:col-span-2">
           <Textarea id="g-desc" rows={3} {...form.register("description")} />
         </Field>
-        <Field id="g-email" label="Contact email" error={errors.email?.message}>
+        <Field id="g-email" label="Email de contacto" error={errors.email?.message}>
           <Input id="g-email" type="email" {...form.register("email")} />
         </Field>
-        <Field id="g-phone" label="Phone">
+        <Field id="g-phone" label="Teléfono">
           <Input id="g-phone" {...form.register("phone")} />
         </Field>
-        <Field id="g-web" label="Website">
+        <Field id="g-web" label="Sitio web">
           <Input id="g-web" placeholder="https://…" {...form.register("website")} />
         </Field>
-        <Field id="g-address" label="Address">
+        <Field id="g-address" label="Dirección">
           <Input id="g-address" {...form.register("address")} />
         </Field>
-        <Field id="g-city" label="City">
+        <Field id="g-city" label="Ciudad">
           <Input id="g-city" {...form.register("city")} />
         </Field>
-        <Field id="g-country" label="Country">
+        <Field id="g-country" label="País">
           <Input id="g-country" {...form.register("country")} />
         </Field>
       </div>
       <fieldset className="space-y-3">
-        <legend className="text-sm font-medium">Brand colours</legend>
-        <p className="text-xs text-muted-foreground">Used for buttons and highlights across your members&apos; app and the admin dashboard.</p>
+        <legend className="text-sm font-medium">Colores de la marca</legend>
+        <p className="text-xs text-muted-foreground">Se usan en botones y detalles de la app de socios y del panel de administración.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           {(["brand_primary", "brand_secondary"] as const).map((key) => (
-            <Field key={key} id={`g-${key}`} label={key === "brand_primary" ? "Primary" : "Highlight"} error={errors[key]?.message}>
+            <Field key={key} id={`g-${key}`} label={key === "brand_primary" ? "Principal" : "Destacado"} error={errors[key]?.message}>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
                   value={form.watch(key)}
                   onChange={(e) => form.setValue(key, e.target.value.toUpperCase(), { shouldDirty: true })}
                   className="h-10 w-12 cursor-pointer rounded-lg border border-input bg-transparent p-1"
-                  aria-label={`${key === "brand_primary" ? "Primary" : "Highlight"} colour picker`}
+                  aria-label={`Selector del color ${key === "brand_primary" ? "principal" : "destacado"}`}
                 />
                 <Input id={`g-${key}`} className="font-mono uppercase" {...form.register(key)} />
               </div>
@@ -112,7 +112,7 @@ export function GymProfileForm({ gym }: { gym: GymRow }) {
         </div>
       </fieldset>
       <Button type="submit" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} Save profile
+        {pending && <Loader2 className="animate-spin" />} Guardar perfil
       </Button>
     </form>
   );
@@ -134,37 +134,37 @@ export function GymOperationsForm({ settings }: { settings: GymSettingsRow }) {
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <FormError message={error} />
       <div className="grid gap-4 md:grid-cols-2">
-        <Field id="s-warn" label="Mark “at risk” after (days without a visit)" error={errors.inactivity_warning_days?.message}>
+        <Field id="s-warn" label="Marcar “en riesgo” después de (días sin venir)" error={errors.inactivity_warning_days?.message}>
           <Input id="s-warn" type="number" min={1} {...form.register("inactivity_warning_days")} />
         </Field>
-        <Field id="s-alert" label="Flag for follow-up after (days)" error={errors.inactivity_alert_days?.message}>
+        <Field id="s-alert" label="Marcar para seguimiento después de (días)" error={errors.inactivity_alert_days?.message}>
           <Input id="s-alert" type="number" min={2} {...form.register("inactivity_alert_days")} />
         </Field>
-        <Field id="s-target" label="Weekly visit target (for streaks)" hint="A week counts toward a streak once this many visits are reached." error={errors.weekly_visit_target?.message}>
+        <Field id="s-target" label="Meta semanal de visitas (para rachas)" hint="Una semana suma a la racha cuando se llega a esta cantidad de visitas." error={errors.weekly_visit_target?.message}>
           <Input id="s-target" type="number" min={1} max={7} {...form.register("weekly_visit_target")} />
         </Field>
-        <Field id="s-ttl" label="QR code lifetime (seconds)" hint="Shorter is more secure; 60s works well at reception." error={errors.qr_token_ttl_seconds?.message}>
+        <Field id="s-ttl" label="Duración del código QR (segundos)" hint="Más corto es más seguro; 60 s funciona bien en recepción." error={errors.qr_token_ttl_seconds?.message}>
           <Input id="s-ttl" type="number" min={15} max={600} {...form.register("qr_token_ttl_seconds")} />
         </Field>
-        <Field id="s-units" label="Units">
+        <Field id="s-units" label="Unidades">
           <select id="s-units" className="h-10 w-full rounded-lg border border-input bg-input/30 px-3 text-sm" {...form.register("units")}>
-            <option value="metric">Metric (kg, cm)</option>
-            <option value="imperial">Imperial (lb, in)</option>
+            <option value="metric">Métrico (kg, cm)</option>
+            <option value="imperial">Imperial (lb, pulg)</option>
           </select>
         </Field>
       </div>
       <Button type="submit" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} Save settings
+        {pending && <Loader2 className="animate-spin" />} Guardar configuración
       </Button>
     </form>
   );
 }
 
 const RULE_LABELS: Record<PointRuleRow["event_type"], { label: string; hint: string }> = {
-  attendance: { label: "Gym check-in", hint: "Once per day" },
-  workout_completed: { label: "Workout completed", hint: "Once per day" },
-  weekly_streak: { label: "Weekly target reached", hint: "Once per week" },
-  challenge_completed: { label: "Challenge completed (default)", hint: "Used when a challenge has no custom reward" },
+  attendance: { label: "Ingreso al gimnasio", hint: "Una vez por día" },
+  workout_completed: { label: "Entrenamiento terminado", hint: "Una vez por día" },
+  weekly_streak: { label: "Meta semanal cumplida", hint: "Una vez por semana" },
+  challenge_completed: { label: "Desafío completado (por defecto)", hint: "Se usa cuando un desafío no tiene un premio propio" },
 };
 
 export function PointRulesForm({ gymId, rules }: { gymId: string; rules: PointRuleRow[] }) {
@@ -193,14 +193,14 @@ export function PointRulesForm({ gymId, rules }: { gymId: string; rules: PointRu
               <Switch
                 checked={r.is_active}
                 onCheckedChange={(on) => setState((s) => s.map((x, j) => (j === i ? { ...x, is_active: on } : x)))}
-                aria-label={`Enable ${RULE_LABELS[r.event_type].label}`}
+                aria-label={`Activar ${RULE_LABELS[r.event_type].label}`}
               />
             </div>
           </li>
         ))}
       </ul>
       <Button disabled={pending} onClick={() => run(() => updatePointRules({ gymId, rules: state }))}>
-        {pending && <Loader2 className="animate-spin" />} Save point rules
+        {pending && <Loader2 className="animate-spin" />} Guardar reglas de puntos
       </Button>
     </div>
   );

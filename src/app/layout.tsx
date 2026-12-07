@@ -8,8 +8,8 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "GymOS — The operating system for modern gyms", template: "%s · GymOS" },
-  description: "Members, training, attendance, challenges and analytics in one premium platform for gyms and studios.",
+  title: { default: "GymOS — El sistema operativo de los gimnasios modernos", template: "%s · GymOS" },
+  description: "Socios, entrenamientos, asistencia, desafíos y estadísticas en una sola plataforma para gimnasios y estudios.",
   applicationName: "GymOS",
   appleWebApp: { capable: true, title: "GymOS", statusBarStyle: "black-translucent" },
 };
@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="es" className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full">
         <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
         <Toaster theme="dark" position="top-center" richColors closeButton />

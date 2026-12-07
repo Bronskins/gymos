@@ -33,18 +33,18 @@ export function SignInForm({ next }: { next?: string }) {
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormError message={error} />
       <Field id="email" label="Email" error={errors.email?.message}>
-        <Input id="email" type="email" autoComplete="email" placeholder="you@example.com" aria-invalid={!!errors.email} {...form.register("email")} />
+        <Input id="email" type="email" autoComplete="email" placeholder="vos@ejemplo.com" aria-invalid={!!errors.email} {...form.register("email")} />
       </Field>
-      <Field id="password" label={<span className="flex w-full justify-between">Password</span>} error={errors.password?.message}>
+      <Field id="password" label={<span className="flex w-full justify-between">Contraseña</span>} error={errors.password?.message}>
         <Input id="password" type="password" autoComplete="current-password" aria-invalid={!!errors.password} {...form.register("password")} />
       </Field>
       <div className="flex justify-end">
         <Link href="/forgot-password" className="text-xs text-muted-foreground hover:text-foreground">
-          Forgot password?
+          ¿Olvidaste tu contraseña?
         </Link>
       </div>
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} Sign in
+        {pending && <Loader2 className="animate-spin" />} Iniciar sesión
       </Button>
     </form>
   );
@@ -78,9 +78,9 @@ export function SignUpForm({ next }: { next?: string }) {
         <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand-highlight">
           <MailCheck className="size-5" />
         </span>
-        <h2 className="font-semibold">Check your inbox</h2>
+        <h2 className="font-semibold">Revisá tu correo</h2>
         <p className="text-sm text-muted-foreground">
-          We sent a confirmation link to <span className="text-foreground">{sentTo}</span>. Open it to activate your account.
+          Te enviamos un enlace de confirmación a <span className="text-foreground">{sentTo}</span>. Abrilo para activar tu cuenta.
         </p>
       </div>
     );
@@ -89,17 +89,17 @@ export function SignUpForm({ next }: { next?: string }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormError message={error} />
-      <Field id="fullName" label="Full name" error={errors.fullName?.message}>
-        <Input id="fullName" autoComplete="name" placeholder="Alex Morgan" aria-invalid={!!errors.fullName} {...form.register("fullName")} />
+      <Field id="fullName" label="Nombre completo" error={errors.fullName?.message}>
+        <Input id="fullName" autoComplete="name" placeholder="Juan Pérez" aria-invalid={!!errors.fullName} {...form.register("fullName")} />
       </Field>
       <Field id="email" label="Email" error={errors.email?.message}>
-        <Input id="email" type="email" autoComplete="email" placeholder="you@example.com" aria-invalid={!!errors.email} {...form.register("email")} />
+        <Input id="email" type="email" autoComplete="email" placeholder="vos@ejemplo.com" aria-invalid={!!errors.email} {...form.register("email")} />
       </Field>
-      <Field id="password" label="Password" error={errors.password?.message} hint="At least 8 characters, with a letter and a number.">
+      <Field id="password" label="Contraseña" error={errors.password?.message} hint="Al menos 8 caracteres, con una letra y un número.">
         <Input id="password" type="password" autoComplete="new-password" aria-invalid={!!errors.password} {...form.register("password")} />
       </Field>
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} Create account
+        {pending && <Loader2 className="animate-spin" />} Crear cuenta
       </Button>
     </form>
   );
@@ -115,7 +115,7 @@ export function ForgotPasswordForm() {
     startTransition(async () => {
       const result = await requestPasswordReset(values);
       if (!result.ok) return setError(result.error);
-      setMessage(result.message ?? "Check your email.");
+      setMessage(result.message ?? "Revisá tu email.");
     });
   });
 
@@ -127,7 +127,7 @@ export function ForgotPasswordForm() {
         <Input id="email" type="email" autoComplete="email" {...form.register("email")} />
       </Field>
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} Send reset link
+        {pending && <Loader2 className="animate-spin" />} Enviar enlace
       </Button>
     </form>
   );
@@ -156,11 +156,11 @@ export function NewPasswordForm({ redirectTo }: { redirectTo: string }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormError message={error} />
-      <Field id="new-password" label="New password" error={form.formState.errors.password?.message} hint="At least 8 characters, with a letter and a number.">
+      <Field id="new-password" label="Nueva contraseña" error={form.formState.errors.password?.message} hint="Al menos 8 caracteres, con una letra y un número.">
         <Input id="new-password" type="password" autoComplete="new-password" {...form.register("password")} />
       </Field>
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} Update password
+        {pending && <Loader2 className="animate-spin" />} Actualizar contraseña
       </Button>
     </form>
   );

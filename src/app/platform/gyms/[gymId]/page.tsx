@@ -15,7 +15,7 @@ import { requirePlatformAdmin } from "@/lib/auth/session";
 import { formatDate, formatDateTime, formatMoney, formatNumber } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Gym" };
+export const metadata: Metadata = { title: "Gimnasio" };
 
 export default async function PlatformGymPage({ params }: { params: Promise<{ gymId: string }> }) {
   await requirePlatformAdmin();
@@ -39,7 +39,7 @@ export default async function PlatformGymPage({ params }: { params: Promise<{ gy
   return (
     <div className="space-y-6">
       <Link href="/platform/gyms" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-4" /> Gyms
+        <ArrowLeft className="size-4" /> Gimnasios
       </Link>
       <PageHeader
         title={
@@ -49,50 +49,50 @@ export default async function PlatformGymPage({ params }: { params: Promise<{ gy
             <StatusBadge tone={GYM_STATUS_META[gym.status].tone}>{GYM_STATUS_META[gym.status].label}</StatusBadge>
           </span>
         }
-        description={`/g/${gym.slug} · ${gym.timezone} · created ${formatDate(gym.created_at)}`}
+        description={`/g/${gym.slug} · ${gym.timezone} · creado el ${formatDate(gym.created_at)}`}
         actions={!row?.owner_id && gym.status !== "archived" ? <OwnerInviteButton gymId={gym.id} /> : undefined}
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard
-          label="Active members"
+          label="Socios activos"
           value={formatNumber(row?.member_count ?? 0)}
-          hint={plan?.max_members ? `of ${formatNumber(plan.max_members)} on the plan` : "No plan limit"}
+          hint={plan?.max_members ? `de ${formatNumber(plan.max_members)} del plan` : "Sin límite en el plan"}
           icon={Users}
           tone="brand"
         />
         <StatCard
-          label="Active trainers"
+          label="Entrenadores activos"
           value={formatNumber(row?.trainer_count ?? 0)}
-          hint={plan?.max_trainers ? `of ${formatNumber(plan.max_trainers)} on the plan` : "No plan limit"}
+          hint={plan?.max_trainers ? `de ${formatNumber(plan.max_trainers)} del plan` : "Sin límite en el plan"}
           icon={UserCog}
         />
-        <StatCard label="Check-ins · 30 days" value={formatNumber(row?.checkins_30d ?? 0)} icon={CalendarCheck} />
+        <StatCard label="Ingresos · 30 días" value={formatNumber(row?.checkins_30d ?? 0)} icon={CalendarCheck} />
         <StatCard
           label="Plan"
           value={plan?.name ?? "—"}
-          hint={plan ? (plan.price_cents ? `${formatMoney(plan.price_cents, plan.currency)}/${plan.billing_interval}` : "Custom pricing") : undefined}
+          hint={plan ? (plan.price_cents ? `${formatMoney(plan.price_cents, plan.currency)}/${plan.billing_interval === "year" ? "año" : "mes"}` : "Precio a medida") : undefined}
         />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
         <div className="space-y-6">
-          <Section title="Subscription" description="GymOS plan for this gym">
+          <Section title="Suscripción" description="Plan de GymOS de este gimnasio">
             {subscription ? (
               <SubscriptionForm gymId={gym.id} plans={plans ?? []} subscription={subscription} />
             ) : (
-              <p className="text-sm text-muted-foreground">This gym has no subscription record.</p>
+              <p className="text-sm text-muted-foreground">Este gimnasio no tiene registro de suscripción.</p>
             )}
           </Section>
-          <Section title="Audit log" description="Sensitive changes in this gym, newest first">
+          <Section title="Auditoría" description="Cambios sensibles en este gimnasio, primero los más recientes">
             {(audit ?? []).length === 0 ? (
-              <p className="text-sm text-muted-foreground">No entries yet.</p>
+              <p className="text-sm text-muted-foreground">Todavía no hay registros.</p>
             ) : (
               <ul className="divide-y text-sm">
                 {audit!.map((a) => (
                   <li key={a.id} className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
                     <span>
-                      <span className="font-medium">{actors.get(a.actor_id ?? "")?.full_name ?? "System"}</span>{" "}
+                      <span className="font-medium">{actors.get(a.actor_id ?? "")?.full_name ?? "Sistema"}</span>{" "}
                       <span className="text-muted-foreground">
                         {a.action} · {a.entity_type.replaceAll("_", " ")}
                       </span>
@@ -106,22 +106,22 @@ export default async function PlatformGymPage({ params }: { params: Promise<{ gy
         </div>
 
         <div className="space-y-6">
-          <Section title="Status">
+          <Section title="Estado">
             <GymStatusControl gymId={gym.id} gymName={gym.name} status={gym.status} />
           </Section>
-          <Section title="Owner">
+          <Section title="Dueño">
             {row?.owner_id ? (
-              <PersonCell name={row.owner_name ?? "Owner"} subtitle={row.owner_email ?? undefined} />
+              <PersonCell name={row.owner_name ?? "Dueño"} subtitle={row.owner_email ?? undefined} />
             ) : (
               <EmptyState
                 icon={UserCog}
-                title="No owner yet"
-                description="Issue an owner invite and send the link to the gym owner. Only one owner link works at a time."
+                title="Todavía no tiene dueño"
+                description="Generá una invitación de dueño y mandale el enlace al dueño del gimnasio. Solo funciona un enlace de dueño a la vez."
                 className="py-6"
               />
             )}
           </Section>
-          <Section title="Contact">
+          <Section title="Contacto">
             <dl className="space-y-2 text-sm">
               {[
                 { icon: Mail, value: gym.email },
@@ -130,7 +130,7 @@ export default async function PlatformGymPage({ params }: { params: Promise<{ gy
               ].map(({ icon: Icon, value }, i) => (
                 <div key={i} className="flex items-center gap-2">
                   <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-                  <dd className={value ? "" : "text-muted-foreground"}>{value ?? "Not provided"}</dd>
+                  <dd className={value ? "" : "text-muted-foreground"}>{value ?? "Sin datos"}</dd>
                 </div>
               ))}
             </dl>

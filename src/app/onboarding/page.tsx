@@ -4,7 +4,7 @@ import { Logo } from "@/components/brand/logo";
 import { OnboardingTabs } from "@/features/gyms/components/onboarding-forms";
 import { getCurrentProfile, requireUser } from "@/lib/auth/session";
 
-export const metadata: Metadata = { title: "Get started" };
+export const metadata: Metadata = { title: "Empezar" };
 
 export default async function OnboardingPage({ searchParams }: { searchParams: Promise<{ mode?: string }> }) {
   await requireUser("/onboarding");
@@ -15,13 +15,13 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
       <Logo href="/gyms" />
       <div className="gymos-card mt-10 w-full max-w-md p-6 sm:p-8">
         <div className="mb-6 space-y-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight">{firstName ? `Let's get started, ${firstName}` : "Let's get started"}</h1>
-          <p className="text-sm text-muted-foreground">Launch your own gym on GymOS, or join one you train at.</p>
+          <h1 className="text-2xl font-semibold tracking-tight">{firstName ? `Empecemos, ${firstName}` : "Empecemos"}</h1>
+          <p className="text-sm text-muted-foreground">Creá tu propio gimnasio en GymOS o unite a uno donde entrenás.</p>
         </div>
         <OnboardingTabs initialMode={mode === "join" ? "join" : "create"} />
       </div>
       <Link href="/gyms" className="mt-6 text-sm text-muted-foreground hover:text-foreground">
-        Back to my gyms
+        Volver a mis gimnasios
       </Link>
     </div>
   );

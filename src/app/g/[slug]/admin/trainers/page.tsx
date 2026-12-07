@@ -14,7 +14,7 @@ import { requireGym } from "@/lib/auth/session";
 import { env } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Trainers & staff" };
+export const metadata: Metadata = { title: "Entrenadores y staff" };
 
 export default async function TrainersPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -36,19 +36,19 @@ export default async function TrainersPage({ params }: { params: Promise<{ slug:
   return (
     <div className="space-y-8">
       <PageHeader
-        title="Trainers & staff"
-        description="Your coaching team, their clients and access levels."
+        title="Entrenadores y staff"
+        description="Tu equipo de entrenadores, sus socios y sus niveles de acceso."
         actions={<InviteDialog gymId={gymId} allowedRoles={isOwner ? ["trainer", "admin"] : ["trainer"]} defaultRole="trainer" />}
       />
 
       {(staff ?? []).length <= 1 ? (
-        <EmptyState icon={UserCog} title="No trainers yet" description="Invite your coaches. They'll see their assigned members and can build workouts." />
+        <EmptyState icon={UserCog} title="Todavía no hay entrenadores" description="Invitá a tus entrenadores. Van a ver a sus socios asignados y podrán armar rutinas." />
       ) : null}
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {(staff ?? []).map((s) => {
           const tp = profileBy.get(s.user_id);
-          const name = names.get(s.user_id)?.full_name ?? "Staff member";
+          const name = names.get(s.user_id)?.full_name ?? "Miembro del staff";
           const status = MEMBERSHIP_STATUS_META[s.status];
           return (
             <div key={s.id} className="gymos-card flex flex-col gap-4 p-5">
@@ -66,7 +66,7 @@ export default async function TrainersPage({ params }: { params: Promise<{ slug:
               )}
               <div className="mt-auto flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">
-                  <span className="tabular font-medium text-foreground">{clientCount[s.user_id] ?? 0}</span> assigned members
+                  <span className="tabular font-medium text-foreground">{clientCount[s.user_id] ?? 0}</span> socios asignados
                 </span>
                 {isOwner && s.role !== "owner" && s.user_id !== ctx.user.id && (
                   <StaffEditor gymId={gymId} userId={s.user_id} name={name} role={s.role} status={s.status} permissions={s.permissions} />
@@ -77,7 +77,7 @@ export default async function TrainersPage({ params }: { params: Promise<{ slug:
         })}
       </div>
 
-      <Section title="Staff invites" description="Trainer and admin invite codes. Assign members to trainers from each member's page.">
+      <Section title="Invitaciones para el staff" description="Códigos de invitación para entrenadores y admins. Asigná socios a entrenadores desde la página de cada socio.">
         <InvitesList invites={invites ?? []} gymId={gymId} siteUrl={env.siteUrl} />
       </Section>
     </div>

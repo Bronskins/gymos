@@ -13,7 +13,7 @@ import { formatDateTime, formatRelative, isFuture } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Community" };
+export const metadata: Metadata = { title: "Comunidad" };
 
 export default async function CommunityPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -44,7 +44,7 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Community" description={`News from ${ctx.gym.name} and posts from fellow members.`} />
+      <PageHeader title="Comunidad" description={`Novedades de ${ctx.gym.name} y publicaciones de otros socios.`} />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-6">
@@ -53,7 +53,7 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
           </Section>
 
           {(posts ?? []).length === 0 ? (
-            <EmptyState icon={MessagesSquare} title="No posts yet" description="Be the first to say hello." />
+            <EmptyState icon={MessagesSquare} title="Todavía no hay publicaciones" description="Sé el primero en saludar." />
           ) : (
             <ul className="space-y-3">
               {posts!.map((p) => {
@@ -65,19 +65,19 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
                       <UserAvatar name={author?.full_name} src={author?.avatar_url} className="size-9" />
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                          <span className="text-sm font-medium">{author?.full_name ?? "Member"}</span>
+                          <span className="text-sm font-medium">{author?.full_name ?? "Socio"}</span>
                           <span className="text-xs text-muted-foreground">{formatRelative(p.created_at)}</span>
                           {p.kind === "achievement" && (
                             <span className="inline-flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-[0.7rem] text-warning">
-                              <Trophy className="size-3" /> Achievement
+                              <Trophy className="size-3" /> Logro
                             </span>
                           )}
                           {p.kind === "event" && (
                             <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2 py-0.5 text-[0.7rem] text-brand-highlight">
-                              <CalendarDays className="size-3" /> Event
+                              <CalendarDays className="size-3" /> Evento
                             </span>
                           )}
-                          {p.is_hidden && <StatusBadge tone="neutral">Hidden</StatusBadge>}
+                          {p.is_hidden && <StatusBadge tone="neutral">Oculta</StatusBadge>}
                         </div>
                         {p.kind === "event" && p.event_at && <div className="mt-1 text-sm font-medium text-brand-highlight">{formatDateTime(p.event_at)}</div>}
                         <p className="mt-1.5 text-sm whitespace-pre-line text-zinc-200">{p.body}</p>
@@ -87,7 +87,7 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
                           {canModerate && !mine && (
                             <ActionButton action={setPostHidden} payload={{ gymId, id: p.id, hidden: !p.is_hidden }} variant="ghost" size="icon-sm">
                               {p.is_hidden ? <RotateCcw /> : <EyeOff />}
-                              <span className="sr-only">{p.is_hidden ? "Restore post" : "Hide post"}</span>
+                              <span className="sr-only">{p.is_hidden ? "Restaurar publicación" : "Ocultar publicación"}</span>
                             </ActionButton>
                           )}
                           <ActionButton
@@ -95,11 +95,11 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
                             payload={{ gymId, id: p.id }}
                             variant="ghost"
                             size="icon-sm"
-                            confirm={{ title: "Delete this post?", description: "This can't be undone.", destructive: true }}
-                            confirmLabel="Delete"
+                            confirm={{ title: "¿Eliminar esta publicación?", description: "No se puede deshacer.", destructive: true }}
+                            confirmLabel="Eliminar"
                           >
                             <Trash2 />
-                            <span className="sr-only">Delete post</span>
+                            <span className="sr-only">Eliminar publicación</span>
                           </ActionButton>
                         </div>
                       )}
@@ -112,15 +112,15 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
-          <Section title="Announcements">
+          <Section title="Anuncios">
             {(announcements ?? []).length === 0 ? (
-              <EmptyState icon={Megaphone} title="No announcements" className="py-6" />
+              <EmptyState icon={Megaphone} title="No hay anuncios" className="py-6" />
             ) : (
               <ul className="space-y-4">
                 {announcements!.map((a) => (
                   <li key={a.id}>
                     <div className="flex items-center gap-1.5 text-sm font-medium">
-                      {a.is_pinned && <Pin className="size-3.5 text-brand-highlight" aria-label="Pinned" />}
+                      {a.is_pinned && <Pin className="size-3.5 text-brand-highlight" aria-label="Fijado" />}
                       {a.title}
                     </div>
                     <p className="mt-0.5 text-sm whitespace-pre-line text-muted-foreground">{a.body}</p>
@@ -131,7 +131,7 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
             )}
           </Section>
           {upcoming.length > 0 && (
-            <Section title="Upcoming events">
+            <Section title="Próximos eventos">
               <ul className="space-y-3">
                 {upcoming.slice(0, 5).map((e) => (
                   <li key={e.id} className="text-sm">

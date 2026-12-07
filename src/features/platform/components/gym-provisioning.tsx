@@ -26,17 +26,17 @@ function OwnerLink({ code }: { code: string }) {
   return (
     <div className="space-y-3">
       <div className="rounded-xl border border-primary/30 bg-brand-soft p-4">
-        <div className="text-xs text-muted-foreground">Owner invite link · single use · expires in 14 days</div>
+        <div className="text-xs text-muted-foreground">Enlace de invitación de dueño · un solo uso · vence en 14 días</div>
         <div className="mt-1 font-mono text-sm break-all">{link}</div>
         <div className="mt-1 text-xs text-muted-foreground">
-          Code <span className="font-mono text-foreground">{code}</span>
+          Código <span className="font-mono text-foreground">{code}</span>
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
-        <CopyButton value={link} label="Copy link" />
-        <CopyButton value={code} label="Copy code" />
+        <CopyButton value={link} label="Copiar enlace" />
+        <CopyButton value={code} label="Copiar código" />
       </div>
-      <p className="text-xs text-muted-foreground">Copy it now: for security it isn&apos;t shown again. You can issue a new link while the gym has no owner.</p>
+      <p className="text-xs text-muted-foreground">Copialo ahora: por seguridad no se vuelve a mostrar. Podés generar un enlace nuevo mientras el gimnasio no tenga dueño.</p>
     </div>
   );
 }
@@ -71,10 +71,10 @@ function CreateGymForm({ plans, onCreated }: { plans: PlanOption[]; onCreated: (
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <FormError message={error} />
-      <Field id="pg-name" label="Gym name" error={errors.name?.message}>
+      <Field id="pg-name" label="Nombre del gimnasio" error={errors.name?.message}>
         <Input id="pg-name" {...form.register("name")} />
       </Field>
-      <Field id="pg-slug" label="URL" error={errors.slug?.message} hint={`/g/${form.watch("slug") || "your-gym"}`}>
+      <Field id="pg-slug" label="URL" error={errors.slug?.message} hint={`/g/${form.watch("slug") || "tu-gimnasio"}`}>
         <Input id="pg-slug" {...form.register("slug", { onChange: () => setSlugTouched(true) })} />
       </Field>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -87,13 +87,13 @@ function CreateGymForm({ plans, onCreated }: { plans: PlanOption[]; onCreated: (
             ))}
           </select>
         </Field>
-        <Field id="pg-tz" label="Timezone" error={errors.timezone?.message}>
+        <Field id="pg-tz" label="Zona horaria" error={errors.timezone?.message}>
           <TimezoneSelect id="pg-tz" value={form.watch("timezone")} onChange={(tz) => form.setValue("timezone", tz)} />
         </Field>
       </div>
-      <p className="text-xs text-muted-foreground">The gym starts a 14-day trial. You get a single-use invite link for its owner.</p>
+      <p className="text-xs text-muted-foreground">El gimnasio arranca con 14 días de prueba. Vas a recibir un enlace de invitación de un solo uso para su dueño.</p>
       <Button type="submit" className="w-full" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} Create gym
+        {pending && <Loader2 className="animate-spin" />} Crear gimnasio
       </Button>
     </form>
   );
@@ -112,13 +112,13 @@ export function CreateGymDialog({ plans }: { plans: PlanOption[] }) {
     >
       <DialogTrigger asChild>
         <Button>
-          <Plus /> New gym
+          <Plus /> Nuevo gimnasio
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{code ? "Gym created" : "Provision a gym"}</DialogTitle>
-          <DialogDescription>{code ? "Send this link to the gym owner. Joining with it makes them the owner." : "For gyms onboarded by the GymOS team."}</DialogDescription>
+          <DialogTitle>{code ? "Gimnasio creado" : "Dar de alta un gimnasio"}</DialogTitle>
+          <DialogDescription>{code ? "Mandale este enlace al dueño del gimnasio. Al unirse con él, queda como dueño." : "Para gimnasios que da de alta el equipo de GymOS."}</DialogDescription>
         </DialogHeader>
         {open && (code ? <OwnerLink code={code} /> : <CreateGymForm plans={plans} onCreated={setCode} />)}
       </DialogContent>
@@ -141,12 +141,12 @@ export function OwnerInviteButton({ gymId }: { gymId: string }) {
   return (
     <Dialog open={!!code} onOpenChange={(o) => !o && setCode(null)}>
       <Button variant="outline" onClick={issue} disabled={pending}>
-        {pending ? <Loader2 className="animate-spin" /> : <KeyRound />} New owner invite
+        {pending ? <Loader2 className="animate-spin" /> : <KeyRound />} Nueva invitación de dueño
       </Button>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Owner invite</DialogTitle>
-          <DialogDescription>Earlier owner links for this gym have been revoked.</DialogDescription>
+          <DialogTitle>Invitación de dueño</DialogTitle>
+          <DialogDescription>Se revocaron los enlaces de dueño anteriores de este gimnasio.</DialogDescription>
         </DialogHeader>
         {code && <OwnerLink code={code} />}
       </DialogContent>

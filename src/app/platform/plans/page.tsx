@@ -12,7 +12,7 @@ import { formatMoney, formatNumber } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Plans" };
+export const metadata: Metadata = { title: "Planes" };
 
 export default async function PlatformPlansPage() {
   await requirePlatformAdmin();
@@ -31,13 +31,13 @@ export default async function PlatformPlansPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Plans"
-        description="What gyms pay for GymOS. Member and trainer limits are checked when someone joins a gym."
+        title="Planes"
+        description="Lo que pagan los gimnasios por GymOS. Los límites de socios y entrenadores se controlan cuando alguien se une a un gimnasio."
         actions={<PlanDialog nextSort={nextSort} />}
       />
 
       {(plans ?? []).length === 0 ? (
-        <EmptyState icon={CreditCard} title="No plans" description="Create at least one plan so gyms can be provisioned." action={<PlanDialog nextSort={1} />} />
+        <EmptyState icon={CreditCard} title="No hay planes" description="Creá al menos un plan para poder dar de alta gimnasios." action={<PlanDialog nextSort={1} />} />
       ) : (
         <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {plans!.map((p) => (
@@ -49,23 +49,23 @@ export default async function PlatformPlansPage() {
                 </div>
                 {!p.is_active && (
                   <StatusBadge tone="neutral" icon="pause">
-                    Retired
+                    Retirado
                   </StatusBadge>
                 )}
               </div>
               <div>
-                <span className="tabular text-2xl font-semibold">{p.price_cents ? formatMoney(p.price_cents, p.currency) : "Custom"}</span>
-                {p.price_cents > 0 && <span className="text-sm text-muted-foreground">/{p.billing_interval}</span>}
+                <span className="tabular text-2xl font-semibold">{p.price_cents ? formatMoney(p.price_cents, p.currency) : "A medida"}</span>
+                {p.price_cents > 0 && <span className="text-sm text-muted-foreground">/{p.billing_interval === "year" ? "año" : "mes"}</span>}
                 {p.description && <p className="mt-1 text-sm text-muted-foreground">{p.description}</p>}
               </div>
               <dl className="grid grid-cols-2 gap-2 text-sm">
                 <div>
-                  <dt className="text-xs text-muted-foreground">Members</dt>
-                  <dd className="tabular">{p.max_members ? formatNumber(p.max_members) : "Unlimited"}</dd>
+                  <dt className="text-xs text-muted-foreground">Socios</dt>
+                  <dd className="tabular">{p.max_members ? formatNumber(p.max_members) : "Ilimitados"}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-muted-foreground">Trainers</dt>
-                  <dd className="tabular">{p.max_trainers ? formatNumber(p.max_trainers) : "Unlimited"}</dd>
+                  <dt className="text-xs text-muted-foreground">Entrenadores</dt>
+                  <dd className="tabular">{p.max_trainers ? formatNumber(p.max_trainers) : "Ilimitados"}</dd>
                 </div>
               </dl>
               {p.features.length > 0 && (
@@ -79,13 +79,13 @@ export default async function PlatformPlansPage() {
               )}
               <div className="mt-auto flex items-center justify-between gap-2 border-t pt-3">
                 <span className="text-xs text-muted-foreground">
-                  {formatNumber(usage.get(p.id) ?? 0)} {usage.get(p.id) === 1 ? "gym" : "gyms"}
+                  {formatNumber(usage.get(p.id) ?? 0)} {usage.get(p.id) === 1 ? "gimnasio" : "gimnasios"}
                 </span>
                 <span className="flex gap-1">
                   <PlanDialog
                     plan={p}
                     trigger={
-                      <Button variant="ghost" size="icon-sm" aria-label={`Edit ${p.name}`}>
+                      <Button variant="ghost" size="icon-sm" aria-label={`Editar ${p.name}`}>
                         <Pencil />
                       </Button>
                     }
@@ -97,13 +97,13 @@ export default async function PlatformPlansPage() {
                     size="icon-sm"
                     confirm={
                       p.is_active
-                        ? { title: `Retire ${p.name}?`, description: "New gyms can't be put on it. Gyms already on it keep it until you change their subscription." }
+                        ? { title: `¿Retirar ${p.name}?`, description: "No se va a poder asignar a gimnasios nuevos. Los gimnasios que ya lo tienen lo mantienen hasta que cambies su suscripción." }
                         : undefined
                     }
-                    confirmLabel="Retire"
+                    confirmLabel="Retirar"
                   >
                     {p.is_active ? <Archive /> : <ArchiveRestore />}
-                    <span className="sr-only">{p.is_active ? `Retire ${p.name}` : `Restore ${p.name}`}</span>
+                    <span className="sr-only">{p.is_active ? `Retirar ${p.name}` : `Restaurar ${p.name}`}</span>
                   </ActionButton>
                 </span>
               </div>

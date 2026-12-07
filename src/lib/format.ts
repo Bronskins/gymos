@@ -16,7 +16,7 @@ export function initials(name: string | null | undefined): string {
 export function formatDate(value: string | Date | null | undefined, opts: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {
   if (!value) return "—";
   const date = typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(`${value}T00:00:00`) : new Date(value);
-  return new Intl.DateTimeFormat("en", opts).format(date);
+  return new Intl.DateTimeFormat("es-AR", opts).format(date);
 }
 
 export function formatDateTime(value: string | Date | null | undefined) {
@@ -31,23 +31,23 @@ export function formatRelative(value: string | Date | null | undefined): string 
   if (!value) return "—";
   const date = new Date(value);
   const diff = (date.getTime() - Date.now()) / 1000;
-  const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+  const rtf = new Intl.RelativeTimeFormat("es", { numeric: "auto" });
   const units: [Intl.RelativeTimeFormatUnit, number][] = [
     ["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60],
   ];
   for (const [unit, secs] of units) {
     if (Math.abs(diff) >= secs) return rtf.format(Math.round(diff / secs), unit);
   }
-  return "just now";
+  return "recién";
 }
 
 export function formatNumber(value: number | null | undefined, opts?: Intl.NumberFormatOptions) {
   if (value === null || value === undefined || Number.isNaN(value)) return "—";
-  return new Intl.NumberFormat("en", opts).format(value);
+  return new Intl.NumberFormat("es-AR", opts).format(value);
 }
 
 export function formatMoney(cents: number, currency = "USD") {
-  return new Intl.NumberFormat("en", { style: "currency", currency, maximumFractionDigits: cents % 100 === 0 ? 0 : 2 }).format(cents / 100);
+  return new Intl.NumberFormat("es-AR", { style: "currency", currency, maximumFractionDigits: cents % 100 === 0 ? 0 : 2 }).format(cents / 100);
 }
 
 export function slugify(input: string): string {

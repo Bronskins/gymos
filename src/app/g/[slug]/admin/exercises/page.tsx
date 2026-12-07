@@ -5,7 +5,7 @@ import { listExercises } from "@/features/workouts/queries";
 import { requireGym } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Exercises" };
+export const metadata: Metadata = { title: "Ejercicios" };
 
 export default async function ExercisesPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -14,8 +14,8 @@ export default async function ExercisesPage({ params }: { params: Promise<{ slug
   return (
     <div className="space-y-8">
       <PageHeader
-        title="Exercise library"
-        description={`${exercises.length} exercises: the GymOS library plus your gym's custom movements.`}
+        title="Biblioteca de ejercicios"
+        description={`${exercises.length} ejercicios: la biblioteca de GymOS más los ejercicios propios de tu gimnasio.`}
       />
       <ExerciseLibrary exercises={exercises} gymId={ctx.gym.id} canEdit />
     </div>

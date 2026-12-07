@@ -1,5 +1,6 @@
 import "server-only";
-import { z } from "zod";
+import { z } from "@/lib/zod";
+import { translateDbMessage } from "./db-messages";
 
 export type ActionResult<T = null> =
   | { ok: true; data: T; message?: string }
@@ -16,21 +17,21 @@ export function toUserMessage(error: unknown): string {
   const e = (error ?? {}) as DbError;
   switch (e.code) {
     case "P0001":
-      return e.message ?? "The request could not be completed.";
+      return e.message ? translateDbMessage(e.message) : "No se pudo completar la acción.";
     case "42501":
       return e.message && !/permission denied|row-level security/i.test(e.message)
-        ? e.message
-        : "You don't have permission to do that.";
+        ? translateDbMessage(e.message)
+        : "No tenés permiso para hacer eso.";
     case "23505":
-      return "That already exists.";
+      return "Eso ya existe.";
     case "23503":
-      return "This item is linked to other data and can't be changed that way.";
+      return "Este elemento está vinculado a otros datos y no se puede cambiar así.";
     case "23514":
     case "22P02":
-      return "Some of the values are not valid.";
+      return "Algunos de los valores no son válidos.";
     default:
       console.error("[GymOS action error]", error);
-      return "Something went wrong. Please try again.";
+      return "Algo salió mal. Probá de nuevo.";
   }
 }
 
@@ -52,7 +53,7 @@ export async function runAction<S extends z.ZodType, T>(
       const key = issue.path.join(".") || "form";
       (fieldErrors[key] ??= []).push(issue.message);
     }
-    return { ok: false, error: "Please check the highlighted fields.", fieldErrors };
+    return { ok: false, error: "Revisá los campos marcados.", fieldErrors };
   }
   try {
     const data = await handler(parsed.data);

@@ -9,13 +9,13 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <Logo />
         <div className="max-w-md space-y-8">
           <h2 className="text-gradient text-4xl leading-tight font-semibold tracking-tight">
-            Train smarter. Run your gym like a modern business.
+            Entrená mejor. Gestioná tu gimnasio como un negocio moderno.
           </h2>
           <ul className="space-y-4 text-sm text-zinc-300">
             {[
-              { icon: QrCode, text: "Seamless QR check-ins with streaks and rewards" },
-              { icon: Activity, text: "Personalised training plans and workout logging" },
-              { icon: Trophy, text: "Challenges and leaderboards that keep members coming back" },
+              { icon: QrCode, text: "Ingresos con QR, rachas y premios" },
+              { icon: Activity, text: "Planes de entrenamiento personalizados y registro de entrenamientos" },
+              { icon: Trophy, text: "Desafíos y rankings que hacen volver a los socios" },
             ].map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-3">
                 <span className="grid size-9 place-items-center rounded-xl bg-white/5 ring-1 ring-white/10">

@@ -38,7 +38,7 @@ export async function saveChallenge(input: unknown): Promise<ActionResult<{ id: 
       revalidateGym();
       return { id: row.id };
     },
-    "Challenge saved.",
+    "Desafío guardado.",
   );
 }
 
@@ -54,7 +54,7 @@ export async function deleteChallenge(input: unknown): Promise<ActionResult<null
       revalidateGym();
       return null;
     },
-    "Challenge deleted.",
+    "Desafío eliminado.",
   );
 }
 
@@ -73,7 +73,7 @@ export async function setParticipantProgress(input: unknown): Promise<ActionResu
       revalidateGym();
       return null;
     },
-    "Progress updated.",
+    "Progreso actualizado.",
   );
 }
 
@@ -94,7 +94,7 @@ export async function saveReward(input: unknown): Promise<ActionResult<{ id: str
       revalidateGym();
       return { id: row.id };
     },
-    "Reward saved.",
+    "Premio guardado.",
   );
 }
 
@@ -122,14 +122,14 @@ export async function deleteReward(input: unknown): Promise<ActionResult<null>> 
       revalidateGym();
       return null;
     },
-    "Reward deleted.",
+    "Premio eliminado.",
   );
 }
 
 const REVIEW_MESSAGES = {
-  approved: "Approved. The member was notified to pick it up.",
-  fulfilled: "Marked as delivered.",
-  rejected: "Rejected. The points were refunded.",
+  approved: "Aprobado. Le avisamos al socio que lo pase a retirar.",
+  fulfilled: "Marcado como entregado.",
+  rejected: "Rechazado. Se devolvieron los puntos.",
 } as const;
 
 export async function reviewRedemption(input: unknown): Promise<ActionResult<{ status: keyof typeof REVIEW_MESSAGES }>> {

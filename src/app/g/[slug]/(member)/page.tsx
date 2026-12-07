@@ -10,6 +10,7 @@ import { POINT_EVENT_LABELS } from "@/features/points/labels";
 import type { MyGymStats } from "@/features/shared/queries";
 import { getCurrentProfile, requireGym } from "@/lib/auth/session";
 import { formatDate, formatNumber, formatRelative, localDate } from "@/lib/format";
+import { levelLabel } from "@/features/workouts/labels";
 import { StartWorkoutButton } from "@/features/workouts/components/session-logger";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -54,9 +55,9 @@ export default async function MemberHomePage({ params }: { params: Promise<{ slu
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
             <p className="text-sm text-muted-foreground">{greeting}</p>
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{firstName ? `${firstName}, let's move.` : "Let's move."}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{firstName ? `${firstName}, ¡a moverse!` : "¡A moverse!"}</h1>
             <p className="text-sm text-muted-foreground">
-              {stats?.checked_in_today ? "You're checked in today. Have a great session!" : `Welcome to ${ctx.gym.name}.`}
+              {stats?.checked_in_today ? "Ya registraste tu ingreso hoy. ¡Buen entrenamiento!" : `Te damos la bienvenida a ${ctx.gym.name}.`}
             </p>
           </div>
           <GymMark name={ctx.gym.name} logoUrl={ctx.gym.logo_url} className="size-12 sm:size-14" />
@@ -64,12 +65,12 @@ export default async function MemberHomePage({ params }: { params: Promise<{ slu
 
         <div className="mt-6">
           <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
-            <span>This week</span>
+            <span>Esta semana</span>
             <span className="tabular">
               {stats?.visits_this_week ?? 0}/{target} visits
             </span>
           </div>
-          <ol className="grid grid-cols-7 gap-1.5" aria-label="Activity this week">
+          <ol className="grid grid-cols-7 gap-1.5" aria-label="Actividad de esta semana">
             {(stats?.week_days ?? []).map((d) => {
               const isToday = d.date === stats?.today;
               return (
@@ -80,7 +81,7 @@ export default async function MemberHomePage({ params }: { params: Promise<{ slu
                       d.visited ? "border-primary/60 bg-primary text-primary-foreground" : d.workout ? "border-primary/40 bg-brand-soft text-brand-highlight" : "bg-white/[0.03] text-muted-foreground",
                       isToday && !d.visited && "border-white/30",
                     )}
-                    title={`${formatDate(d.date, { weekday: "long" })}: ${d.visited ? "visited" : "no visit"}${d.workout ? ", workout logged" : ""}`}
+                    title={`${formatDate(d.date, { weekday: "long" })}: ${d.visited ? "viniste" : "sin visita"}${d.workout ? ", entrenamiento registrado" : ""}`}
                   >
                     {d.visited ? <CalendarCheck className="size-4" /> : d.workout ? <Dumbbell className="size-3.5" /> : formatDate(d.date, { day: "numeric" })}
                   </span>
@@ -94,26 +95,26 @@ export default async function MemberHomePage({ params }: { params: Promise<{ slu
         {!stats?.checked_in_today && (
           <div className="mt-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-black/20 p-3.5 text-sm">
             <QrCode className="size-5 shrink-0 text-brand-highlight" />
-            <span className="text-zinc-300">At the gym? Scan the QR code at reception with your camera to check in and earn points.</span>
+            <span className="text-zinc-300">¿Estás en el gimnasio? Escaneá el código QR de recepción con la cámara para registrar tu ingreso y sumar puntos.</span>
           </div>
         )}
       </section>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Visits this month" value={formatNumber(stats?.visits_this_month ?? 0)} icon={CalendarCheck} tone="brand" />
-        <StatCard label="Week streak" value={formatNumber(stats?.week_streak ?? 0)} hint={`Weeks with ${target}+ visits`} icon={Flame} tone="warning" />
-        <StatCard label="Points" value={formatNumber(stats?.points_balance ?? 0)} icon={Coins} tone="success" />
-        <StatCard label="Workouts this week" value={formatNumber(stats?.workouts_this_week ?? 0)} hint={`${formatNumber(stats?.workouts_total ?? 0)} all-time`} icon={Dumbbell} />
+        <StatCard label="Visitas este mes" value={formatNumber(stats?.visits_this_month ?? 0)} icon={CalendarCheck} tone="brand" />
+        <StatCard label="Racha de semanas" value={formatNumber(stats?.week_streak ?? 0)} hint={`Semanas con ${target}+ visitas`} icon={Flame} tone="warning" />
+        <StatCard label="Puntos" value={formatNumber(stats?.points_balance ?? 0)} icon={Coins} tone="success" />
+        <StatCard label="Entrenamientos esta semana" value={formatNumber(stats?.workouts_this_week ?? 0)} hint={`${formatNumber(stats?.workouts_total ?? 0)} en total`} icon={Dumbbell} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section title="Next workout">
+        <Section title="Próximo entrenamiento">
           {next && nextTemplate ? (
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <div className="truncate text-lg font-semibold">{nextTemplate.name}</div>
-                <div className="text-sm text-muted-foreground capitalize">
-                  {nextTemplate.level}
+                <div className="text-sm text-muted-foreground">
+                  {levelLabel(nextTemplate.level)}
                   {nextTemplate.estimated_minutes ? ` · ${nextTemplate.estimated_minutes} min` : ""}
                 </div>
                 {next.notes && <p className="mt-2 text-sm text-zinc-300">“{next.notes}”</p>}
@@ -123,11 +124,11 @@ export default async function MemberHomePage({ params }: { params: Promise<{ slu
           ) : (
             <EmptyState
               icon={Dumbbell}
-              title="No workout assigned yet"
-              description="Your trainer will assign one soon. Meanwhile you can log a free workout."
+              title="Todavía no tenés una rutina asignada"
+              description="Tu entrenador te va a asignar una pronto. Mientras tanto, podés registrar un entrenamiento libre."
               action={
                 <Button asChild variant="outline">
-                  <Link href={`${base}/workouts`}>Go to workouts</Link>
+                  <Link href={`${base}/workouts`}>Ir a rutinas</Link>
                 </Button>
               }
               className="py-8"
@@ -135,9 +136,9 @@ export default async function MemberHomePage({ params }: { params: Promise<{ slu
           )}
         </Section>
 
-        <Section title="Active challenges" actions={<Link href={`${base}/challenges`} className="inline-flex items-center gap-1 text-xs text-brand-highlight hover:underline">All <ArrowRight className="size-3" /></Link>}>
+        <Section title="Desafíos activos" actions={<Link href={`${base}/challenges`} className="inline-flex items-center gap-1 text-xs text-brand-highlight hover:underline">Todos <ArrowRight className="size-3" /></Link>}>
           {(challenges ?? []).length === 0 ? (
-            <EmptyState icon={Trophy} title="No active challenges" description="Join a challenge to earn bonus points." className="py-8" />
+            <EmptyState icon={Trophy} title="No hay desafíos activos" description="Sumate a un desafío para ganar puntos extra." className="py-8" />
           ) : (
             <ul className="space-y-4">
               {challenges!.map((c) => {
@@ -147,10 +148,10 @@ export default async function MemberHomePage({ params }: { params: Promise<{ slu
                   <li key={c.id}>
                     <div className="mb-1.5 flex items-center justify-between text-sm">
                       <span className="font-medium">{c.title}</span>
-                      <span className="tabular text-xs text-muted-foreground">{p.completed_at ? "Completed" : `${p.progress}/${c.target_value}`}</span>
+                      <span className="tabular text-xs text-muted-foreground">{p.completed_at ? "Completado" : `${p.progress}/${c.target_value}`}</span>
                     </div>
-                    <Progress value={pct} aria-label={`${c.title} progress`} />
-                    <div className="mt-1 text-xs text-muted-foreground">Ends {formatDate(c.ends_on)}</div>
+                    <Progress value={pct} aria-label={`Progreso en ${c.title}`} />
+                    <div className="mt-1 text-xs text-muted-foreground">Termina el {formatDate(c.ends_on)}</div>
                   </li>
                 );
               })}
@@ -158,9 +159,9 @@ export default async function MemberHomePage({ params }: { params: Promise<{ slu
           )}
         </Section>
 
-        <Section title="Recent achievements">
+        <Section title="Logros recientes">
           {(activity ?? []).length === 0 ? (
-            <EmptyState icon={Sparkles} title="Nothing yet" description="Check in and complete workouts to start earning points." className="py-8" />
+            <EmptyState icon={Sparkles} title="Todavía nada" description="Registrá tus ingresos y terminá entrenamientos para empezar a sumar puntos." className="py-8" />
           ) : (
             <ul className="divide-y">
               {activity!.map((t) => (
@@ -179,9 +180,9 @@ export default async function MemberHomePage({ params }: { params: Promise<{ slu
           )}
         </Section>
 
-        <Section title="From the gym" actions={<Link href={`${base}/community`} className="inline-flex items-center gap-1 text-xs text-brand-highlight hover:underline">Community <ArrowRight className="size-3" /></Link>}>
+        <Section title="Novedades del gimnasio" actions={<Link href={`${base}/community`} className="inline-flex items-center gap-1 text-xs text-brand-highlight hover:underline">Comunidad <ArrowRight className="size-3" /></Link>}>
           {(announcements ?? []).length === 0 ? (
-            <EmptyState icon={Megaphone} title="No announcements" className="py-8" />
+            <EmptyState icon={Megaphone} title="No hay anuncios" className="py-8" />
           ) : (
             <ul className="space-y-4">
               {announcements!.map((a) => (

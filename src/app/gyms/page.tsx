@@ -10,7 +10,7 @@ import { ROLE_LABELS, isStaffRole } from "@/lib/auth/permissions";
 import { getCurrentProfile, isPlatformAdmin, requireUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "My gyms" };
+export const metadata: Metadata = { title: "Mis gimnasios" };
 
 export default async function GymsPage({ searchParams }: { searchParams: Promise<{ stay?: string }> }) {
   const user = await requireUser("/gyms");
@@ -42,8 +42,8 @@ export default async function GymsPage({ searchParams }: { searchParams: Promise
           <SignOutButton />
         </div>
         <div className="space-y-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight">Hi {profile?.full_name.split(" ")[0] || "there"} 👋</h1>
-          <p className="text-sm text-muted-foreground">Choose where you want to go.</p>
+          <h1 className="text-2xl font-semibold tracking-tight">Hola{profile?.full_name ? `, ${profile.full_name.split(" ")[0]}` : ""} 👋</h1>
+          <p className="text-sm text-muted-foreground">Elegí a dónde querés ir.</p>
         </div>
 
         {platformAdmin && (
@@ -52,8 +52,8 @@ export default async function GymsPage({ searchParams }: { searchParams: Promise
               <ShieldCheck className="size-5" />
             </span>
             <div className="flex-1">
-              <div className="font-medium">GymOS Platform</div>
-              <div className="text-xs text-muted-foreground">Super admin console</div>
+              <div className="font-medium">GymOS Plataforma</div>
+              <div className="text-xs text-muted-foreground">Consola de superadministrador</div>
             </div>
             <ChevronRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
           </Link>
@@ -79,7 +79,7 @@ export default async function GymsPage({ searchParams }: { searchParams: Promise
 
         <Button asChild variant="outline" size="lg">
           <Link href="/onboarding">
-            <Plus /> Create or join another gym
+            <Plus /> Crear o unirte a otro gimnasio
           </Link>
         </Button>
       </div>

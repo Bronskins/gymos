@@ -19,7 +19,7 @@ export async function addBodyMetric(input: unknown): Promise<ActionResult<null>>
       revalidateGym();
       return null;
     },
-    "Measurements saved.",
+    "Medidas guardadas.",
   );
 }
 
@@ -35,7 +35,7 @@ export async function deleteBodyMetric(input: unknown): Promise<ActionResult<nul
       revalidateGym();
       return null;
     },
-    "Entry deleted.",
+    "Registro eliminado.",
   );
 }
 
@@ -56,7 +56,7 @@ export async function saveGoal(input: unknown): Promise<ActionResult<null>> {
       revalidateGym();
       return null;
     },
-    "Goal saved.",
+    "Objetivo guardado.",
   );
 }
 
@@ -83,6 +83,6 @@ export async function deleteGoal(input: unknown): Promise<ActionResult<null>> {
       revalidateGym();
       return null;
     },
-    "Goal deleted.",
+    "Objetivo eliminado.",
   );
 }

@@ -8,7 +8,7 @@ import { listExercises } from "@/features/workouts/queries";
 import { requireGym } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Exercise library" };
+export const metadata: Metadata = { title: "Biblioteca de ejercicios" };
 
 export default async function MemberLibraryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -18,10 +18,10 @@ export default async function MemberLibraryPage({ params }: { params: Promise<{ 
     <div className="space-y-6">
       <Button asChild variant="ghost" size="sm" className="-ml-2">
         <Link href={`/g/${slug}/workouts`}>
-          <ArrowLeft /> Workouts
+          <ArrowLeft /> Rutinas
         </Link>
       </Button>
-      <PageHeader title="Exercise library" description="How to perform each movement, with cues from your gym." />
+      <PageHeader title="Biblioteca de ejercicios" description="Cómo se hace cada ejercicio, con indicaciones de tu gimnasio." />
       <ExerciseLibrary exercises={exercises} gymId={ctx.gym.id} canEdit={false} />
     </div>
   );

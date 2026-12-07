@@ -54,33 +54,33 @@ function RewardForm({ gymId, reward, onDone }: { gymId: string; reward?: RewardI
       <ImageUpload
         bucket="gym-media"
         folder={gymId}
-        label="Image"
+        label="Imagen"
         value={form.watch("image_url") || null}
         onChange={(url) => form.setValue("image_url", url ?? "", { shouldDirty: true })}
       />
-      <Field id="rw-name" label="Name" error={errors.name?.message}>
-        <Input id="rw-name" placeholder="Protein shake" {...form.register("name")} />
+      <Field id="rw-name" label="Nombre" error={errors.name?.message}>
+        <Input id="rw-name" placeholder="Batido de proteína" {...form.register("name")} />
       </Field>
-      <Field id="rw-description" label="Description" hint="Optional. How and where members collect it.">
+      <Field id="rw-description" label="Descripción" hint="Opcional. Cómo y dónde lo retiran los socios.">
         <Textarea id="rw-description" rows={2} {...form.register("description")} />
       </Field>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field id="rw-cost" label="Cost (points)" error={errors.points_cost?.message}>
+        <Field id="rw-cost" label="Costo (puntos)" error={errors.points_cost?.message}>
           <Input id="rw-cost" type="number" inputMode="numeric" min={1} {...form.register("points_cost")} />
         </Field>
-        <Field id="rw-stock" label="Stock" error={errors.stock?.message} hint="Leave empty for unlimited.">
-          <Input id="rw-stock" type="number" inputMode="numeric" min={0} placeholder="Unlimited" {...form.register("stock")} />
+        <Field id="rw-stock" label="Stock" error={errors.stock?.message} hint="Dejalo vacío para que sea ilimitado.">
+          <Input id="rw-stock" type="number" inputMode="numeric" min={0} placeholder="Ilimitado" {...form.register("stock")} />
         </Field>
       </div>
       <label htmlFor="rw-active" className="flex items-center justify-between gap-4 rounded-lg border bg-white/[0.02] px-3 py-2.5">
         <span>
-          <span className="block text-sm font-medium">Available in the catalog</span>
-          <span className="block text-xs text-muted-foreground">Archived rewards are hidden from members.</span>
+          <span className="block text-sm font-medium">Disponible en el catálogo</span>
+          <span className="block text-xs text-muted-foreground">Los premios archivados no los ven los socios.</span>
         </span>
         <Switch id="rw-active" checked={form.watch("is_active")} onCheckedChange={(on) => form.setValue("is_active", on, { shouldDirty: true })} />
       </label>
       <Button type="submit" className="w-full" disabled={pending}>
-        {pending && <Loader2 className="animate-spin" />} {reward ? "Save changes" : "Add reward"}
+        {pending && <Loader2 className="animate-spin" />} {reward ? "Guardar cambios" : "Agregar premio"}
       </Button>
     </form>
   );
@@ -93,14 +93,14 @@ export function RewardDialog({ gymId, reward, trigger }: { gymId: string; reward
       <DialogTrigger asChild>
         {trigger ?? (
           <Button>
-            <Plus /> New reward
+            <Plus /> Nuevo premio
           </Button>
         )}
       </DialogTrigger>
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{reward ? "Edit reward" : "New reward"}</DialogTitle>
-          <DialogDescription>Members spend points on rewards; staff confirm each request.</DialogDescription>
+          <DialogTitle>{reward ? "Editar premio" : "Nuevo premio"}</DialogTitle>
+          <DialogDescription>Los socios canjean puntos por premios; el staff confirma cada pedido.</DialogDescription>
         </DialogHeader>
         {open && <RewardForm gymId={gymId} reward={reward} onDone={() => setOpen(false)} />}
       </DialogContent>
@@ -128,32 +128,32 @@ export function RedemptionActions({ redemptionId, status, memberName }: { redemp
     <div className="flex shrink-0 flex-wrap items-center gap-1.5">
       {status === "pending" && (
         <Button size="sm" variant="outline" disabled={pending} onClick={() => review("approved")}>
-          <Check /> Approve
+          <Check /> Aprobar
         </Button>
       )}
       <Button size="sm" disabled={pending} onClick={() => review("fulfilled")}>
-        {pending ? <Loader2 className="animate-spin" /> : <PackageCheck />} Delivered
+        {pending ? <Loader2 className="animate-spin" /> : <PackageCheck />} Entregado
       </Button>
       <Dialog open={rejecting} onOpenChange={setRejecting}>
         <DialogTrigger asChild>
-          <Button size="sm" variant="ghost" disabled={pending} aria-label={`Reject request from ${memberName}`}>
-            <X /> Reject
+          <Button size="sm" variant="ghost" disabled={pending} aria-label={`Rechazar el pedido de ${memberName}`}>
+            <X /> Rechazar
           </Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Reject this request?</DialogTitle>
-            <DialogDescription>{memberName} gets the points back and is notified.</DialogDescription>
+            <DialogTitle>¿Rechazar este pedido?</DialogTitle>
+            <DialogDescription>{memberName} recupera los puntos y recibe un aviso.</DialogDescription>
           </DialogHeader>
-          <Field id={`reject-${redemptionId}`} label="Reason" hint="Optional. Shown to the member.">
+          <Field id={`reject-${redemptionId}`} label="Motivo" hint="Opcional. Lo ve el socio.">
             <Textarea id={`reject-${redemptionId}`} rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
           </Field>
           <DialogFooter>
             <Button variant="ghost" onClick={() => setRejecting(false)} disabled={pending}>
-              Cancel
+              Cancelar
             </Button>
             <Button variant="destructive" onClick={() => review("rejected", note.trim())} disabled={pending}>
-              {pending && <Loader2 className="animate-spin" />} Reject and refund
+              {pending && <Loader2 className="animate-spin" />} Rechazar y devolver puntos
             </Button>
           </DialogFooter>
         </DialogContent>

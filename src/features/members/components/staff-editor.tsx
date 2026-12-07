@@ -48,34 +48,34 @@ export function StaffEditor({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="ghost" size="sm">
-          <Settings2 /> Manage
+          <Settings2 /> Gestionar
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{name}</DialogTitle>
-          <DialogDescription>Change role, access and status. Changes are recorded in the audit log.</DialogDescription>
+          <DialogDescription>Cambiá el rol, el acceso y el estado. Los cambios quedan registrados en el historial de auditoría.</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
-            <Field id="staff-role" label="Role">
+            <Field id="staff-role" label="Rol">
               <select id="staff-role" value={newRole} onChange={(e) => setNewRole(e.target.value as typeof newRole)} className="h-10 w-full rounded-lg border border-input bg-input/30 px-3 text-sm">
                 <option value="admin">Admin</option>
-                <option value="trainer">Trainer</option>
-                <option value="member">Member</option>
+                <option value="trainer">Entrenador</option>
+                <option value="member">Socio</option>
               </select>
             </Field>
-            <Field id="staff-status" label="Status">
+            <Field id="staff-status" label="Estado">
               <select id="staff-status" value={newStatus} onChange={(e) => setNewStatus(e.target.value as MembershipStatus)} className="h-10 w-full rounded-lg border border-input bg-input/30 px-3 text-sm">
-                <option value="active">Active</option>
-                <option value="inactive">Inactive</option>
-                <option value="suspended">Suspended</option>
+                <option value="active">Activo</option>
+                <option value="inactive">Inactivo</option>
+                <option value="suspended">Suspendido</option>
               </select>
             </Field>
           </div>
           {newRole === "admin" && (
             <fieldset className="space-y-2">
-              <legend className="mb-2 text-[0.8rem] font-medium text-zinc-300">Admin permissions</legend>
+              <legend className="mb-2 text-[0.8rem] font-medium text-zinc-300">Permisos de admin</legend>
               {PERMISSIONS.map((p) => (
                 <label key={p} className="flex items-center justify-between gap-4 rounded-lg border px-3 py-2">
                   <span>
@@ -88,7 +88,7 @@ export function StaffEditor({
             </fieldset>
           )}
           <Button className="w-full" onClick={save} disabled={pending}>
-            {pending && <Loader2 className="animate-spin" />} Save changes
+            {pending && <Loader2 className="animate-spin" />} Guardar cambios
           </Button>
         </div>
       </DialogContent>

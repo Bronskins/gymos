@@ -20,7 +20,7 @@ export async function createPost(input: unknown): Promise<ActionResult<null>> {
       revalidateGym();
       return null;
     },
-    "Posted.",
+    "Publicado.",
   );
 }
 
@@ -36,7 +36,7 @@ export async function deletePost(input: unknown): Promise<ActionResult<null>> {
       revalidateGym();
       return null;
     },
-    "Post deleted.",
+    "Publicación eliminada.",
   );
 }
 
@@ -73,7 +73,7 @@ export async function saveAnnouncement(input: unknown): Promise<ActionResult<{ i
       revalidateGym();
       return { id: row.id };
     },
-    "Announcement saved.",
+    "Anuncio guardado.",
   );
 }
 
@@ -100,6 +100,6 @@ export async function deleteAnnouncement(input: unknown): Promise<ActionResult<n
       revalidateGym();
       return null;
     },
-    "Announcement deleted.",
+    "Anuncio eliminado.",
   );
 }

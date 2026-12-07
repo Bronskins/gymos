@@ -11,7 +11,7 @@ import { safeNext } from "@/lib/safe-redirect";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Notifications" };
+export const metadata: Metadata = { title: "Notificaciones" };
 
 const ICONS = { announcement: Megaphone, challenge_completed: Trophy, welcome: PartyPopper } as const;
 const iconFor = (type: string) => (type.startsWith("redemption_") ? Gift : (ICONS[type as keyof typeof ICONS] ?? Bell));
@@ -32,18 +32,18 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Notifications"
-        description={unread ? `${unread} unread` : "You're all caught up."}
+        title="Notificaciones"
+        description={unread ? `${unread} sin leer` : "Estás al día."}
         actions={
           unread > 0 ? (
             <ActionButton action={markAllNotificationsRead} payload={{ gymId: ctx.gym.id }}>
-              <Check /> Mark all read
+              <Check /> Marcar todas como leídas
             </ActionButton>
           ) : undefined
         }
       />
       {(items ?? []).length === 0 ? (
-        <EmptyState icon={Bell} title="No notifications" description="Announcements, challenge results and reward updates will show up here." />
+        <EmptyState icon={Bell} title="No hay notificaciones" description="Acá vas a ver los anuncios, los resultados de los desafíos y las novedades de tus premios." />
       ) : (
         <ul className="gymos-card divide-y">
           {items!.map((n) => {
@@ -56,7 +56,7 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    {!n.read_at && <span className="size-2 shrink-0 rounded-full bg-primary" aria-label="Unread" />}
+                    {!n.read_at && <span className="size-2 shrink-0 rounded-full bg-primary" aria-label="Sin leer" />}
                     {href ? (
                       <Link href={href} className="truncate text-sm font-medium hover:underline">
                         {n.title}
@@ -72,12 +72,12 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
                   {!n.read_at && (
                     <ActionButton action={markNotificationRead} payload={{ id: n.id }} variant="ghost" size="icon-sm">
                       <Check />
-                      <span className="sr-only">Mark as read</span>
+                      <span className="sr-only">Marcar como leída</span>
                     </ActionButton>
                   )}
                   <ActionButton action={deleteNotification} payload={{ id: n.id }} variant="ghost" size="icon-sm">
                     <Trash2 />
-                    <span className="sr-only">Delete notification</span>
+                    <span className="sr-only">Eliminar notificación</span>
                   </ActionButton>
                 </div>
               </li>

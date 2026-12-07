@@ -38,7 +38,7 @@ export async function updateGymProfile(input: unknown): Promise<ActionResult<nul
       revalidatePath(`/g/${rows[0].slug}`, "layout");
       return null;
     },
-    "Gym profile saved.",
+    "Perfil del gimnasio guardado.",
   );
 }
 
@@ -54,7 +54,7 @@ export async function updateGymSettings(input: unknown): Promise<ActionResult<nu
       revalidatePath("/g", "layout");
       return null;
     },
-    "Settings saved.",
+    "Configuración guardada.",
   );
 }
 
@@ -79,6 +79,6 @@ export async function updatePointRules(input: unknown): Promise<ActionResult<nul
       revalidatePath("/g", "layout");
       return null;
     },
-    "Point rules saved.",
+    "Reglas de puntos guardadas.",
   );
 }

@@ -8,11 +8,12 @@ import { StatusBadge } from "@/components/shared/status-badge";
 import { StartWorkoutButton } from "@/features/workouts/components/session-logger";
 import { requireGym } from "@/lib/auth/session";
 import { formatDate, formatDateTime, formatDuration } from "@/lib/format";
+import { levelLabel } from "@/features/workouts/labels";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Workouts" };
+export const metadata: Metadata = { title: "Rutinas" };
 
-const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const DAYS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 
 export default async function MemberWorkoutsPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -67,20 +68,20 @@ export default async function MemberWorkoutsPage({ params }: { params: Promise<{
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Workouts"
-        description="Your plan from your trainer, free sessions and everything you've logged."
+        title="Rutinas"
+        description="El plan de tu entrenador, tus sesiones libres y todo lo que registraste."
         actions={
           <Button asChild variant="outline">
             <Link href={`${base}/library`}>
-              <BookOpen /> Exercise library
+              <BookOpen /> Biblioteca de ejercicios
             </Link>
           </Button>
         }
       />
 
-      <Section title="Your plan">
+      <Section title="Tu plan">
         {(assigned ?? []).length === 0 ? (
-          <EmptyState icon={Dumbbell} title="No workouts assigned" description="When your trainer assigns a workout it will appear here." className="py-8" />
+          <EmptyState icon={Dumbbell} title="Sin rutinas asignadas" description="Cuando tu entrenador te asigne una rutina, va a aparecer acá." className="py-8" />
         ) : (
           <ul className="space-y-3">
             {assigned!.map((a) => {
@@ -95,15 +96,15 @@ export default async function MemberWorkoutsPage({ params }: { params: Promise<{
                       <span className="font-semibold">{t.name}</span>
                       {inProgress && (
                         <StatusBadge tone="brand" icon="clock">
-                          In progress
+                          En curso
                         </StatusBadge>
                       )}
                     </div>
                     <div className="text-sm text-muted-foreground capitalize">
-                      {[t.level, t.goal, `${n} ${n === 1 ? "exercise" : "exercises"}`, t.estimated_minutes ? `${t.estimated_minutes} min` : null].filter(Boolean).join(" · ")}
+                      {[levelLabel(t.level), t.goal, `${n} ${n === 1 ? "ejercicio" : "ejercicios"}`, t.estimated_minutes ? `${t.estimated_minutes} min` : null].filter(Boolean).join(" · ")}
                     </div>
                     {a.days_of_week.length > 0 && (
-                      <div className="flex flex-wrap gap-1 pt-1" aria-label="Scheduled days">
+                      <div className="flex flex-wrap gap-1 pt-1" aria-label="Días programados">
                         {DAYS.map((d, i) => (
                           <span
                             key={d}
@@ -115,9 +116,9 @@ export default async function MemberWorkoutsPage({ params }: { params: Promise<{
                       </div>
                     )}
                     {a.notes && <p className="pt-1 text-sm text-zinc-300">“{a.notes}”</p>}
-                    {a.ends_on && <p className="text-xs text-muted-foreground">Until {formatDate(a.ends_on)}</p>}
+                    {a.ends_on && <p className="text-xs text-muted-foreground">Hasta el {formatDate(a.ends_on)}</p>}
                   </div>
-                  <StartWorkoutButton gymId={gymId} slug={slug} assignedWorkoutId={a.id} label={inProgress ? "Resume" : "Start"} className="sm:shrink-0" />
+                  <StartWorkoutButton gymId={gymId} slug={slug} assignedWorkoutId={a.id} label={inProgress ? "Continuar" : "Empezar"} className="sm:shrink-0" />
                 </li>
               );
             })}
@@ -125,19 +126,19 @@ export default async function MemberWorkoutsPage({ params }: { params: Promise<{
         )}
       </Section>
 
-      <Section title="Free workout" description="Train on your own and log any exercise from the library.">
+      <Section title="Entrenamiento libre" description="Entrená por tu cuenta y registrá cualquier ejercicio de la biblioteca.">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-sm text-muted-foreground">
             <Zap className="size-5 text-brand-highlight" />
-            {freeOpen ? `You have a free workout in progress since ${formatDateTime(freeOpen.started_at)}.` : "Pick exercises as you go and log each set."}
+            {freeOpen ? `Tenés un entrenamiento libre en curso desde el ${formatDateTime(freeOpen.started_at)}.` : "Elegí los ejercicios sobre la marcha y registrá cada serie."}
           </div>
-          <StartWorkoutButton gymId={gymId} slug={slug} assignedWorkoutId={null} label={freeOpen ? "Resume" : "Start free workout"} variant="outline" />
+          <StartWorkoutButton gymId={gymId} slug={slug} assignedWorkoutId={null} label={freeOpen ? "Continuar" : "Empezar entrenamiento libre"} variant="outline" />
         </div>
       </Section>
 
-      <Section title="History">
+      <Section title="Historial">
         {(history ?? []).length === 0 ? (
-          <EmptyState icon={History} title="No workouts yet" description="Finished workouts will show up here." className="py-8" />
+          <EmptyState icon={History} title="Todavía no hay entrenamientos" description="Los entrenamientos terminados van a aparecer acá." className="py-8" />
         ) : (
           <ul className="divide-y">
             {history!.map((h) => {
@@ -149,7 +150,7 @@ export default async function MemberWorkoutsPage({ params }: { params: Promise<{
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-sm font-medium">{h.title}</div>
                       <div className="text-xs text-muted-foreground">
-                        {[formatDate(h.completed_at), `${n} ${n === 1 ? "set" : "sets"}`, secs ? formatDuration(secs) : null, h.perceived_effort ? `effort ${h.perceived_effort}/10` : null]
+                        {[formatDate(h.completed_at), `${n} ${n === 1 ? "serie" : "series"}`, secs ? formatDuration(secs) : null, h.perceived_effort ? `esfuerzo ${h.perceived_effort}/10` : null]
                           .filter(Boolean)
                           .join(" · ")}
                       </div>

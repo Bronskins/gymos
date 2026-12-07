@@ -23,7 +23,7 @@ export async function platformCreateGym(input: unknown): Promise<ActionResult<{ 
       revalidatePlatform();
       return { gymId: rows[0].gym_id, code: rows[0].invite_code };
     },
-    "Gym created. Send the owner invite link to the gym owner.",
+    "Gimnasio creado. Mandale el enlace de invitación de dueño al dueño del gimnasio.",
   );
 }
 
@@ -37,7 +37,7 @@ export async function issueOwnerInvite(input: unknown): Promise<ActionResult<{ c
       const code = check(await supabase.rpc("platform_issue_owner_invite", { p_gym: gymId }));
       return { code };
     },
-    "New owner invite created. Earlier owner links no longer work.",
+    "Se creó una nueva invitación de dueño. Los enlaces anteriores ya no funcionan.",
   );
 }
 
@@ -53,7 +53,7 @@ export async function setGymStatus(input: unknown): Promise<ActionResult<null>> 
       revalidatePlatform();
       return null;
     },
-    "Gym status updated.",
+    "Estado del gimnasio actualizado.",
   );
 }
 
@@ -75,7 +75,7 @@ export async function updateSubscription(input: unknown): Promise<ActionResult<n
       revalidatePlatform();
       return null;
     },
-    "Subscription updated.",
+    "Suscripción actualizada.",
   );
 }
 
@@ -97,7 +97,7 @@ export async function savePlan(input: unknown): Promise<ActionResult<{ id: strin
       revalidatePlatform();
       return { id: created.id };
     },
-    "Plan saved.",
+    "Plan guardado.",
   );
 }
 

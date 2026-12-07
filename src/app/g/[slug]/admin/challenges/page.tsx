@@ -14,7 +14,7 @@ import { requireGym } from "@/lib/auth/session";
 import { formatDate, formatNumber, localDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Challenges" };
+export const metadata: Metadata = { title: "Desafíos" };
 
 const ORDER: ChallengePhase[] = ["running", "upcoming", "draft", "ended"];
 
@@ -52,16 +52,16 @@ export default async function AdminChallengesPage({ params }: { params: Promise<
   return (
     <div className="space-y-8">
       <PageHeader
-        title="Challenges"
-        description="Goals that keep members coming back. Visits and workouts are counted from real activity."
+        title="Desafíos"
+        description="Metas que hacen volver a los socios. Las visitas y los entrenamientos se cuentan con la actividad real."
         actions={<ChallengeDialog gymId={gymId} today={today} />}
       />
 
       {(challenges ?? []).length === 0 ? (
         <EmptyState
           icon={Trophy}
-          title="No challenges yet"
-          description="Create a challenge, like 12 visits in 30 days, and members can join it from their app."
+          title="Todavía no hay desafíos"
+          description="Creá un desafío, como 12 visitas en 30 días, y los socios se van a poder sumar desde la app."
           action={<ChallengeDialog gymId={gymId} today={today} />}
         />
       ) : (
@@ -82,11 +82,11 @@ export default async function AdminChallengesPage({ params }: { params: Promise<
                         <div className="flex flex-wrap items-center gap-2">
                           <h3 className="font-semibold">{c.title}</h3>
                           <StatusBadge tone={PHASE_META[phase].tone} icon={phase === "upcoming" ? "clock" : phase === "draft" ? "pause" : undefined}>
-                            {c.completed_at ? "Goal reached" : PHASE_META[phase].label}
+                            {c.completed_at ? "Meta cumplida" : PHASE_META[phase].label}
                           </StatusBadge>
                         </div>
                         <p className="text-xs text-muted-foreground">
-                          {c.scope === "group" ? "Group" : "Individual"} · {formatNumber(c.target_value)} {unit}
+                          {c.scope === "group" ? "Grupal" : "Individual"} · {formatNumber(c.target_value)} {unit}
                           {c.points_reward > 0 && ` · ${formatNumber(c.points_reward)} pts`}
                         </p>
                       </div>
@@ -97,7 +97,7 @@ export default async function AdminChallengesPage({ params }: { params: Promise<
                           challenge={c}
                           lockGoal={s.joined > 0}
                           trigger={
-                            <Button variant="ghost" size="icon-sm" aria-label={`Edit ${c.title}`}>
+                            <Button variant="ghost" size="icon-sm" aria-label={`Editar ${c.title}`}>
                               <Pencil />
                             </Button>
                           }
@@ -108,17 +108,17 @@ export default async function AdminChallengesPage({ params }: { params: Promise<
                           variant="ghost"
                           size="icon-sm"
                           confirm={{
-                            title: `Delete “${c.title}”?`,
+                            title: `¿Eliminar “${c.title}”?`,
                             description:
                               s.joined > 0
-                                ? `${s.joined} ${s.joined === 1 ? "member has" : "members have"} joined. Their progress is removed; points already awarded stay in their history.`
-                                : "This can't be undone.",
+                                ? `${s.joined === 1 ? "Se sumó 1 socio" : `Se sumaron ${s.joined} socios`}. Su progreso se elimina; los puntos ya otorgados quedan en su historial.`
+                                : "No se puede deshacer.",
                             destructive: true,
                           }}
-                          confirmLabel="Delete"
+                          confirmLabel="Eliminar"
                         >
                           <Trash2 />
-                          <span className="sr-only">Delete {c.title}</span>
+                          <span className="sr-only">Eliminar {c.title}</span>
                         </ActionButton>
                       </div>
                     </div>
@@ -126,12 +126,12 @@ export default async function AdminChallengesPage({ params }: { params: Promise<
                     {groupPct !== null && (
                       <div>
                         <div className="mb-1.5 flex justify-between text-xs text-muted-foreground">
-                          <span>Team progress</span>
+                          <span>Progreso del equipo</span>
                           <span className="tabular">
                             {formatNumber(s.total)}/{formatNumber(c.target_value)}
                           </span>
                         </div>
-                        <Progress value={groupPct} aria-label={`${c.title} team progress`} />
+                        <Progress value={groupPct} aria-label={`Progreso del equipo en ${c.title}`} />
                       </div>
                     )}
 
@@ -142,12 +142,12 @@ export default async function AdminChallengesPage({ params }: { params: Promise<
                           {formatDate(c.ends_on, { month: "short", day: "numeric", year: "numeric" })}
                         </span>
                         <span className="flex items-center gap-1.5">
-                          <Users className="size-3.5" /> {formatNumber(s.joined)} joined
-                          {c.scope === "individual" && s.joined > 0 && ` · ${formatNumber(s.completed)} completed`}
+                          <Users className="size-3.5" /> {formatNumber(s.joined)} participantes
+                          {c.scope === "individual" && s.joined > 0 && ` · ${formatNumber(s.completed)} completaron`}
                         </span>
                       </span>
                       <Link href={`/g/${slug}/admin/challenges/${c.id}`} className="inline-flex items-center gap-0.5 text-brand-highlight hover:underline">
-                        {c.metric === "manual" ? "Update progress" : "Participants"} <ChevronRight className="size-3.5" />
+                        {c.metric === "manual" ? "Actualizar progreso" : "Participantes"} <ChevronRight className="size-3.5" />
                       </Link>
                     </div>
                   </li>

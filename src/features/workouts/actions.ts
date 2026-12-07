@@ -34,7 +34,7 @@ export async function saveExercise(input: unknown): Promise<ActionResult<{ id: s
       revalidateGym();
       return { id: row.id };
     },
-    "Exercise saved.",
+    "Ejercicio guardado.",
   );
 }
 
@@ -50,7 +50,7 @@ export async function archiveExercise(input: unknown): Promise<ActionResult<null
       revalidateGym();
       return null;
     },
-    "Exercise archived.",
+    "Ejercicio archivado.",
   );
 }
 
@@ -68,7 +68,7 @@ export async function saveTemplate(input: unknown): Promise<ActionResult<{ id: s
       revalidateGym();
       return { id };
     },
-    "Workout saved.",
+    "Rutina guardada.",
   );
 }
 
@@ -85,7 +85,7 @@ export async function archiveTemplate(input: unknown): Promise<ActionResult<null
       revalidateGym();
       return null;
     },
-    "Workout archived.",
+    "Rutina archivada.",
   );
 }
 
@@ -116,7 +116,7 @@ export async function unassignWorkout(input: unknown): Promise<ActionResult<null
       revalidateGym();
       return null;
     },
-    "Assignment removed.",
+    "Asignación quitada.",
   );
 }
 
@@ -126,7 +126,7 @@ export async function startSession(input: unknown): Promise<ActionResult<{ id: s
   return runAction(startSessionSchema, input, async ({ gymId, assignedWorkoutId, title }) => {
     const supabase = await createClient();
     let templateId: string | null = null;
-    let sessionTitle = title ?? "Free workout";
+    let sessionTitle = title ?? "Entrenamiento libre";
     if (assignedWorkoutId) {
       const assignment = check(
         await supabase.from("assigned_workouts").select("template_id").eq("id", assignedWorkoutId).eq("member_id", user.id).single(),
@@ -190,7 +190,7 @@ export async function completeSession(input: unknown): Promise<ActionResult<{ po
   return runAction(completeSessionSchema, input, async ({ gymId, sessionId, perceived_effort, notes }) => {
     const supabase = await createClient();
     const sets = check(await supabase.from("workout_session_sets").select("id", { count: "exact", head: false }).eq("session_id", sessionId).limit(1));
-    if (!sets.length) throw { code: "P0001", message: "Log at least one set before finishing." };
+    if (!sets.length) throw { code: "P0001", message: "Registrá al menos una serie antes de terminar." };
     const rows = check(
       await supabase
         .from("workout_sessions")
@@ -200,7 +200,7 @@ export async function completeSession(input: unknown): Promise<ActionResult<{ po
         .eq("status", "in_progress")
         .select("id"),
     );
-    if (!rows.length) throw { code: "P0001", message: "This workout was already finished." };
+    if (!rows.length) throw { code: "P0001", message: "Este entrenamiento ya estaba terminado." };
     const points = check(
       await supabase.from("points_transactions").select("amount").eq("gym_id", gymId).eq("source_id", sessionId).eq("event_type", "workout_completed"),
     );
@@ -220,6 +220,6 @@ export async function discardSession(input: unknown): Promise<ActionResult<null>
       revalidateGym();
       return null;
     },
-    "Workout discarded.",
+    "Entrenamiento descartado.",
   );
 }

@@ -34,8 +34,8 @@ export function ImageUpload({
   const [busy, setBusy] = useState(false);
 
   const upload = async (file: File) => {
-    if (!file.type.startsWith("image/")) return void toast.error("Please choose an image file.");
-    if (file.size > MAX_BYTES) return void toast.error("Images must be smaller than 5 MB.");
+    if (!file.type.startsWith("image/")) return void toast.error("Elegí un archivo de imagen.");
+    if (file.size > MAX_BYTES) return void toast.error("Las imágenes tienen que pesar menos de 5 MB.");
     setBusy(true);
     try {
       const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
@@ -45,7 +45,7 @@ export function ImageUpload({
       if (error) throw error;
       onChange(supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl);
     } catch {
-      toast.error("Upload failed. Check that storage is configured and try again.");
+      toast.error("No se pudo subir. Verificá que el almacenamiento esté configurado y probá de nuevo.");
     } finally {
       setBusy(false);
     }
@@ -57,7 +57,7 @@ export function ImageUpload({
         type="button"
         onClick={() => input.current?.click()}
         className={cn("group relative grid size-20 shrink-0 place-items-center overflow-hidden border border-dashed bg-white/[0.02] hover:border-primary/50", rounded)}
-        aria-label={`Upload ${label}`}
+        aria-label={`Subir ${label}`}
       >
         {value ? (
           // eslint-disable-next-line @next/next/no-img-element -- storage URL
@@ -72,15 +72,15 @@ export function ImageUpload({
         <div className="text-sm font-medium">{label}</div>
         <div className="flex gap-2">
           <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => input.current?.click()}>
-            {busy && <Loader2 className="animate-spin" />} {value ? "Replace" : "Upload"}
+            {busy && <Loader2 className="animate-spin" />} {value ? "Reemplazar" : "Subir"}
           </Button>
           {value && (
             <Button type="button" variant="ghost" size="sm" onClick={() => onChange(null)}>
-              <X /> Remove
+              <X /> Quitar
             </Button>
           )}
         </div>
-        <p className="text-xs text-muted-foreground">PNG, JPG or WebP up to 5 MB.</p>
+        <p className="text-xs text-muted-foreground">PNG, JPG o WebP de hasta 5 MB.</p>
       </div>
       <input
         ref={input}

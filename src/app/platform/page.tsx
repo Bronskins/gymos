@@ -11,9 +11,9 @@ import { requirePlatformAdmin } from "@/lib/auth/session";
 import { formatMoney, formatNumber, formatRelative } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Overview" };
+export const metadata: Metadata = { title: "Resumen" };
 
-const SUB_LABELS = { trialing: "Trialing", active: "Active", past_due: "Past due", canceled: "Canceled", incomplete: "Incomplete" } as const;
+const SUB_LABELS = { trialing: "En prueba", active: "Activa", past_due: "Pago vencido", canceled: "Cancelada", incomplete: "Incompleta" } as const;
 
 export default async function PlatformOverviewPage() {
   await requirePlatformAdmin();
@@ -23,7 +23,7 @@ export default async function PlatformOverviewPage() {
     supabase.rpc("platform_gyms"),
     supabase.from("subscription_plans").select("code, name").eq("is_active", true).order("sort_order"),
   ]);
-  if (error || !overviewData) throw new Error("The platform overview could not be loaded.");
+  if (error || !overviewData) throw new Error("No se pudo cargar el resumen de la plataforma.");
   const o = overviewData as PlatformOverview;
   const recent = (gyms ?? []).slice(0, 6);
   const needsOwner = (gyms ?? []).filter((g) => !g.owner_id && g.status !== "archived");
@@ -32,27 +32,27 @@ export default async function PlatformOverviewPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        eyebrow="GymOS Platform"
-        title="Overview"
-        description="Every gym on GymOS at a glance."
+        eyebrow="GymOS Plataforma"
+        title="Resumen"
+        description="Todos los gimnasios de GymOS de un vistazo."
         actions={<CreateGymDialog plans={plans ?? []} />}
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <StatCard label="Gyms" value={formatNumber(o.gyms_total)} hint={`${formatNumber(o.gyms_new_30d)} new in the last 30 days`} icon={Building2} tone="brand" />
+        <StatCard label="Gimnasios" value={formatNumber(o.gyms_total)} hint={`${formatNumber(o.gyms_new_30d)} nuevos en los últimos 30 días`} icon={Building2} tone="brand" />
         <StatCard
-          label="Contracted MRR"
+          label="MRR contratado"
           value={formatMoney(o.mrr_cents)}
-          hint="List price of active subscriptions. Not collected revenue: billing isn't connected."
+          hint="Precio de lista de las suscripciones activas. No es lo cobrado: el cobro no está conectado."
           icon={CircleDollarSign}
           tone="success"
         />
-        <StatCard label="Active members" value={formatNumber(o.members_total)} hint={`${formatNumber(o.trainers_total)} active trainers`} icon={Users} />
-        <StatCard label="Check-ins · 30 days" value={formatNumber(o.checkins_30d)} hint={`${formatNumber(o.workouts_30d)} workouts completed`} icon={CalendarCheck} />
+        <StatCard label="Socios activos" value={formatNumber(o.members_total)} hint={`${formatNumber(o.trainers_total)} entrenadores activos`} icon={Users} />
+        <StatCard label="Ingresos · 30 días" value={formatNumber(o.checkins_30d)} hint={`${formatNumber(o.workouts_30d)} entrenamientos terminados`} icon={CalendarCheck} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section title="Gyms by status">
+        <Section title="Gimnasios por estado">
           <ul className="divide-y">
             {(Object.keys(GYM_STATUS_META) as (keyof typeof GYM_STATUS_META)[]).map((s) => (
               <li key={s} className="flex items-center justify-between py-2.5">
@@ -64,7 +64,7 @@ export default async function PlatformOverviewPage() {
             ))}
           </ul>
         </Section>
-        <Section title="Subscriptions by status">
+        <Section title="Suscripciones por estado">
           <ul className="divide-y">
             {(Object.keys(SUB_LABELS) as (keyof typeof SUB_LABELS)[]).map((s) => (
               <li key={s} className="flex items-center justify-between py-2.5 text-sm">
@@ -77,9 +77,9 @@ export default async function PlatformOverviewPage() {
       </div>
 
       {(needsOwner.length > 0 || pastDue.length > 0) && (
-        <Section title="Needs attention" description="Gyms without an owner yet, and subscriptions marked past due">
+        <Section title="Requieren atención" description="Gimnasios que todavía no tienen dueño y suscripciones con el pago vencido">
           <ul className="divide-y">
-            {[...needsOwner.map((g) => ({ g, why: "No owner has joined yet" })), ...pastDue.map((g) => ({ g, why: "Subscription past due" }))].map(({ g, why }) => (
+            {[...needsOwner.map((g) => ({ g, why: "Todavía no se unió ningún dueño" })), ...pastDue.map((g) => ({ g, why: "Suscripción con pago vencido" }))].map(({ g, why }) => (
               <li key={`${g.id}-${why}`}>
                 <Link href={`/platform/gyms/${g.id}`} className="flex items-center justify-between gap-3 py-2.5 hover:text-brand-highlight">
                   <span className="min-w-0">
@@ -95,15 +95,15 @@ export default async function PlatformOverviewPage() {
       )}
 
       <Section
-        title="Newest gyms"
+        title="Gimnasios más nuevos"
         actions={
           <Link href="/platform/gyms" className="inline-flex items-center gap-1 text-xs text-brand-highlight hover:underline">
-            All gyms <ArrowRight className="size-3" />
+            Todos los gimnasios <ArrowRight className="size-3" />
           </Link>
         }
       >
         {recent.length === 0 ? (
-          <EmptyState icon={Building2} title="No gyms yet" description="Gyms appear here when owners sign up or when you provision one." className="py-8" />
+          <EmptyState icon={Building2} title="Todavía no hay gimnasios" description="Los gimnasios aparecen acá cuando los dueños se registran o cuando das de alta uno." className="py-8" />
         ) : (
           <ul className="divide-y">
             {recent.map((g) => (
@@ -112,7 +112,7 @@ export default async function PlatformOverviewPage() {
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-medium">{g.name}</span>
                     <span className="block text-xs text-muted-foreground">
-                      {g.plan_name ?? "No plan"} · created {formatRelative(g.created_at)}
+                      {g.plan_name ?? "Sin plan"} · creado {formatRelative(g.created_at)}
                     </span>
                   </span>
                   <span className="flex items-center gap-4 text-xs text-muted-foreground">
@@ -123,7 +123,7 @@ export default async function PlatformOverviewPage() {
                       <UserCog className="size-3.5" /> {formatNumber(g.trainer_count)}
                     </span>
                     <span className="flex items-center gap-1">
-                      <CalendarCheck className="size-3.5" /> {formatNumber(g.checkins_30d)} check-ins
+                      <CalendarCheck className="size-3.5" /> {formatNumber(g.checkins_30d)} ingresos
                     </span>
                     <StatusBadge tone={GYM_STATUS_META[g.status].tone}>{GYM_STATUS_META[g.status].label}</StatusBadge>
                   </span>

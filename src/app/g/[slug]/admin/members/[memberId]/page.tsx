@@ -15,12 +15,12 @@ import { AdjustPointsDialog, MembershipEditor, TrainerPicker } from "@/features/
 import { getProfilesMap } from "@/features/shared/queries";
 import { unassignWorkout } from "@/features/workouts/actions";
 import { AssignDialog } from "@/features/workouts/components/assign-dialog";
-import { canManageTraining } from "@/lib/auth/permissions";
+import { ROLE_LABELS, canManageTraining } from "@/lib/auth/permissions";
 import { requireGym } from "@/lib/auth/session";
 import { formatDate, formatDateTime, formatNumber, isWithinDays } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Member" };
+export const metadata: Metadata = { title: "Socio" };
 
 export default async function MemberDetailPage({ params }: { params: Promise<{ slug: string; memberId: string }> }) {
   const { slug, memberId } = await params;
@@ -69,14 +69,14 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ s
     (data ?? []).forEach((t) => templateNames.set(t.id, t.name));
   }
   const visits30 = (attendance ?? []).filter((a) => isWithinDays(a.checked_in_at, 30)).length;
-  const name = profile?.full_name ?? "Member";
+  const name = profile?.full_name ?? "Socio";
   const statusMeta = MEMBERSHIP_STATUS_META[membership.status];
   const base = `/g/${slug}/admin`;
 
   return (
     <div className="space-y-8">
       <Link href={`${base}/members`} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ChevronLeft className="size-4" /> Members
+        <ChevronLeft className="size-4" /> Socios
       </Link>
 
       <div className="gymos-hero flex flex-col gap-5 rounded-3xl border p-6 sm:flex-row sm:items-center sm:justify-between">
@@ -86,7 +86,7 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ s
             <h1 className="text-2xl font-semibold tracking-tight">{name}</h1>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
               <StatusBadge tone={statusMeta.tone}>{statusMeta.label}</StatusBadge>
-              <span>Member since {formatDate(membership.joined_at)}</span>
+              <span>Socio desde el {formatDate(membership.joined_at)}</span>
               {details?.email && (
                 <a href={`mailto:${details.email}`} className="inline-flex items-center gap-1 hover:text-foreground">
                   <Mail className="size-3.5" /> {details.email}
@@ -103,7 +103,7 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ s
         <div className="flex flex-wrap gap-2">
           {ctx.can("attendance.manage") && (
             <ActionButton action={recordManualCheckIn} payload={{ gymId, memberId }} size="default">
-              <CalendarCheck /> Check in now
+              <CalendarCheck /> Registrar ingreso
             </ActionButton>
           )}
           {ctx.can("rewards.manage") && <AdjustPointsDialog gymId={gymId} memberId={memberId} memberName={name} />}
@@ -111,39 +111,39 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ s
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Visits (30 days)" value={visits30} icon={CalendarCheck} tone="brand" />
-        <StatCard label="Last visit" value={attendance?.[0] ? formatDate(attendance[0].checked_in_at, { month: "short", day: "numeric" }) : "—"} icon={Flame} />
-        <StatCard label="Workouts logged" value={(sessions ?? []).filter((s) => s.status === "completed").length} hint="Last 10 sessions" icon={Dumbbell} />
-        <StatCard label="Points balance" value={balance ? formatNumber(balance.balance) : "—"} hint={balance ? `${formatNumber(balance.lifetime_earned)} earned all-time` : undefined} icon={Coins} tone="success" />
+        <StatCard label="Visitas (30 días)" value={visits30} icon={CalendarCheck} tone="brand" />
+        <StatCard label="Última visita" value={attendance?.[0] ? formatDate(attendance[0].checked_in_at, { month: "short", day: "numeric" }) : "—"} icon={Flame} />
+        <StatCard label="Entrenamientos registrados" value={(sessions ?? []).filter((s) => s.status === "completed").length} hint="Últimas 10 sesiones" icon={Dumbbell} />
+        <StatCard label="Saldo de puntos" value={balance ? formatNumber(balance.balance) : "—"} hint={balance ? `${formatNumber(balance.lifetime_earned)} ganados en total` : undefined} icon={Coins} tone="success" />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">
           <Section
-            title="Assigned workouts"
+            title="Rutinas asignadas"
             actions={
               canManageTraining(ctx.membership) && (templates ?? []).length > 0 ? (
                 <AssignDialog
                   gymId={gymId}
                   fixedMemberId={memberId}
                   templates={(templates ?? []).map((t) => ({ id: t.id, name: t.name }))}
-                  trigger={<Button size="sm"><ListChecks /> Assign</Button>}
+                  trigger={<Button size="sm"><ListChecks /> Asignar</Button>}
                 />
               ) : undefined
             }
           >
             {(assigned ?? []).length === 0 ? (
-              <EmptyState icon={ListChecks} title="No workouts assigned" description="Assign a routine so it shows up in their app." className="py-8" />
+              <EmptyState icon={ListChecks} title="Sin rutinas asignadas" description="Asigná una rutina para que le aparezca en la app." className="py-8" />
             ) : (
               <ul className="divide-y">
                 {assigned!.map((a) => (
                   <li key={a.id} className="flex items-center justify-between py-2.5">
                     <div>
-                      <div className="text-sm font-medium">{templateNames.get(a.template_id) ?? "Workout"}</div>
-                      <div className="text-xs text-muted-foreground">From {formatDate(a.starts_on)}{a.ends_on ? ` to ${formatDate(a.ends_on)}` : ""}</div>
+                      <div className="text-sm font-medium">{templateNames.get(a.template_id) ?? "Rutina"}</div>
+                      <div className="text-xs text-muted-foreground">Desde el {formatDate(a.starts_on)}{a.ends_on ? ` hasta el ${formatDate(a.ends_on)}` : ""}</div>
                     </div>
                     {canManageTraining(ctx.membership) && (
-                      <ActionButton action={unassignWorkout} payload={{ gymId, id: a.id }} variant="ghost">Remove</ActionButton>
+                      <ActionButton action={unassignWorkout} payload={{ gymId, id: a.id }} variant="ghost">Quitar</ActionButton>
                     )}
                   </li>
                 ))}
@@ -151,16 +151,16 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ s
             )}
           </Section>
 
-          <Section title="Recent workouts">
+          <Section title="Entrenamientos recientes">
             {(sessions ?? []).length === 0 ? (
-              <EmptyState icon={Dumbbell} title="No workouts logged yet" className="py-8" />
+              <EmptyState icon={Dumbbell} title="Todavía no registró entrenamientos" className="py-8" />
             ) : (
               <ul className="divide-y">
                 {sessions!.map((s) => (
                   <li key={s.id} className="flex items-center justify-between py-2.5 text-sm">
                     <span className="font-medium">{s.title}</span>
                     <span className="text-xs text-muted-foreground">
-                      {s.status === "completed" ? `Completed ${formatDateTime(s.completed_at)}${s.perceived_effort ? ` · RPE ${s.perceived_effort}` : ""}` : `In progress · ${formatDateTime(s.started_at)}`}
+                      {s.status === "completed" ? `Terminado el ${formatDateTime(s.completed_at)}${s.perceived_effort ? ` · RPE ${s.perceived_effort}` : ""}` : `En curso · ${formatDateTime(s.started_at)}`}
                     </span>
                   </li>
                 ))}
@@ -168,31 +168,31 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ s
             )}
           </Section>
 
-          <Section title="Body weight">
+          <Section title="Peso corporal">
             {(metrics ?? []).length < 2 ? (
-              <EmptyState icon={Scale} title="Not enough data yet" description="Members log weight from the Progress tab in their app." className="py-8" />
+              <EmptyState icon={Scale} title="Todavía no hay datos suficientes" description="Los socios registran su peso desde la pestaña Progreso de la app." className="py-8" />
             ) : (
-              <LineTrend ariaLabel={`${name}'s body weight over time`} unit="kg" data={metrics!.map((m) => ({ label: formatDate(m.recorded_on, { month: "short", day: "numeric" }), value: m.weight_kg }))} />
+              <LineTrend ariaLabel={`Peso corporal de ${name} en el tiempo`} unit="kg" data={metrics!.map((m) => ({ label: formatDate(m.recorded_on, { month: "short", day: "numeric" }), value: m.weight_kg }))} />
             )}
           </Section>
         </div>
 
         <div className="space-y-6">
           {ctx.can("members.manage") && (
-            <Section title="Membership">
+            <Section title="Membresía">
               <MembershipEditor gymId={gymId} userId={memberId} status={membership.status} notes={membership.notes} />
             </Section>
           )}
-          <Section title="Trainers">
+          <Section title="Entrenadores">
             <ul className="mb-4 space-y-2">
-              {trainerIds.length === 0 && <li className="text-sm text-muted-foreground">No trainer assigned.</li>}
+              {trainerIds.length === 0 && <li className="text-sm text-muted-foreground">Sin entrenador asignado.</li>}
               {trainerIds.map((id) => (
                 <li key={id} className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2 text-sm">
-                    <UserAvatar name={names.get(id)?.full_name} src={names.get(id)?.avatar_url} className="size-7" /> {names.get(id)?.full_name ?? "Trainer"}
+                    <UserAvatar name={names.get(id)?.full_name} src={names.get(id)?.avatar_url} className="size-7" /> {names.get(id)?.full_name ?? "Entrenador"}
                   </span>
                   {ctx.can("trainers.manage") && (
-                    <ActionButton action={unassignTrainer} payload={{ gymId, trainerId: id, memberId }} variant="ghost">Remove</ActionButton>
+                    <ActionButton action={unassignTrainer} payload={{ gymId, trainerId: id, memberId }} variant="ghost">Quitar</ActionButton>
                   )}
                 </li>
               ))}
@@ -201,23 +201,23 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ s
               <TrainerPicker
                 gymId={gymId}
                 memberId={memberId}
-                trainers={(staff ?? []).filter((s) => !trainerIds.includes(s.user_id)).map((s) => ({ id: s.user_id, name: `${names.get(s.user_id)?.full_name ?? "Staff"}${s.role !== "trainer" ? ` (${s.role})` : ""}` }))}
+                trainers={(staff ?? []).filter((s) => !trainerIds.includes(s.user_id)).map((s) => ({ id: s.user_id, name: `${names.get(s.user_id)?.full_name ?? "Staff"}${s.role !== "trainer" ? ` (${ROLE_LABELS[s.role as keyof typeof ROLE_LABELS]?.toLowerCase() ?? s.role})` : ""}` }))}
               />
             )}
           </Section>
-          <Section title="Profile">
+          <Section title="Perfil">
             <dl className="grid grid-cols-2 gap-3 text-sm">
-              <dt className="text-muted-foreground">Goals</dt>
+              <dt className="text-muted-foreground">Objetivos</dt>
               <dd>{details?.fitness_goals || "—"}</dd>
-              <dt className="text-muted-foreground">Height</dt>
+              <dt className="text-muted-foreground">Altura</dt>
               <dd>{details?.height_cm ? `${details.height_cm} cm` : "—"}</dd>
-              <dt className="text-muted-foreground">Birth date</dt>
+              <dt className="text-muted-foreground">Fecha de nacimiento</dt>
               <dd>{formatDate(details?.birth_date)}</dd>
             </dl>
           </Section>
-          <Section title="Attendance" description={`${attendance?.length ?? 0} most recent check-ins`}>
+          <Section title="Asistencia" description={`Últimos ${attendance?.length ?? 0} ingresos`}>
             {(attendance ?? []).length === 0 ? (
-              <p className="text-sm text-muted-foreground">No check-ins yet.</p>
+              <p className="text-sm text-muted-foreground">Todavía no hay ingresos.</p>
             ) : (
               <ul className="max-h-72 space-y-1.5 overflow-y-auto text-sm">
                 {attendance!.slice(0, 30).map((a) => (

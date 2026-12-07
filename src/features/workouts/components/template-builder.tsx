@@ -13,6 +13,7 @@ import { Field, FormError } from "@/components/shared/field";
 import { Section } from "@/components/shared/page-header";
 import { saveTemplate } from "../actions";
 import { LEVELS } from "../schemas";
+import { categoryLabel, levelLabel } from "../labels";
 import type { ExerciseItem } from "./exercise-library";
 
 type Row = {
@@ -76,7 +77,7 @@ export function TemplateBuilder({
       return {
         key: nextKey(),
         exercise_id: i.exercise_id,
-        name: ex?.name ?? "Archived exercise",
+        name: ex?.name ?? "Ejercicio archivado",
         meta: [ex?.muscle_group, ex?.equipment].filter(Boolean).join(" · "),
         sets: str(i.sets),
         reps_min: str(i.reps_min),
@@ -179,22 +180,22 @@ export function TemplateBuilder({
   return (
     <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
       <Section
-        title="Exercises"
-        description="Order, sets, reps and rest for each movement."
+        title="Ejercicios"
+        description="Orden, series, repeticiones y descanso de cada ejercicio."
         actions={
           <Button size="sm" onClick={() => setPicker(true)}>
-            <Plus /> Add exercise
+            <Plus /> Agregar ejercicio
           </Button>
         }
       >
         {rows.length === 0 ? (
           <EmptyState
             icon={Dumbbell}
-            title="No exercises yet"
-            description="Add movements from your exercise library."
+            title="Todavía no hay ejercicios"
+            description="Agregá ejercicios de tu biblioteca."
             action={
               <Button onClick={() => setPicker(true)}>
-                <Plus /> Add exercise
+                <Plus /> Agregar ejercicio
               </Button>
             }
           />
@@ -209,27 +210,27 @@ export function TemplateBuilder({
                     {row.meta && <div className="truncate text-xs text-muted-foreground">{row.meta}</div>}
                   </div>
                   <div className="flex shrink-0 gap-0.5">
-                    <Button variant="ghost" size="icon-sm" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move up">
+                    <Button variant="ghost" size="icon-sm" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Subir">
                       <ArrowUp />
                     </Button>
-                    <Button variant="ghost" size="icon-sm" onClick={() => move(i, 1)} disabled={i === rows.length - 1} aria-label="Move down">
+                    <Button variant="ghost" size="icon-sm" onClick={() => move(i, 1)} disabled={i === rows.length - 1} aria-label="Bajar">
                       <ArrowDown />
                     </Button>
-                    <Button variant="ghost" size="icon-sm" onClick={() => setRows((r) => r.filter((x) => x.key !== row.key))} aria-label={`Remove ${row.name}`}>
+                    <Button variant="ghost" size="icon-sm" onClick={() => setRows((r) => r.filter((x) => x.key !== row.key))} aria-label={`Quitar ${row.name}`}>
                       <Trash2 />
                     </Button>
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap items-end gap-2 sm:pl-10">
-                  {numberInput(row, "sets", "Sets", "w-14")}
-                  {numberInput(row, "reps_min", "Reps min")}
-                  {numberInput(row, "reps_max", "Reps max")}
+                  {numberInput(row, "sets", "Series", "w-14")}
+                  {numberInput(row, "reps_min", "Reps mín")}
+                  {numberInput(row, "reps_max", "Reps máx")}
                   {numberInput(row, "target_weight_kg", "Kg")}
-                  {numberInput(row, "rest_seconds", "Rest s", "w-[4.5rem]")}
-                  {numberInput(row, "duration_seconds", "Time s", "w-[4.5rem]")}
+                  {numberInput(row, "rest_seconds", "Desc. s", "w-[4.5rem]")}
+                  {numberInput(row, "duration_seconds", "Tiempo s", "w-[4.5rem]")}
                   <label className="flex min-w-40 flex-1 flex-col gap-1">
-                    <span className="text-[0.65rem] tracking-wide text-muted-foreground uppercase">Notes</span>
-                    <Input value={row.notes} onChange={(e) => update(row.key, { notes: e.target.value })} className="h-9" maxLength={500} placeholder="Tempo, cues…" />
+                    <span className="text-[0.65rem] tracking-wide text-muted-foreground uppercase">Notas</span>
+                    <Input value={row.notes} onChange={(e) => update(row.key, { notes: e.target.value })} className="h-9" maxLength={500} placeholder="Tempo, indicaciones…" />
                   </label>
                 </div>
               </li>
@@ -239,39 +240,39 @@ export function TemplateBuilder({
       </Section>
 
       <div className="space-y-4 xl:sticky xl:top-6 xl:self-start">
-        <Section title="Details">
+        <Section title="Detalles">
           <div className="space-y-4">
             <FormError message={error} />
-            <Field id="tpl-name" label="Workout name">
-              <Input id="tpl-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Lower body strength" maxLength={100} />
+            <Field id="tpl-name" label="Nombre de la rutina">
+              <Input id="tpl-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Fuerza tren inferior" maxLength={100} />
             </Field>
             <div className="grid grid-cols-2 gap-3">
-              <Field id="tpl-level" label="Level">
+              <Field id="tpl-level" label="Nivel">
                 <select
                   id="tpl-level"
                   value={level}
                   onChange={(e) => setLevel(e.target.value as (typeof LEVELS)[number])}
-                  className="h-10 w-full rounded-lg border border-input bg-input/30 px-3 text-sm capitalize outline-none focus-visible:border-ring"
+                  className="h-10 w-full rounded-lg border border-input bg-input/30 px-3 text-sm outline-none focus-visible:border-ring"
                 >
                   {LEVELS.map((l) => (
                     <option key={l} value={l}>
-                      {l}
+                      {levelLabel(l)}
                     </option>
                   ))}
                 </select>
               </Field>
-              <Field id="tpl-minutes" label="Minutes">
+              <Field id="tpl-minutes" label="Minutos">
                 <Input id="tpl-minutes" type="number" min={5} max={300} value={minutes} onChange={(e) => setMinutes(e.target.value)} />
               </Field>
             </div>
-            <Field id="tpl-goal" label="Goal">
-              <Input id="tpl-goal" value={goal} onChange={(e) => setGoal(e.target.value)} placeholder="Strength, hypertrophy…" maxLength={60} />
+            <Field id="tpl-goal" label="Objetivo">
+              <Input id="tpl-goal" value={goal} onChange={(e) => setGoal(e.target.value)} placeholder="Fuerza, hipertrofia…" maxLength={60} />
             </Field>
-            <Field id="tpl-desc" label="Description">
+            <Field id="tpl-desc" label="Descripción">
               <Textarea id="tpl-desc" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={2000} />
             </Field>
             <Button className="w-full" size="lg" onClick={save} disabled={pending}>
-              {pending && <Loader2 className="animate-spin" />} {initial ? "Save changes" : "Create workout"}
+              {pending && <Loader2 className="animate-spin" />} {initial ? "Guardar cambios" : "Crear rutina"}
             </Button>
           </div>
         </Section>
@@ -280,11 +281,11 @@ export function TemplateBuilder({
       <Dialog open={picker} onOpenChange={setPicker}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Add exercise</DialogTitle>
+            <DialogTitle>Agregar ejercicio</DialogTitle>
           </DialogHeader>
           <div className="relative">
             <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or muscle" className="pl-9" />
+            <Input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por nombre o músculo" className="pl-9" />
           </div>
           <ul className="max-h-[50dvh] divide-y overflow-y-auto">
             {pickerResults.map((e) => (
@@ -292,13 +293,13 @@ export function TemplateBuilder({
                 <button onClick={() => addExercise(e)} className="flex w-full items-center justify-between gap-3 px-1 py-2.5 text-left hover:text-brand-highlight">
                   <span>
                     <span className="block text-sm font-medium">{e.name}</span>
-                    <span className="block text-xs text-muted-foreground capitalize">{[e.category, e.muscle_group, e.equipment].filter(Boolean).join(" · ")}</span>
+                    <span className="block text-xs text-muted-foreground">{[categoryLabel(e.category), e.muscle_group, e.equipment].filter(Boolean).join(" · ")}</span>
                   </span>
                   <Plus className="size-4 shrink-0" />
                 </button>
               </li>
             ))}
-            {pickerResults.length === 0 && <li className="py-6 text-center text-sm text-muted-foreground">No matches.</li>}
+            {pickerResults.length === 0 && <li className="py-6 text-center text-sm text-muted-foreground">Sin resultados.</li>}
           </ul>
         </DialogContent>
       </Dialog>
